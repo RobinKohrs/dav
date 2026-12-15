@@ -1,0 +1,397 @@
+#!/usr/bin/env bash
+
+# @raycast.schemaVersion 1
+# @raycast.title New Story
+# @raycast.mode compact
+# @raycast.icon 📰
+# @raycast.packageName DAV Projects
+# @raycast.argument1 { "type": "dropdown", "placeholder": "Redaktion", "data": [{"title": "der Standard", "value": "dst"}, {"title": "NDR", "value": "ndr"}, {"title": "Personal", "value": "personal"}] }
+# @raycast.argument2 { "type": "text", "placeholder": "Titel" }
+
+# Create a dated story folder with README.md (Robin's notes on the story),
+# AGENTS.md (short rules for Codex and Claude) and the minimum dirs, and open it
+# in Central do Trabalho with README.md on screen. Everything about one story
+# lives in its project folder; the overview across stories is the wiki in
+# vault_work_ai.
+# Raw emails (.eml, dragged in from the mail app) go in mails/, kept out of git.
+# Documents go in unterlagen/pdfs/. dst/ndr also get an empty links/ folder in the
+# eu vault, where clip-to-obsidian saves web clippings for the story; the project
+# reaches it through the symlink unterlagen/links/ (the clipper only writes to vaults).
+# In a terminal, missing arguments and the programs to open are asked with fzf.
+# The countries of the story decide the coordinate systems (dav_story_crs.py): the
+# first becomes the CRS of the QGIS project, all go into README.md and AGENTS.md.
+# Without a terminal the outlet's country is used (dst, personal: at; ndr: de),
+# or NEWSTORY_LAND (e.g. "at de" or an EPSG code).
+
+set -euo pipefail
+
+BASE="${NEWSTORY_BASE:-$HOME/projects}"
+EU_VAULT="${NEWSTORY_EU_VAULT:-$HOME/vault/eu}"
+# The editor, Central do Trabalho (com.robinkohrs.centraldotrabalho). Until 2026-11-21 it was called
+# Caderno Cabral: that app is taken while the new one is not installed yet, by its bundle id, since Robin's
+# language app has the same name (language_one_on_one). NEWSTORY_CADERNO_APP and NEWSTORY_TYPIFUL_APP are
+# the variable's old names
+CDT_APP_DEFAULT="/Applications/Central do Trabalho.app"
+if [ ! -d "$CDT_APP_DEFAULT" ] && [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "/Applications/Caderno Cabral.app/Contents/Info.plist" 2>/dev/null)" = com.robinkohrs.cadernocabral ]; then
+  CDT_APP_DEFAULT="/Applications/Caderno Cabral.app"
+fi
+CDT_APP="${NEWSTORY_CDT_APP:-${NEWSTORY_CADERNO_APP:-${NEWSTORY_TYPIFUL_APP:-$CDT_APP_DEFAULT}}}"
+
+# Raycast invokes a symlink in Documents; locate helpers beside the real script.
+command -v python3 >/dev/null 2>&1 || { echo "Missing dependency: python3" >&2; exit 1; }
+SCRIPT_DIR=$(python3 -c 'import pathlib, sys; print(pathlib.Path(sys.argv[1]).resolve().parent)' "${BASH_SOURCE[0]}")
+REGISTRY="$SCRIPT_DIR/dav_project_registry.py"
+CRS_HELPER="$SCRIPT_DIR/dav_story_crs.py"
+if [ "${NEWSTORY_NO_REGISTER:-}" != 1 ]; then
+  [ -f "$REGISTRY" ] || { echo "Project registry helper missing: $REGISTRY" >&2; exit 1; }
+fi
+
+usage() {
+  cat <<'EOF'
+Usage: newstory [dst|ndr|personal] [title]
+
+  newstory                  (fragt alles interaktiv ab)
+  newstory dst "Grüne Städte Europa"
+  newstory ndr hitzetage
+  newdst "Grüne Städte Europa"
+  newndr hitzetage
+  NEWSTORY_LAND="at de" newdst "Pendeln über die Grenze"
+EOF
+  exit 1
+}
+
+slugify() {
+  local s="$1"
+  # Without a UTF-8 locale (Raycast, cron) sed matches bytes: "ü" became "aeue"
+  s=$(printf '%s' "$s" | LC_ALL=en_US.UTF-8 sed \
+    -e 's/[Ää]/ae/g' \
+    -e 's/[Öö]/oe/g' \
+    -e 's/[Üü]/ue/g' \
+    -e 's/ß/ss/g')
+  s=$(printf '%s' "$s" | tr '[:upper:]' '[:lower:]')
+  if command -v iconv >/dev/null 2>&1; then
+    s=$(printf '%s' "$s" | iconv -f UTF-8 -t ASCII//TRANSLIT 2>/dev/null || printf '%s' "$s")
+  fi
+  s=$(printf '%s' "$s" | tr ' _' '-' | sed -e 's/[^a-z0-9-]//g' -e 's/-\{2,\}/-/g' -e 's/^-//' -e 's/-$//')
+  printf '%s' "$s"
+}
+
+INTERACTIVE=0
+if [ -t 0 ] && [ -t 1 ] && command -v fzf >/dev/null 2>&1; then
+  INTERACTIVE=1
+fi
+
+FZF_OPTS=(--height=~40% --layout=reverse --border=rounded --info=hidden)
+
+pick_outlet() {
+  printf 'dst\tder Standard\nndr\tNDR\npersonal\tPersonal\n' |
+    fzf "${FZF_OPTS[@]}" --delimiter='\t' --with-nth=2 \
+      --prompt='Redaktion › ' --header='Für wen ist die Story?' |
+    cut -f1
+}
+
+ask_title() {
+  local title=""
+  if command -v gum >/dev/null 2>&1; then
+    title=$(gum input --prompt='Titel › ' --placeholder='z. B. Grüne Städte Europa' --width=60)
+  else
+    read -r -p 'Titel › ' title
+  fi
+  printf '%s' "$title"
+}
+
+if [ "$#" -lt 2 ] && [ "$INTERACTIVE" != 1 ]; then
+  usage
+fi
+
+if [ "$#" -ge 1 ]; then
+  OUTLET=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
+  shift
+else
+  OUTLET=$(pick_outlet) || exit 130
+fi
+
+if [ "$#" -ge 1 ]; then
+  TITLE="$*"
+else
+  TITLE=$(ask_title) || exit 130
+fi
+
+case "$OUTLET" in
+  dst|ndr|personal) ;;
+  *)
+    echo "Redaktion muss dst, ndr oder personal sein."
+    usage
+    ;;
+esac
+
+if [ -z "${TITLE// }" ]; then
+  usage
+fi
+
+SLUG=$(slugify "$TITLE")
+if [ -z "$SLUG" ]; then
+  echo "Aus dem Titel lässt sich kein Ordnername machen: $TITLE"
+  exit 1
+fi
+
+YEAR=$(date +%Y)
+MONTH=$(date +%m)
+FOLDER="$YEAR-$MONTH-$SLUG"
+PROJECT="$BASE/$OUTLET/$YEAR/$MONTH/$FOLDER"
+
+if [ -e "$PROJECT" ]; then
+  echo "Projekt existiert schon: $PROJECT"
+  exit 1
+fi
+
+case "$OUTLET" in
+  ndr) HOME_LAND=de HOME_LAND_NAME=Deutschland ;;
+  *) HOME_LAND=at HOME_LAND_NAME=Österreich ;;
+esac
+
+# Prints country codes, or EPSG codes typed into the search when no country matches
+pick_lands() {
+  local picked lands
+  picked=$(python3 "$CRS_HELPER" list "$HOME_LAND" |
+    fzf "${FZF_OPTS[@]}" --multi --delimiter='\t' --with-nth=2 --print-query \
+      --prompt='Land › ' --marker='✓ ' --bind='space:toggle+down' \
+      --bind='enter:accept-or-print-query' \
+      --header="Wo spielt die Story? Bestimmt die Koordinatensysteme (EPSG)."$'\n'"LEERTASTE mehrere, ENTER bestätigen, ESC $HOME_LAND_NAME. Nicht dabei? EPSG-Code tippen.") ||
+    return 0
+  # The first line is the query, the chosen countries follow
+  lands=$(printf '%s\n' "$picked" | sed 1d | cut -f1)
+  printf '%s' "${lands:-${picked%%$'\n'*}}"
+}
+
+LAND="${NEWSTORY_LAND:-}"
+if [ -z "${LAND// }" ] && [ "$INTERACTIVE" = 1 ]; then
+  LAND=$(pick_lands)
+fi
+if [ -z "${LAND// }" ]; then
+  LAND=$HOME_LAND
+fi
+# One row per code: EPSG code, name, 1 if equal-area. The first is the QGIS project CRS.
+# shellcheck disable=SC2086  # LAND is a list of codes
+CRS_ROWS=$(python3 "$CRS_HELPER" pick $LAND) || exit 1
+CRS_MAIN=$(printf '%s\n' "$CRS_ROWS" | head -n 1 | cut -f1)
+CRS_LINE="Koordinatensysteme:"$'\n'
+CRS_OTHERS=""
+while IFS=$'\t' read -r code name equal_area; do
+  note=""
+  [ "$code" = "$CRS_MAIN" ] && note=", im QGIS-Projekt"
+  [ -n "$equal_area" ] && note+=", flächentreu"
+  CRS_LINE+="- EPSG:$code $name$note"$'\n'
+  if [ "$code" != "$CRS_MAIN" ]; then
+    CRS_OTHERS+="${CRS_OTHERS:+, }EPSG:$code${equal_area:+ (equal-area)}"
+  fi
+done <<< "$CRS_ROWS"
+CRS_MAIN_NAME=$(printf '%s\n' "$CRS_ROWS" | head -n 1 | cut -f2)
+CRS_HINT="- Transform geodata to EPSG:$CRS_MAIN ($CRS_MAIN_NAME, also the CRS of the QGIS project) before measuring areas or distances."
+if [ -n "$CRS_OTHERS" ]; then
+  CRS_HINT+=" Alternatives: $CRS_OTHERS."
+fi
+
+EU_DIR=""
+case "$OUTLET" in
+  dst) EU_DIR="$EU_VAULT/work/dst/01_Projekte/$FOLDER" ;;
+  ndr) EU_DIR="$EU_VAULT/work/ndr/projekte/$FOLDER" ;;
+esac
+if [ -n "$EU_DIR" ] && [ ! -d "$EU_VAULT/work" ]; then
+  echo "Hinweis: Obsidian-Vault eu nicht gefunden, links/ für Web-Clippings wird übersprungen."
+  EU_DIR=""
+fi
+
+LINKS_HINT=""
+LINKS_LINE=""
+if [ -n "$EU_DIR" ]; then
+  EU_REL="${EU_DIR#"$EU_VAULT"/}"
+  LINKS_HINT="- Web clippings for this story are in unterlagen/links/, a symlink to the Obsidian vault eu: ${EU_REL}/links/. Do not edit those."
+  LINKS_LINE="Web-Clippings: \`unterlagen/links/\` (Vault eu, \`${EU_REL}/links/\`)"$'\n\n'
+fi
+
+pick_apps() {
+  {
+    [ -d "$CDT_APP" ] && printf 'cdt\tCentral do Trabalho: README.md\n'
+    [ -d /Applications/Cursor.app ] && printf 'cursor\tCursor\n'
+    [ -d "/Applications/Visual Studio Code.app" ] && printf 'vscode\tVS Code\n'
+    [ -d /Applications/RStudio.app ] && printf 'rstudio\tRStudio\n'
+    { [ -d /Applications/QGIS.app ] || [ -d /Applications/QGIS-LTR.app ] || ls -d /Applications/QGIS*.app >/dev/null 2>&1; } && printf 'qgis\tQGIS\n'
+    if [ -d /Applications/iTerm.app ]; then
+      printf 'terminal\tiTerm: neuer Tab im Projektordner\n'
+    else
+      printf 'terminal\tTerminal: neues Fenster im Projektordner\n'
+    fi
+    printf 'shell\tKommandozeile: hier im Projektordner weitermachen\n'
+    printf 'finder\tFinder\n'
+  } | fzf "${FZF_OPTS[@]}" --multi --delimiter='\t' --with-nth=2 \
+      --prompt='Öffnen › ' --marker='✓ ' --bind='space:toggle+down' \
+      --header="$OUTLET/$YEAR/$MONTH/$FOLDER"$'\n'"LEERTASTE auswählen, ENTER bestätigen, ESC nichts öffnen" |
+    cut -f1
+}
+
+APPS=""
+if [ "${NEWSTORY_NO_OPEN:-}" = 1 ]; then
+  APPS=""
+elif [ "$INTERACTIVE" = 1 ]; then
+  APPS=$(pick_apps) || APPS=""
+else
+  APPS="cdt"
+fi
+
+wants() {
+  case $'\n'"$APPS"$'\n' in
+    *$'\n'"$1"$'\n'*) return 0 ;;
+  esac
+  return 1
+}
+
+mkdir -p "$PROJECT/mails" "$PROJECT/data_raw" "$PROJECT/analysis" "$PROJECT/grafiken" "$PROJECT/output" "$PROJECT/unterlagen/pdfs"
+if [ -n "$EU_DIR" ]; then
+  mkdir -p "$EU_DIR/links"
+  ln -s "$EU_DIR/links" "$PROJECT/unterlagen/links"
+else
+  mkdir -p "$PROJECT/unterlagen/links"
+fi
+
+cat > "$PROJECT/AGENTS.md" <<EOF
+# $TITLE
+
+Read README.md first. It holds Robin's notes on the story: the question, data,
+sources and links, contacts and notes. Keep its sections Methodik and Ergebnisse
+up to date when the analysis changes.
+
+## Folders
+
+- \`mails/\`: raw emails about the story, as .eml files dragged in from the mail app. Read them for context (contacts, data offers, answers), but never modify, rename or move them. Kept out of git.
+- \`data_raw/\`: raw data as downloaded. Never modify.
+- \`analysis/\`: scripts that get, clean and compute data. Read from \`data_raw/\`, write to \`output/\`. Numbered in the order they run when they build on each other (\`01_daten_laden.R\`, \`02_...\`). No charts here.
+- \`output/\`: results of \`analysis/\` (CSV, GeoPackage, rasters).
+- \`grafiken/\`: scripts that only build charts (Datawrapper \`dw_*.R\` with \`dw_status.R\`, ggplot). They read \`output/\` and reshape for the chart, but compute no new numbers.
+- No \`R/\` folder: that is only for R packages.
+- \`aktualisieren.R\` in the project root, if the project is updated regularly: runs \`analysis/\` and \`grafiken/\` in order.
+
+## Important files
+
+TODO
+
+## Things Codex should know
+
+- Never modify files in \`data_raw/\`.
+- Source documents (reports, PDFs) are in \`unterlagen/pdfs/\`.
+- Tell me if an analytical change affects important results.
+- Point out interesting journalistic findings or questions that emerge from the data.
+${CRS_HINT}
+${LINKS_HINT}
+EOF
+
+cat > "$PROJECT/README.md" <<EOF
+# $TITLE
+
+## Frage
+
+## Daten
+
+${CRS_LINE}
+## Quellen und Links
+
+${LINKS_LINE}## Gesprächspartner
+
+## Notizen
+
+## Methodik
+
+## Ergebnisse
+EOF
+
+cat > "$PROJECT/.gitignore" <<'EOF'
+mails/
+.DS_Store
+.Rhistory
+.RData
+*~
+.Rproj.user
+*.qgs~
+*.qgz~
+EOF
+
+cat > "$PROJECT/$SLUG.Rproj" <<'EOF'
+Version: 1.0
+RestoreWorkspace: Default
+SaveWorkspace: Default
+AlwaysSaveHistory: Default
+EnableCodeIndexing: Yes
+UseSpacesForTab: Yes
+NumSpacesForTab: 2
+Encoding: UTF-8
+VersionControl: Git
+EOF
+
+python3 - "$SCRIPT_DIR/templates/qgis-ltr-3.44.qgs" "$PROJECT/$SLUG.qgs" "$SLUG" "$TITLE" <<'PY'
+import pathlib, sys, xml.sax.saxutils
+template, dest, slug, title = sys.argv[1:]
+text = pathlib.Path(template).read_text(encoding="utf-8")
+text = text.replace('projectname="TEMPLATE_TITLE"', f'projectname="{slug}"', 1)
+text = text.replace("TEMPLATE_TITLE", xml.sax.saxutils.escape(title))
+pathlib.Path(dest).write_text(text, encoding="utf-8")
+PY
+python3 "$CRS_HELPER" qgs "$PROJECT/$SLUG.qgs" "$CRS_MAIN"
+
+if command -v git >/dev/null 2>&1; then
+  git -C "$PROJECT" init -q
+fi
+
+if [ "${NEWSTORY_NO_REGISTER:-}" != 1 ]; then
+  if ! python3 "$REGISTRY" add "$TITLE" "$PROJECT"; then
+    echo "Story created at $PROJECT, but registration failed. Repair the registry, then run pj refresh." >&2
+    exit 1
+  fi
+fi
+
+open_terminal() {
+  if [ -d /Applications/iTerm.app ]; then
+    osascript - "$PROJECT" >/dev/null <<'OSA'
+on run argv
+  tell application id "com.googlecode.iterm2"
+    if (exists current window) then
+      tell current window to create tab with default profile
+    else
+      create window with default profile
+    end if
+    tell current session of current window to write text "cd " & quoted form of (item 1 of argv)
+    activate
+  end tell
+end run
+OSA
+  else
+    osascript - "$PROJECT" >/dev/null <<'OSA'
+on run argv
+  tell application "Terminal"
+    do script "cd " & quoted form of (item 1 of argv)
+    activate
+  end tell
+end run
+OSA
+  fi
+}
+
+# The folder becomes Central do Trabalho's area and README.md is shown in it
+wants cdt && [ -d "$CDT_APP" ] && open -a "$CDT_APP" "$PROJECT" "$PROJECT/README.md"
+wants cursor  && open -a Cursor "$PROJECT"
+wants vscode  && open -a "Visual Studio Code" "$PROJECT"
+wants rstudio && open -a RStudio "$PROJECT/$SLUG.Rproj"
+wants qgis && open -a QGIS "$PROJECT/$SLUG.qgs"
+wants terminal && open_terminal
+wants finder  && open "$PROJECT"
+
+echo "Created: $PROJECT"
+printf '%s' "$CRS_LINE"
+if [ -n "$EU_DIR" ]; then
+  echo "Links: $EU_DIR/links"
+fi
+
+if wants shell; then
+  echo "Neue Shell in $PROJECT (exit führt zurück)."
+  cd "$PROJECT"
+  exec "${SHELL:-/bin/zsh}" -l
+fi

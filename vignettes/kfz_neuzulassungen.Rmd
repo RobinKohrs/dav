@@ -57,6 +57,8 @@ kein manuelles Link-Update nötig, wenn Statistik Austria neue Dateien veröffen
 ## 1 · `statistik_kfz_bestand()` — Kfz-Bestand (alle Fahrzeugtypen)
 
 Gibt den **Kfz-Bestand** (alle angemeldeten Fahrzeuge zum Stichtag) zurück.
+Die Zahlen umfassen **private und gewerbliche Halter gemeinsam** — es gibt
+keine Aufschlüsselung nach Haltergruppe.
 Der `type`-Parameter steuert, welche Dimension zurückgegeben wird.
 
 ### `type = "fahrzeugart"` (Standard) — Fahrzeugart × Bundesland
@@ -306,6 +308,7 @@ statistik_pkw_marken_zeitreihe() |>
 |---|---|
 | Statistik Austria – Kfz-Neuzulassungen | <https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen> |
 | Statistik Austria – Kfz-Bestand | <https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-bestand> |
+| Standard-Dokumentation Kfz-Statistik | <https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf> |
 | OGD API – PKW-Neuzulassungen nach Marken | <https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_fkfzul0759_OD_PkwNZL_1> |
 | Bundled historisches Excel (Sonderauswertung) | `system.file("extdata", "at_pkw_kraftstoff_hist_2006_2025.xlsx", package = "davR")` |
 

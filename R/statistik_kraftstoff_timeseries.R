@@ -4,6 +4,13 @@
 #' gebündelte Historik (2006–2025) mit den jeweils aktuellen Daten des laufenden
 #' Jahres, die dynamisch von der Statistik-Austria-Website geladen werden.
 #'
+#' Die Zahlen umfassen **alle Halter** (privat und gewerblich gemeinsam). Es
+#' gibt keine Aufschlüsselung nach Haltergruppe.
+#'
+#' Help: [Kfz-Neuzulassungen](https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen)
+#' (topic page),
+#' [Standard-Dokumentation Kfz-Statistik](https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf).
+#'
 #' @param fahrzeugtyp `"pkw"` (Standard) oder `NULL`.
 #'   * `"pkw"` — nur Personenkraftwagen Klasse M1; Zeitreihe 2006 bis heute.
 #'   * `NULL`  — alle Kfz-Typen; nur laufendes Jahr verfügbar, da die
@@ -32,6 +39,16 @@
 #'   \item{`date`}{`Date`: erster Tag des Monats.}
 #'   \item{`anzahl`}{Anzahl Neuzulassungen (Integer).}
 #' }
+#'
+#' @source Statistik Austria, Kfz-Neuzulassungen.
+#'   Topic page: \url{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen}
+#'   Historical PKW series (2006–2025): bundled special evaluation,
+#'   see [data_austria_pkw_kraftstoff_hist].
+#' @references Statistik Austria.
+#'   \emph{Standard-Dokumentation: Kfz-Statistik} (from 2008).
+#'   \url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}
+#' @seealso [statistik_kfz_neuzulassungen()], [statistik_pkw_marken_zeitreihe()],
+#'   [statistik_kfz_bestand()]
 #'
 #' @export
 #' @examples
@@ -73,7 +90,7 @@ statistik_neuzulassungen_zeitreihe <- function(
   # ---- 1. Gebündelte Historik (nur PKW) ----
   if (pkw_only) {
     if (verbose) cli::cli_alert_info("Loading bundled historical data (2006–2025, PKW only)...")
-    hist <- at_pkw_kraftstoff_hist
+    hist <- data_austria_pkw_kraftstoff_hist
     if (verbose) cli::cli_alert_success("{nrow(hist)} historical rows ({min(hist$date)} \u2013 {max(hist$date)})")
   } else {
     cli::cli_alert_warning(

@@ -11,7 +11,7 @@ read -p "Enter object-fit mode (cover/contain, default: contain): " obj_fit
 obj_fit=${obj_fit:-contain}
 read -p "Enable mobile full-width (counteract 20px padding)? (y/n, default: n): " mobile_fw
 mobile_fw=${mobile_fw:-n}
-read -p "Enter desktop width/shift (e.g. '80%' for width, '42.5px' for breakout shift, default: 42.5px): " desktop_sizing
+read -p "Enter desktop width/shift (0 or 0px = 615px column, '80%' centers that width, '42.5px' breaks out each side, default: 42.5px): " desktop_sizing
 desktop_sizing=${desktop_sizing:-42.5px}
 read -p "Enter output filename (leave empty to copy to clipboard): " output_file
 
@@ -25,35 +25,52 @@ else
 fi
 unique_class="dj-$rand_hash"
 
-# Determine Mobile CSS
+# Column width of the article text at der Standard.
+column_width="615px"
+
+# Mobile full-bleed only below the desktop breakpoint.
+# The article column is 615px, so a min-width: 768px rule never
+# runs inside that column and would leave the +40px rule in place.
 if [[ "$mobile_fw" =~ ^[Yy]$ ]]; then
-    mobile_css="width: calc(100% + 40px);
-  margin-left: -20px;"
-    desktop_reset="margin-left: 0;"
+    mobile_css="@media (max-width: 767px) {
+  .$unique_class {
+    width: calc(100% + 40px);
+    margin-left: -20px;
+  }
+}"
 else
-    mobile_css="width: 100%;"
-    desktop_reset=""
+    mobile_css=""
 fi
 
 # Determine Desktop CSS
 if [[ "$desktop_sizing" == *"%"* ]]; then
-    # Percentage width detected -> Center the image
     desktop_rules="width: $desktop_sizing;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    transform: none;"
+elif [[ "$desktop_sizing" =~ ^0+(\.0+)?(px)?$ ]]; then
+    # 0 and 0px mean the text column, not calc(100% + 0).
+    # A unitless 0 is also invalid inside calc(100% + (2 * 0)), so the
+    # wider mobile rule would otherwise stay active.
+    desktop_rules="width: $column_width;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
     transform: none;"
 else
-    # No percentage -> Assume breakout shift value (px/rem/etc)
-    desktop_rules="$desktop_reset
-    /* Apply the \"breakout\" effect to the picture container */
-    width: calc(100% + (2 * $desktop_sizing));
-    transform: translateX(-$desktop_sizing);"
+    desktop_rules="width: calc($column_width + (2 * $desktop_sizing));
+    position: relative;
+    left: 50%;
+    margin-left: 0;
+    transform: translateX(-50%);"
 fi
 
 html_content="<style>
 .$unique_class {
   display: block;
-  $mobile_css
+  width: 100%;
+  margin-left: 0;
 }
 
 .$unique_class img {
@@ -65,7 +82,9 @@ html_content="<style>
   border-radius: 4px;
 }
 
-/* Styles for desktop screens (768px and wider) */
+$mobile_css
+
+/* Desktop: article text column is ${column_width} */
 @media (min-width: 768px) {
   .$unique_class {
     $desktop_rules

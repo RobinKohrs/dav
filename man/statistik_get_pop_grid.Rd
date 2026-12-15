@@ -3,6 +3,12 @@
 \name{statistik_get_pop_grid}
 \alias{statistik_get_pop_grid}
 \title{Download Population Counts for the Statistik Austria INSPIRE Grid}
+\source{
+Statistik Austria, Bevölkerungsstand (Hauptwohnsitz) via STATatlas
+WMS, on the INSPIRE grid (\code{OGDEXT_RASTER_1}).
+Topic page: \url{https://www.statistik.at/statistiken/bevoelkerung-und-soziales/bevoelkerung/bevoelkerungsstand/bevoelkerung-zu-jahres-/-quartalsanfang}
+Grid metadata: \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_RASTER_1}
+}
 \usage{
 statistik_get_pop_grid(
   year,
@@ -39,6 +45,12 @@ Downloads the 1km or 250m INSPIRE LAEA grid shapefile from Statistik Austria,
 extracts cell centroids, and queries the WMS \code{GetFeatureInfo} endpoint to
 obtain population counts (Hauptwohnsitz) per grid cell.
 }
+\details{
+Help: \href{https://www.statistik.at/statistiken/bevoelkerung-und-soziales/bevoelkerung/bevoelkerungsstand/bevoelkerung-zu-jahres-/-quartalsanfang}{Bevölkerung zu Jahres-/Quartalsanfang}
+(topic page),
+\href{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/B_1/std_b_bevoelkerungsstand.pdf}{Standard-Dokumentation Bevölkerungsstand},
+\href{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_RASTER_1}{Regionalstatistische Rastereinheiten (OGD)}.
+}
 \examples{
 \dontrun{
 # 1km grid, Austria-wide
@@ -52,4 +64,12 @@ grid   <- statistik_get_1km_grid()
 result <- dplyr::left_join(grid, pop1km, by = "cell_id")
 }
 
+}
+\references{
+Statistik Austria.
+\emph{Standard-Dokumentation: Quartalsweise Statistik des Bevölkerungsstandes}.
+\url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/B_1/std_b_bevoelkerungsstand.pdf}
+}
+\seealso{
+\code{\link[=statistik_get_1km_grid]{statistik_get_1km_grid()}}, \link{geodata_austria_1km_centroids}
 }

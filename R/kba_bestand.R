@@ -67,7 +67,12 @@
 .kba_int <- function(x) {
   x <- trimws(as.character(x))
   v <- suppressWarnings(as.integer(gsub("[^0-9]", "", x)))
-  v[x %in% c("-", ".", "/", "")] <- NA_integer_
+  # KBA-Konvention:
+  #   "-"  = Null / keine Veränderung → 0
+  #   "."  = Wert unter 3 oder gesperrt → NA
+  #   "/"  = nicht zutreffend → NA
+  v[x %in% c(".", "/", "")] <- NA_integer_
+  v[x == "-"]               <- 0L
   v
 }
 

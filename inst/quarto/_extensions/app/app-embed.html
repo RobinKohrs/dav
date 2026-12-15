@@ -1,0 +1,44 @@
+<script>
+(function () {
+  if (window.__dstAppEmbed) return;
+  window.__dstAppEmbed = true;
+
+  function appFrames() {
+    return document.querySelectorAll("iframe[data-app-src]");
+  }
+
+  // Wie das CMS: Fenstergröße und Scrollposition an die App melden.
+  function sendParentParams(target) {
+    target.postMessage({
+      eventName: "dst.dom.updateParentParams",
+      payload: {
+        windowWidth: window.innerWidth,
+        windowHeight: window.innerHeight,
+        scrollPosition: window.scrollY
+      }
+    }, "*");
+  }
+
+  window.addEventListener("message", function (e) {
+    var msg = e.data;
+    if (!msg || typeof msg !== "object") return;
+    appFrames().forEach(function (iframe) {
+      if (iframe.contentWindow !== e.source) return;
+      if (msg.eventName === "dst.dom.iframeReady") sendParentParams(e.source);
+      if (msg.eventName === "dst.dom.resizeIframe" && msg.payload) {
+        iframe.style.height = msg.payload.contentHeight + "px";
+      }
+    });
+  });
+
+  window.addEventListener("resize", function () {
+    appFrames().forEach(function (iframe) {
+      if (iframe.contentWindow) sendParentParams(iframe.contentWindow);
+    });
+  });
+
+  appFrames().forEach(function (iframe) {
+    iframe.src = iframe.getAttribute("data-app-src");
+  });
+})();
+</script>

@@ -1,6 +1,6 @@
 ## data-raw/prepare-pkw-kraftstoff-hist.R
 ## Processes the Statistik Austria Excel (2006-2025) into a tidy tibble
-## and saves it as data/at_pkw_kraftstoff_hist.rda
+## and saves it as data/data_austria_pkw_kraftstoff_hist.rda
 ##
 ## Re-run this script whenever an updated Excel is received.
 
@@ -93,7 +93,7 @@ long <- tidyr::pivot_longer(
   values_to = "anzahl_raw"
 )
 
-at_pkw_kraftstoff_hist <- long |>
+data_austria_pkw_kraftstoff_hist <- long |>
   dplyr::transmute(
     bundesland   = bundesland,
     kraftstoffart = trimws(as.character(Category)),
@@ -111,12 +111,12 @@ at_pkw_kraftstoff_hist <- long |>
   tibble::as_tibble()
 
 cat(sprintf(
-  "at_pkw_kraftstoff_hist: %d rows | %d bundesland | %d kraftstoff | %s to %s\n",
-  nrow(at_pkw_kraftstoff_hist),
-  length(unique(at_pkw_kraftstoff_hist$bundesland)),
-  length(unique(at_pkw_kraftstoff_hist$kraftstoffart)),
-  min(at_pkw_kraftstoff_hist$date),
-  max(at_pkw_kraftstoff_hist$date)
+  "data_austria_pkw_kraftstoff_hist: %d rows | %d bundesland | %d kraftstoff | %s to %s\n",
+  nrow(data_austria_pkw_kraftstoff_hist),
+  length(unique(data_austria_pkw_kraftstoff_hist$bundesland)),
+  length(unique(data_austria_pkw_kraftstoff_hist$kraftstoffart)),
+  min(data_austria_pkw_kraftstoff_hist$date),
+  max(data_austria_pkw_kraftstoff_hist$date)
 ))
 
-usethis::use_data(at_pkw_kraftstoff_hist, overwrite = TRUE)
+usethis::use_data(data_austria_pkw_kraftstoff_hist, overwrite = TRUE)

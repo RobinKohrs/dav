@@ -8,6 +8,12 @@
 #' The dataset covers new passenger car (Pkw) registrations in Austria by
 #' brand and is updated monthly (typically around the 10th of the following
 #' month). Dimension lookup CSVs are downloaded automatically on each call.
+#' Counts include all holders (private and commercial together).
+#'
+#' Help: [Kfz-Neuzulassungen](https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen)
+#' (topic page),
+#' [OGD metadata](https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_fkfzul0759_OD_PkwNZL_1),
+#' [Standard-Dokumentation Kfz-Statistik](https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf).
 #'
 #' @param date_from Date or character `"YYYY-MM"`. Keep rows from this month
 #'   onward. `NULL` (default) returns the full series from January 2000.
@@ -31,7 +37,15 @@
 #'   \item{`anzahl`}{Integer count of new registrations.}
 #' }
 #'
-#' @source \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_fkfzul0759_OD_PkwNZL_1}
+#' @source Statistik Austria Open Data,
+#'   *Pkw-Neuzulassungen nach Marken ab Jänner 2000*
+#'   (`OGD_fkfzul0759_OD_PkwNZL_1`).
+#'   Metadata: \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_fkfzul0759_OD_PkwNZL_1}
+#'   Topic page: \url{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen}
+#' @references Statistik Austria.
+#'   \emph{Standard-Dokumentation: Kfz-Statistik} (from 2008).
+#'   \url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}
+#' @seealso [statistik_kfz_neuzulassungen()], [statistik_neuzulassungen_zeitreihe()]
 #'
 #' @importFrom dplyr left_join filter arrange
 #' @importFrom tibble as_tibble

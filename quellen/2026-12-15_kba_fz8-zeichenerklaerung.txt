@@ -1,0 +1,18 @@
+Kraftfahrt-Bundesamt, FZ 8 Neuzulassungen von Kraftfahrzeugen und Kraftfahrzeuganhängern, Monatsergebnisse November 2026
+Datei fz8_202611.xlsx, Blatt „Inhaltsverzeichnis“, Excel-Zeilen 42 bis 54, als Text abgeschrieben am 15. 12. 2026
+Quelle: https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz8 (Datei heruntergeladen am 14. 12. 2026)
+Format: Zeilennummer im Blatt | Zellen der Zeile, getrennt mit |
+
+ 42 | Zeichenerklärung
+ 43 | 
+ 44 | 0 | mehr als nichts, aber weniger als die Hälfte der kleinsten verwendeten Einheit
+ 45 | - | nichts vorhanden oder keine Veränderung
+ 46 | . | Zahlenwert unbekannt oder geheim zu halten
+ 47 | / | Wert nicht sicher genug
+ 48 | () | Aussagewert eingeschränkt
+ 49 | X | Aussage nicht sinnvoll oder Werte nicht vergleichbar
+ 50 | r | berichtigte Zahl
+ 51 | p | vorläufige Zahl
+ 52 | __ oder | | grundsätzliche Änderung innerhalb einer Reihung, die den zeitlichen Vergleich beeinträchtigt
+ 53 | 
+ 54 | Aufgrund von Rundungen können die Gesamtwerte von der Summe der einzelnen Werte abweichen.

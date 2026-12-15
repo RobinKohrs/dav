@@ -1,0 +1,128 @@
+---
+title: "PERSIANN satellite precipitation"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{PERSIANN satellite precipitation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE
+)
+```
+
+# When to use PERSIANN
+
+`persiann_get_precip()` downloads the **operational CHRS PERSIANN** product
+(Precipitation Estimation from Remotely Sensed Information using Artificial
+Neural Networks) from UC Irvine. It is a public HTTP archive: **no login**.
+
+Use PERSIANN when:
+
+- you need a **quick global (60°S–60°N) field** and do not have a NASA PPS account
+- **hourly to yearly** accumulations from one consistent 0.25° grid are enough
+- a **~2 day** delay is acceptable
+- you are prototyping, teaching, or producing a map that does not need GPM microwave detail
+
+Use **IMERG** instead (see `vignette("imerg")`) when you need **0.1° / 30-minute**
+data, polar coverage, ~4 hour latency, or the gauge-calibrated Final run.
+
+| | PERSIANN (this vignette) | IMERG Early |
+|---|---|---|
+| Provider | UCI CHRS | NASA GPM / PPS |
+| Grid | 0.25° (~25 km) | 0.1° (~10 km, geographic) |
+| Domain | 60°S–60°N | 90°S–90°N |
+| Finest step | 1 hour | 30 minutes |
+| Latency | ~2 days | ~4–5 hours |
+| Login | none | PPS email (Basic Auth) |
+| Format | big-endian `.bin.gz` | GeoTIFF (scale ×10) |
+| Record | March 2000–present | June 2000–present (V07) |
+| Best for | simple public maps, coarse hydrology | hazards, NRT, finer storms |
+
+This is **not** PERSIANN-CDR (the climate-data record). CDR is a different,
+bias-corrected product.
+
+# Last five days, whole globe
+
+PERSIANN near-real-time files typically appear with a two-day delay. Ending
+the window at `Sys.Date() - 2` usually hits the latest complete days:
+
+```{r}
+library(davR)
+
+end   <- Sys.Date() - 2
+start <- end - 4   # five UTC days, inclusive
+
+r <- persiann_get_precip(start, end, timestep = "daily")
+r
+terra::plot(terra::app(r, sum, na.rm = TRUE),
+            main = "PERSIANN 5-day precipitation (mm)")
+```
+
+`r` is a `SpatRaster` with one layer per day, units millimetres, longitude
+0–360. Crop after download, or pass `bbox` so only the window is kept:
+
+```{r}
+r_at <- persiann_get_precip(
+  start, end,
+  timestep = "daily",
+  bbox = c(9, 17, 46, 49)   # xmin, xmax, ymin, ymax
+)
+```
+
+# Point time series
+
+```{r}
+persiann_get_precip(
+  "2024-07-01", "2024-07-07",
+  timestep = "daily",
+  lon = 16.37,
+  lat = 48.21
+)
+```
+
+Longitude may be −180–180 or 0–360.
+
+# Time steps
+
+The same function covers every operational PERSIANN folder:
+
+```{r}
+persiann_get_precip("2024-07-01", "2024-07-01 06", "hourly",  lon = 16.37, lat = 48.21)
+persiann_get_precip("2024-07-01", "2024-07-01 18", "3hourly", lon = 16.37, lat = 48.21)
+persiann_get_precip("2024-07-01", "2024-07-01 18", "6hourly", lon = 16.37, lat = 48.21)
+persiann_get_precip("2024-01", "2024-06", "monthly", lon = 16.37, lat = 48.21)
+persiann_get_precip(2020, 2023, "yearly", lon = 16.37, lat = 48.21)
+```
+
+Portal aliases such as `"1hrly"` / `"3hrly"` also work. Values are millimetres
+**over that step** (the hour, the day, the month, …).
+
+Files are cached under `tools::R_user_dir("davR", "cache")/persiann` unless you
+set `dest_dir`.
+
+# How it differs from IMERG in practice
+
+- **Algorithm.** PERSIANN is an IR brightness-temperature neural net, updated
+  when independent rain estimates exist. IMERG morphs **passive microwave**
+  retrievals and fills gaps with IR; Final IMERG is also **gauge-calibrated**.
+- **Storms.** Isolated convective cells are sharper in IMERG (0.1°) than in
+  PERSIANN (0.25°).
+- **Poles.** PERSIANN stops at 60°. IMERG writes a global 90° grid (quality
+  drops toward the poles).
+- **Operational vs research.** For a published climatology, prefer IMERG
+  **Final**, not this operational PERSIANN feed and not IMERG Early.
+
+```{r}
+# Same five days, finer NASA product (needs PPS credentials)
+# library(davR)
+# imerg_set_credentials("you@example.com")
+# imerg_get_precip(start, end, timestep = "daily", run = "early")
+```
+
+See `vignette("imerg")` for Early / Late / Final, directory discovery, and
+integer scaling.

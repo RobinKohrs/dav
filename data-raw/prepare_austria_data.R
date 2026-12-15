@@ -18,7 +18,7 @@ library(usethis)
 target_resolutions = c("60", "10", "01") # Low, Medium, High example
 
 # --- Data Fetching and Processing ---
-austria_shapes_list = list()
+geodata_austria_country_list = list()
 
 for (res in target_resolutions) {
   cat("Fetching Austria shape for resolution:", res, "\n")
@@ -39,7 +39,7 @@ for (res in target_resolutions) {
       )
 
     # Store in the list with resolution as the name
-    austria_shapes_list[[res]] = shape_processed
+    geodata_austria_country_list[[res]] = shape_processed
 
   }, error = function(e) {
     warning("Failed to download/process resolution ", res, ": ", e$message)
@@ -50,15 +50,13 @@ for (res in target_resolutions) {
 
 # --- Save the Data Object ---
 # Check if we actually got any data
-if (length(austria_shapes_list) > 0) {
-  # Save the *list* containing all shapes as a single .rda file in data/
-  # Naming the list object clearly is good practice
-  austria_shapes = austria_shapes_list
-  usethis::use_data(austria_shapes, overwrite = TRUE)
-  cat("Successfully saved austria_shapes object to data/austria_shapes.rda\n")
+if (length(geodata_austria_country_list) > 0) {
+  geodata_austria_country = geodata_austria_country_list
+  usethis::use_data(geodata_austria_country, overwrite = TRUE)
+  cat("Successfully saved geodata_austria_country to data/geodata_austria_country.rda\n")
 } else {
   stop("Failed to retrieve any shape data. Aborting.")
 }
 
 # --- Clean up ---
-rm(target_resolutions, res, shape, shape_processed, austria_shapes_list, austria_shapes)
+rm(target_resolutions, res, shape, shape_processed, geodata_austria_country_list, geodata_austria_country)

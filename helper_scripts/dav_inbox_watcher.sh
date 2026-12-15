@@ -1,15 +1,15 @@
 #!/bin/bash
 # dav_inbox_watcher.sh
 #
-# Called by launchd whenever ~/vault/work/inbox/ changes.
+# Called by launchd whenever ~/vault/vault_work_ai/inbox/ changes.
 # Converts any new .eml or .mbox files to Markdown and writes them
-# directly to ~/vault/work/sources/emails/YYYY-MM/ (wikilink-ready).
+# directly to ~/vault/vault_work_ai/sources/emails/ (wikilink-ready).
 # Originals are moved to inbox/.done/.
 
 UV="/opt/homebrew/bin/uv"
 SCRIPT="$HOME/projects/personal/davR/helper_scripts/python/dav_mbox_to_text.py"
-INBOX="$HOME/vault/work/inbox"
-DEST="$HOME/vault/work/sources/emails/inbox"
+INBOX="$HOME/vault/vault_work_ai/inbox"
+DEST="$HOME/vault/vault_work_ai/sources/emails/inbox"
 DONE="$INBOX/.done"
 LOCK="/tmp/dav-inbox-watcher.lock"
 
@@ -21,7 +21,7 @@ trap 'rm -f "$LOCK"' EXIT
 mkdir -p "$DONE" "$DEST"
 
 _notify() {
-    /usr/bin/python3 "$HOME/vault/work/scripts/vault_notify.py" "DAV Inbox" "$1" 2>>/tmp/dav-inbox-watcher.err || \
+    /usr/bin/python3 "$HOME/vault/vault_work_ai/scripts/vault_notify.py" "DAV Inbox" "$1" 2>>/tmp/dav-inbox-watcher.err || \
         osascript -e "display notification \"$(printf '%s' "$1" | sed 's/"/\\"/g')\" with title \"DAV Inbox\" sound name \"Ping\"" 2>/dev/null || true
 }
 

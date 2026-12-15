@@ -1,4 +1,4 @@
-## Prepare at_1km_centroids dataset
+## Prepare geodata_austria_1km_centroids dataset
 ##
 ## Reads raw centroids (WGS84 lon/lat) for every populated 1km INSPIRE grid
 ## cell in Austria and adds the standard INSPIRE cell identifier derived from
@@ -24,7 +24,7 @@ cell_id <- paste0(
   "E",   floor(coords_3035[, "X"] / 1000)
 )
 
-at_1km_centroids        <- pts_4326
-at_1km_centroids$cell_id <- cell_id
+geodata_austria_1km_centroids         <- pts_4326
+geodata_austria_1km_centroids$cell_id <- cell_id
 
-usethis::use_data(at_1km_centroids, overwrite = TRUE)
+usethis::use_data(geodata_austria_1km_centroids, overwrite = TRUE)

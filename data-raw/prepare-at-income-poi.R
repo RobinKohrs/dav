@@ -3,7 +3,7 @@
 
 library(sf)
 
-at_income_poi <- sf::st_read(
+geodata_austria_zaehlsprengel_poi <- sf::st_read(
     here::here("data-raw", "at_income_poi.geojson"),
     quiet = TRUE
 ) |>
@@ -11,7 +11,7 @@ at_income_poi <- sf::st_read(
     sf::st_set_crs(31287) |>
     # Rename g_id to ZGEB so it matches the expected column in statistik_get_zsp_einkommen()
     dplyr::rename(ZGEB = g_id) |>
-    # Reproject to EPSG:3857 (Pseudo-Mercator) matching the WMS service and wien_income_poi
+    # Reproject to EPSG:3857 matching the WMS service and geodata_vienna_zaehlbezirke_poi
     sf::st_transform(3857)
 
-usethis::use_data(at_income_poi, overwrite = TRUE)
+usethis::use_data(geodata_austria_zaehlsprengel_poi, overwrite = TRUE)

@@ -3,11 +3,17 @@
 \name{statistik_get_zsp_einkommen}
 \alias{statistik_get_zsp_einkommen}
 \title{Get Zählsprengel Income Data from Statistik Austria}
+\source{
+Statistik Austria, Integrierte Lohn- und Einkommensteuerstatistik,
+via STATatlas WMS at Zählsprengel level.
+Topic page: \url{https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/oeffentliche-finanzen/steuerstatistiken/integrierte-lohn-und-einkommensteuerstatistik}
+Zählsprengel geodata: \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_ZSP_1}
+}
 \usage{
 statistik_get_zsp_einkommen(
   year,
   income_var = c("pers_geseink", "pers_netto", "hh_geseink", "hh_netto"),
-  poi = at_income_poi,
+  poi = geodata_austria_zaehlsprengel_poi,
   sleep_ms = 10,
   cache_dir = "/Volumes/rr/geodata/österreich/einkommen_zählsprengel",
   verbose = TRUE
@@ -22,8 +28,8 @@ statistik_get_zsp_einkommen(
 \item{poi}{An sf object with point geometry (poles of inaccessibility or
 centroids) and a \code{ZGEB} column identifying each Zählsprengel. Must be in
 EPSG:3857 or any CRS (will be reprojected automatically). Defaults to the
-bundled \link{wien_income_poi} dataset covering all Vienna Zählsprengel.
-For Austria-wide data use the \code{at_zsp_poi} dataset.}
+bundled \link{geodata_austria_zaehlsprengel_poi} dataset covering all Austrian
+Zählsprengel. For Vienna Zählbezirke use \link{geodata_vienna_zaehlbezirke_poi}.}
 
 \item{sleep_ms}{Integer. Delay in milliseconds between requests (default: 100).}
 
@@ -55,10 +61,16 @@ Four income variables are available:
 \item{\code{"hh_geseink"}}{Mean total income incl. transfer payments per household.}
 \item{\code{"hh_netto"}}{Mean net income per household.}
 }
+
+Help: \href{https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/oeffentliche-finanzen/steuerstatistiken/integrierte-lohn-und-einkommensteuerstatistik}{Integrierte Lohn- und Einkommensteuerstatistik}
+(topic page),
+\href{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/VW/std_v_integr_lohn-u_einkommensteuerstatistik.pdf}{Standard-Dokumentation},
+\href{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_ZSP_1}{Zählsprengel (OGD)},
+\href{https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/regionalstatistisches-datenangebot}{Regionalstatistisches Datenangebot}.
 }
 \examples{
 \dontrun{
-# Gesamteinkommen per person for 2022 (Vienna, default poi)
+# Gesamteinkommen per person for 2022 (Austria-wide default poi)
 statistik_get_zsp_einkommen(2022)
 
 # Nettoeinkommen per person
@@ -68,8 +80,16 @@ statistik_get_zsp_einkommen(2022, income_var = "pers_netto")
 statistik_get_zsp_einkommen(2022, income_var = "hh_geseink",
   cache_dir = "data/cache")
 
-# Austria-wide using at_zsp_poi
-statistik_get_zsp_einkommen(2022, poi = at_zsp_poi)
+# Vienna Zählbezirke only
+statistik_get_zsp_einkommen(2022, poi = geodata_vienna_zaehlbezirke_poi)
 }
 
+}
+\references{
+Statistik Austria.
+\emph{Standard-Dokumentation: Integrierte Lohn- und Einkommensteuerstatistik}.
+\url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/VW/std_v_integr_lohn-u_einkommensteuerstatistik.pdf}
+}
+\seealso{
+\link{geodata_austria_zaehlsprengel_poi}, \link{geodata_vienna_zaehlbezirke_poi}
 }

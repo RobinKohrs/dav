@@ -4,7 +4,8 @@
 \alias{statistik_kfz_bestand}
 \title{Kfz-Bestand nach Fahrzeugart oder Kraftstoffart (Zeitreihe)}
 \source{
-\url{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-bestand}
+Statistik Austria, Kfz-Bestand.
+Topic page: \url{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-bestand}
 }
 \usage{
 statistik_kfz_bestand(
@@ -73,6 +74,16 @@ quarter. PKW only × Kraftstoffart × Bundesland.}
 }
 
 Files are discovered dynamically from the Statistik Austria page.
+
+Counts are \strong{all registered vehicles} at the reference date: private and
+commercial holders together. The public ODS tables have no
+\code{privat}/\code{gewerblich} split. Excluded are vehicles of the Ministry of
+Defence and plates for test/transfer drives (Probefahrten,
+Überstellungsfahrten).
+
+Help: \href{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-bestand}{Kfz-Bestand}
+(topic page),
+\href{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}{Standard-Dokumentation Kfz-Statistik}.
 }
 \examples{
 \dontrun{
@@ -94,4 +105,12 @@ statistik_kfz_bestand(type = "kraftstoff") |>
   dplyr::filter(fahrzeugart == "Personenkraftwagen Klasse M1",
                 kraftstoffart == "Elektro")
 }
+}
+\references{
+Statistik Austria.
+\emph{Standard-Dokumentation: Kfz-Statistik} (from 2008).
+\url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}
+}
+\seealso{
+\code{\link[=statistik_kfz_neuzulassungen]{statistik_kfz_neuzulassungen()}}, \code{\link[=statistik_neuzulassungen_zeitreihe]{statistik_neuzulassungen_zeitreihe()}}
 }

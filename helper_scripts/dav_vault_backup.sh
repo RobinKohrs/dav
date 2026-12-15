@@ -5,7 +5,7 @@
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
-VAULT="$HOME/vault/work"
+VAULT="$HOME/vault/vault_work_ai"
 LOG="/tmp/dav-vault-backup.out"
 
 cd "$VAULT" || exit 1

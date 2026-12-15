@@ -3,6 +3,10 @@
 \name{statistik_kfz_neuzulassungen}
 \alias{statistik_kfz_neuzulassungen}
 \title{Kfz-Neuzulassungen nach Kraftstoffart oder Marke (aktuelles Jahr + Jahressummen)}
+\source{
+Statistik Austria, Kfz-Neuzulassungen.
+Topic page: \url{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen}
+}
 \usage{
 statistik_kfz_neuzulassungen(
   type = c("kraftstoff", "marken"),
@@ -54,8 +58,18 @@ Columns: \code{monat}, \code{bundesland}, \code{fahrzeugtyp}, \code{kraftstoffar
 Current year only (monthly sheets).
 Columns: \code{monat}, \code{marke}, \code{fahrzeugtyp}, \code{anzahl}.
 For PKW brand data since January 2000 use
-\code{\link[=statistik_get_pkw_neuzulassungen]{statistik_get_pkw_neuzulassungen()}}.}
+\code{\link[=statistik_pkw_marken_zeitreihe]{statistik_pkw_marken_zeitreihe()}}.}
 }
+
+Counts include \strong{all holders} (private and commercial together). There is
+no \code{privat}/\code{gewerblich} split in the ODS files this function reads.
+Statistik Austria publishes a separate table \emph{Pkw-Neuzulassungen nach
+Fahrzeughalter:in} that is not parsed here. Military vehicles and
+test/transfer plates are excluded.
+
+Help: \href{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen}{Kfz-Neuzulassungen}
+(topic page),
+\href{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}{Standard-Dokumentation Kfz-Statistik}.
 }
 \examples{
 \dontrun{
@@ -75,4 +89,13 @@ statistik_kfz_neuzulassungen("marken")
 # For PKW brand data since 2000, use:
 statistik_pkw_marken_zeitreihe(date_from = "2020-01")
 }
+}
+\references{
+Statistik Austria.
+\emph{Standard-Dokumentation: Kfz-Statistik} (from 2008).
+\url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}
+}
+\seealso{
+\code{\link[=statistik_neuzulassungen_zeitreihe]{statistik_neuzulassungen_zeitreihe()}}, \code{\link[=statistik_pkw_marken_zeitreihe]{statistik_pkw_marken_zeitreihe()}},
+\code{\link[=statistik_kfz_bestand]{statistik_kfz_bestand()}}
 }

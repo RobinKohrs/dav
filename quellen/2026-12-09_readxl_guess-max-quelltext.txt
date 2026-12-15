@@ -1,0 +1,17 @@
+Paket readxl 1.4.5 · Quelltext von readxl:::check_guess_max und readxl:::read_excel_ (installiert)
+
+check_guess_max <- function (guess_max, max_limit = .Machine$integer.max%/%100) 
+{
+    guess_max <- check_non_negative_integer(guess_max, "guess_max")
+    if (guess_max > max_limit) {
+        warning("`guess_max` is a very large value, setting to `", 
+            max_limit, "` to avoid exhausting memory", call. = FALSE)
+        guess_max <- max_limit
+    }
+    guess_max
+}
+<bytecode: 0x1216c0f88>
+<environment: namespace:readxl>
+
+# max_limit im Aufruf:
+    guess_max <- check_guess_max(guess_max)

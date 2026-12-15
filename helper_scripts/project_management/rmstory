@@ -1,0 +1,201 @@
+#!/usr/bin/env bash
+
+# Remove a project and everything newstory created for it: the project folder,
+# the story's folder in the eu vault (links/, in older stories also the notes),
+# the registry entry and, for stories made before 2026-10-13, the story note in
+# vault_work_ai and the Raycast notes command. Files go to the macOS Trash.
+# Only registered projects or dated story folders can be removed.
+
+set -euo pipefail
+
+BASE="${NEWSTORY_BASE:-$HOME/projects}"
+VAULT="${NEWSTORY_VAULT:-$HOME/vault/vault_work_ai}"
+EU_VAULT="${NEWSTORY_EU_VAULT:-$HOME/vault/eu}"
+RAYCAST_DIR="${NEWSTORY_RAYCAST_DIR:-$HOME/Documents/raycast_shell_command}"
+CONFIG="${PROJECTS_CONFIG_FILE:-$HOME/.config/dav/projects.json}"
+
+command -v python3 >/dev/null 2>&1 || { echo "Missing dependency: python3" >&2; exit 1; }
+SCRIPT_DIR=$(python3 -c 'import pathlib, sys; print(pathlib.Path(sys.argv[1]).resolve().parent)' "${BASH_SOURCE[0]}")
+REGISTRY="$SCRIPT_DIR/dav_project_registry.py"
+
+usage() {
+  cat <<'EOF'
+Usage: rmstory [--yes] [name|path]
+
+  rmstory                   (Auswahl per fzf)
+  rmstory waffen
+  rmstory ~/projects/dst/2026/09/2026-09-waffen
+  rmstory .
+EOF
+  exit 1
+}
+
+canonical() {
+  python3 -c 'import os, sys; print(os.path.realpath(os.path.expanduser(sys.argv[1])))' "$1"
+}
+
+registry_rows() {
+  python3 - "$CONFIG" <<'PY'
+import json, pathlib, sys
+file = pathlib.Path(sys.argv[1])
+if file.exists():
+    for row in json.loads(file.read_text(encoding="utf-8"))["projects"]:
+        print(f"{row['name']}\t{row['path']}")
+PY
+}
+
+pick_candidates() {
+  python3 - "$CONFIG" "$BASE" "$PWD" <<'PY'
+import json, os, pathlib, re, sys
+config, base, cwd = sys.argv[1:]
+rows = []
+file = pathlib.Path(config)
+if file.exists():
+    rows = [(r["name"], r["path"]) for r in json.loads(file.read_text(encoding="utf-8"))["projects"]]
+known = {os.path.realpath(path) for _, path in rows}
+for folder in sorted(pathlib.Path(base).expanduser().glob("*/[0-9][0-9][0-9][0-9]/[0-9][0-9]/*")):
+    if folder.is_dir() and re.match(r"\d{4}-\d{2}-.", folder.name) and os.path.realpath(folder) not in known:
+        rows.append((f"{folder.name} (nicht registriert)", str(folder)))
+here = os.path.realpath(cwd) + "/"
+rows.sort(key=lambda row: not here.startswith(os.path.realpath(row[1]) + "/"))
+for name, path in rows:
+    print(f"{name}\t{path}")
+PY
+}
+
+move_to_trash() {
+  local dir="${RMSTORY_TRASH_DIR:-}"
+  if [ -z "$dir" ] && [ -x /usr/bin/trash ]; then
+    /usr/bin/trash "$1"
+    return
+  fi
+  dir="${dir:-$HOME/.Trash}"
+  mkdir -p "$dir"
+  mv "$1" "$(mktemp -d "$dir/rmstory.XXXXXX")/"
+}
+
+YES=0
+TARGET=""
+for arg in "$@"; do
+  case "$arg" in
+    -y|--yes) YES=1 ;;
+    -h|--help) usage ;;
+    *) TARGET="$arg" ;;
+  esac
+done
+
+ROWS=$(registry_rows)
+
+if [ -z "$TARGET" ]; then
+  if ! [ -t 0 ] || ! command -v fzf >/dev/null 2>&1; then
+    usage
+  fi
+  PICK=$(pick_candidates |
+    fzf --height=~60% --layout=reverse --border=rounded --info=hidden \
+      --delimiter='\t' --prompt='Entfernen › ' \
+      --header='Welches Projekt soll in den Papierkorb?' \
+      --preview='ls -la {2}' --preview-window=right,50%) || exit 130
+  TARGET=$(printf '%s' "$PICK" | cut -f2)
+fi
+
+if [ -e "$TARGET" ]; then
+  PROJECT=$(canonical "$TARGET")
+else
+  PROJECT=$(printf '%s\n' "$ROWS" | awk -F'\t' -v n="$TARGET" '$1 == n { print $2 }')
+  if [ -z "$PROJECT" ]; then
+    PROJECT=$(canonical "$TARGET")
+  fi
+fi
+
+NAMES=""
+while IFS=$'\t' read -r name path; do
+  [ -n "$name" ] || continue
+  path=$(canonical "$path")
+  if [ "$path" = "$PROJECT" ]; then
+    NAMES="$NAMES$name"$'\n'
+  elif [ "${path#"$PROJECT"/}" != "$path" ]; then
+    echo "Abbruch: $PROJECT enthält ein anderes Projekt ($name)." >&2
+    exit 1
+  fi
+done <<< "$ROWS"
+
+FOLDER=$(basename "$PROJECT")
+IS_STORY=0
+if printf '%s' "$FOLDER" | grep -Eq '^[0-9]{4}-[0-9]{2}-.+'; then
+  IS_STORY=1
+fi
+
+for forbidden in / "$HOME" "$(canonical "$BASE")"; do
+  if [ "$PROJECT" = "$forbidden" ]; then
+    echo "Abbruch: $PROJECT wird nicht entfernt." >&2
+    exit 1
+  fi
+done
+if [ -z "$NAMES" ] && [ "$IS_STORY" != 1 ]; then
+  echo "Abbruch: $PROJECT ist weder registriert noch ein Story-Ordner (JJJJ-MM-titel)." >&2
+  exit 1
+fi
+
+ITEMS=()
+[ -d "$PROJECT" ] && ITEMS+=("$PROJECT")
+
+if [ "$IS_STORY" = 1 ]; then
+  SLUG="${FOLDER#????-??-}"
+  REL="${PROJECT#"$(canonical "$BASE")"/}"
+  OUTLET="${REL%%/*}"
+
+  [ -f "$VAULT/stories/$FOLDER.md" ] && ITEMS+=("$VAULT/stories/$FOLDER.md")
+  case "$OUTLET" in
+    dst) [ -d "$EU_VAULT/work/dst/01_Projekte/$FOLDER" ] && ITEMS+=("$EU_VAULT/work/dst/01_Projekte/$FOLDER") ;;
+    ndr) [ -d "$EU_VAULT/work/ndr/projekte/$FOLDER" ] && ITEMS+=("$EU_VAULT/work/ndr/projekte/$FOLDER") ;;
+  esac
+  [ -f "$RAYCAST_DIR/notes-$OUTLET-$SLUG.sh" ] && ITEMS+=("$RAYCAST_DIR/notes-$OUTLET-$SLUG.sh")
+fi
+
+if [ "${#ITEMS[@]}" -eq 0 ] && [ -z "$NAMES" ]; then
+  echo "Nichts zu entfernen für: $PROJECT" >&2
+  exit 1
+fi
+
+echo "In den Papierkorb:"
+for item in "${ITEMS[@]+"${ITEMS[@]}"}"; do
+  echo "  ${item/#$HOME/~}"
+done
+if [ -n "$NAMES" ]; then
+  printf '%s' "$NAMES" | while IFS= read -r name; do
+    echo "  Registry-Eintrag: $name"
+  done
+fi
+
+if [ -d "$PROJECT/.git" ] && command -v git >/dev/null 2>&1; then
+  CHANGES=$(git -C "$PROJECT" status --porcelain 2>/dev/null | wc -l | tr -d ' ')
+  REMOTES=$(git -C "$PROJECT" remote 2>/dev/null | wc -l | tr -d ' ')
+  [ "$CHANGES" != 0 ] && echo "Achtung: $CHANGES nicht committete Änderung(en)."
+  [ "$REMOTES" = 0 ] && echo "Achtung: kein Git-Remote, es gibt keine Kopie woanders."
+fi
+
+if [ "$YES" != 1 ]; then
+  if command -v gum >/dev/null 2>&1 && [ -t 0 ]; then
+    gum confirm --default=false "Wirklich entfernen?" || { echo "Abgebrochen."; exit 1; }
+  else
+    read -r -p "Wirklich entfernen? [j/N] " answer
+    case "$answer" in
+      j|J|y|Y) ;;
+      *) echo "Abgebrochen."; exit 1 ;;
+    esac
+  fi
+fi
+
+for item in "${ITEMS[@]+"${ITEMS[@]}"}"; do
+  move_to_trash "$item"
+done
+if [ -n "$NAMES" ]; then
+  printf '%s' "$NAMES" | while IFS= read -r name; do
+    python3 "$REGISTRY" remove "$name" >/dev/null
+  done
+fi
+
+echo "Entfernt: ${PROJECT/#$HOME/~}"
+case "$(canonical "$PWD")/" in
+  "$PROJECT"/*) echo "Du bist noch im gelöschten Ordner: cd ~" ;;
+esac

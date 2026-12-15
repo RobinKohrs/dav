@@ -13,3 +13,10 @@ __pycache__/
 
 # R history
 .Rhistory
+
+# Local download caches (not part of the package)
+_wiener_linien_cache/
+_copernicus_dem_cache/
+
+# Eigenes Git-Projekt (Lawinenkarte)
+lawinenkarte/

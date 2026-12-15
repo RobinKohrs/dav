@@ -21,8 +21,18 @@
 #'     Current year only (monthly sheets).
 #'     Columns: `monat`, `marke`, `fahrzeugtyp`, `anzahl`.
 #'     For PKW brand data since January 2000 use
-#'     [statistik_get_pkw_neuzulassungen()].}
+#'     [statistik_pkw_marken_zeitreihe()].}
 #' }
+#'
+#' Counts include **all holders** (private and commercial together). There is
+#' no `privat`/`gewerblich` split in the ODS files this function reads.
+#' Statistik Austria publishes a separate table *Pkw-Neuzulassungen nach
+#' Fahrzeughalter:in* that is not parsed here. Military vehicles and
+#' test/transfer plates are excluded.
+#'
+#' Help: [Kfz-Neuzulassungen](https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen)
+#' (topic page),
+#' [Standard-Dokumentation Kfz-Statistik](https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf).
 #'
 #' @param type Character. One of `"kraftstoff"` (default) or `"marken"`.
 #' @param year Integer scalar. The year to retrieve. `NULL` (default) uses the
@@ -39,6 +49,14 @@
 #' @param page_url The Statistik Austria page to discover ODS links from.
 #'
 #' @return A `tibble` in long format. All counts are integer.
+#'
+#' @source Statistik Austria, Kfz-Neuzulassungen.
+#'   Topic page: \url{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen}
+#' @references Statistik Austria.
+#'   \emph{Standard-Dokumentation: Kfz-Statistik} (from 2008).
+#'   \url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}
+#' @seealso [statistik_neuzulassungen_zeitreihe()], [statistik_pkw_marken_zeitreihe()],
+#'   [statistik_kfz_bestand()]
 #'
 #' @importFrom readODS list_ods_sheets read_ods
 #' @importFrom tidyr pivot_longer

@@ -24,8 +24,8 @@
 #   dav_mbox_to_text mail.mbox | llm "summarize"
 #
 #   # Recommended for wiki vault — one .md per email, wikilink-ready:
-#   dav_mbox_to_text mail.mbox --split-dir ~/vault/work/sources/emails/
-#   dav_mbox_to_text message.eml --split-dir ~/vault/work/sources/emails/
+#   dav_mbox_to_text mail.mbox --split-dir ~/vault/vault_work_ai/sources/emails/
+#   dav_mbox_to_text message.eml --split-dir ~/vault/vault_work_ai/sources/emails/
 # ---
 
 import argparse
@@ -71,7 +71,7 @@ def _slugify(text, max_len=60):
     return text[:max_len].rstrip("-")
 
 
-# Robin's employer signatures — see ~/vault/work/profil.md
+# Robin's employer signatures — see ~/vault/vault_work_ai/profil.md
 _DST_SIGNALS = (
     "@derstandard.at",
     "team daten & interaktiv",

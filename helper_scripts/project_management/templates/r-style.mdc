@@ -65,7 +65,9 @@ ggsave(here("output", "kfz_trend.png"), plot, width = 10, height = 6)
 - `data/geo/` — geodata (shapefiles, GeoPackage, raster)
 - `output/` — all generated outputs: charts, tables, exports
 - `docs/` — Quarto documents and reports
-- `R/` — R scripts
+- `analysis/` — R scripts that get, clean and compute data (write to `output/`)
+- `grafiken/` — R scripts that only build charts (Datawrapper, ggplot), reading `output/`
+- no `R/` folder in projects, that is for R packages only
 
 ## ggplot2
 

@@ -3,6 +3,11 @@
 \name{at_get_gemeinden}
 \alias{at_get_gemeinden}
 \title{Get Austrian Gemeinde Geodaten for Any Year}
+\source{
+Statistik Austria Open Data, municipal boundaries (\code{OGDEXT_GEM_1}),
+via WFS.
+Metadata: \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_GEM_1}
+}
 \usage{
 at_get_gemeinden(year, cache = TRUE)
 }
@@ -19,6 +24,10 @@ An sf object containing gemeinde geodaten for the specified year
 Downloads and returns Austrian gemeinde (municipality) geodaten for any year
 from 2011 to 2025. The data is downloaded on-demand and returned as an sf object.
 }
+\details{
+Help: \href{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_GEM_1}{Gliederung Österreichs in Gemeinden (OGD)},
+\href{https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/regionale-gliederungen}{Regionale Gliederungen}.
+}
 \examples{
 # Get gemeinde data for 2025
 gemeinden_2025 = at_get_gemeinden(2025)
@@ -29,4 +38,11 @@ gemeinden_2020 = at_get_gemeinden(2020)
 # Plot the gemeinden
 plot(gemeinden_2025$geometry)
 
+}
+\references{
+Statistik Austria.
+\href{https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/regionale-gliederungen}{Regionale Gliederungen}.
+}
+\seealso{
+\link{geodata_vienna_bezirke}, \link{geodata_austria_capitals}
 }

@@ -45,6 +45,16 @@
 #'
 #' Files are discovered dynamically from the Statistik Austria page.
 #'
+#' Counts are **all registered vehicles** at the reference date: private and
+#' commercial holders together. The public ODS tables have no
+#' `privat`/`gewerblich` split. Excluded are vehicles of the Ministry of
+#' Defence and plates for test/transfer drives (Probefahrten,
+#' Überstellungsfahrten).
+#'
+#' Help: [Kfz-Bestand](https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-bestand)
+#' (topic page),
+#' [Standard-Dokumentation Kfz-Statistik](https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf).
+#'
 #' @param type Character. One of `"fahrzeugart"` (default) or `"kraftstoff"`.
 #' @param include_vorlaeufig Logical. If `TRUE` (default), appends the most
 #'   recent preliminary (vorläufig) figure (e.g. 31. März 2026).
@@ -71,7 +81,12 @@
 #'   \item{`anzahl`}{Integer count.}
 #' }
 #'
-#' @source \url{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-bestand}
+#' @source Statistik Austria, Kfz-Bestand.
+#'   Topic page: \url{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-bestand}
+#' @references Statistik Austria.
+#'   \emph{Standard-Dokumentation: Kfz-Statistik} (from 2008).
+#'   \url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}
+#' @seealso [statistik_kfz_neuzulassungen()], [statistik_neuzulassungen_zeitreihe()]
 #'
 #' @importFrom readODS read_ods list_ods_sheets
 #' @importFrom tidyr pivot_longer

@@ -4,6 +4,10 @@
 #' Statistik Austria's OGD portal, unzips it, reads it as an `sf` object,
 #' and optionally joins population data.
 #'
+#' Help: [Regionalstatistische Rastereinheiten (OGD)](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_RASTER_1),
+#' [Regionale Gliederungen](https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/regionale-gliederungen),
+#' [INSPIRE](https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/inspire).
+#'
 #' @param cache_dir Character. Directory where the zip and extracted shapefile
 #'   are stored so repeated calls skip the download. Defaults to `tempdir()`.
 #'   Set to `NULL` to always re-download.
@@ -18,9 +22,17 @@
 #' grid <- statistik_get_1km_grid()
 #'
 #' # Join with population data
-#' pop  <- statistik_get_1km_pop(2025)
+#' pop  <- statistik_get_pop_grid(2025)
 #' grid_pop <- dplyr::left_join(grid, pop, by = "cell_id")
 #' }
+#'
+#' @source Statistik Austria Open Data, regional statistical grid
+#'   (`OGDEXT_RASTER_1`).
+#'   Metadata: \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_RASTER_1}
+#' @references Statistik Austria.
+#'   [Regionale Gliederungen](https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/regionale-gliederungen);
+#'   [INSPIRE](https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/inspire).
+#' @seealso [statistik_get_pop_grid()]
 #'
 #' @export
 statistik_get_1km_grid <- function(

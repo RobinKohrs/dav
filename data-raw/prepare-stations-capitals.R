@@ -22,9 +22,9 @@ stations_ids_to_filter = c(
   )
 
 
-geosphere_stations_in_capitals = stations %>%
+geodata_austria_capital_stations = stations %>%
   filter(
     id %in% stations_ids_to_filter
   )
 
-usethis::use_data(geosphere_stations_in_capitals)
+usethis::use_data(geodata_austria_capital_stations, overwrite = TRUE)

@@ -5,6 +5,20 @@
 #' derstandard.at, using the STMatilda font family and ressort-specific accent
 #' colours.
 #'
+#' @details
+#' The directory also gets two Quarto shortcode extensions in `_extensions/`:
+#'
+#' * `{{< dw CHART_ID >}}` embeds a published Datawrapper chart. Optional:
+#'   `height=400`, `title="..."`. `{{< dw TODO >}}` shows a placeholder.
+#'   The short form `{{dw CHART_ID}}` (as written in Typiful) works too,
+#'   through the filter `dw` in the YAML header.
+#' * `{{< app URL >}}` embeds a derStandard app (e.g. from
+#'   `b.staticfiles.at`). Optional: `height=700`, `title="..."`.
+#'
+#' Both render an iframe that a small script loads in the browser and resizes
+#' to the height the chart or app reports. The template puts `filters: [dw]`
+#' in the YAML header for the short form; the shortcodes need nothing there.
+#'
 #' @param ressort Character string. The derstandard.at ressort (section). Must
 #'   be one of `"Inland"`, `"Ausland"`, `"Wirtschaft"`, `"Web"`, `"Sport"`,
 #'   `"Panorama"`, `"Wissenschaft"`, `"Technik"`, `"Kultur"`, `"Etat"`,
@@ -20,7 +34,8 @@
 #' @param author Character string. Author name shown in the byline.
 #'   Defaults to an empty string (byline line is still rendered).
 #' @param overwrite Logical. If `FALSE` (the default), an existing
-#'   `article.qmd` is left untouched — only `article-dst.css` is updated. Set
+#'   `article.qmd` is left untouched — only `article-dst.css` and
+#'   `_extensions/` are updated. Set
 #'   to `TRUE` to also regenerate the QMD (this will discard any content you
 #'   have written in the file).
 #'
@@ -51,11 +66,11 @@ dav_create_article_dst <- function(ressort,
     "Web"          = "#0066CC",
     "Technik"      = "#0066CC",
     "Sport"        = "#2B8C4E",
-    "Panorama"     = "#CC0015",
+    "Panorama"     = "#AFD5AF",
     "Wissenschaft" = "#5B2D8E",
     "Kultur"       = "#8B1A6B",
     "Album"        = "#8B1A6B",
-    "Etat"         = "#CC0015",
+    "Etat"         = "#FFCC66",
     "Medien"       = "#CC0015",
     "Karriere"     = "#D46000",
     "Immobilien"   = "#D46000",
@@ -83,6 +98,11 @@ dav_create_article_dst <- function(ressort,
 
   writeLines(css_content, con = file.path(article_directory, "article-dst.css"))
 
+  # ── Quarto shortcodes: {{< dw ID >}} and {{< app URL >}} ─────────────────────
+  # Quarto finds extensions in _extensions/ next to the document.
+  extensions_dir <- system.file("quarto", "_extensions", package = "davR")
+  file.copy(extensions_dir, article_directory, recursive = TRUE, overwrite = TRUE)
+
   # ── QMD ──────────────────────────────────────────────────────────────────────
   qmd_path <- file.path(article_directory, "article.qmd")
   qmd_exists <- file.exists(qmd_path)
@@ -98,7 +118,7 @@ dav_create_article_dst <- function(ressort,
     writeLines(qmd_content, con = qmd_path)
     cli::cli_alert_success("Artikel erstellt: {.path {qmd_path}}")
   } else {
-    cli::cli_alert_success("CSS aktualisiert (article.qmd unveraendert): {.path {qmd_path}}")
+    cli::cli_alert_success("CSS und Shortcodes aktualisiert (article.qmd unveraendert): {.path {qmd_path}}")
     cli::cli_alert_info(
       "Verwende {.code overwrite = TRUE} um auch das QMD neu zu erstellen."
     )
@@ -115,6 +135,17 @@ dav_create_article_dst <- function(ressort,
 
 # ── internal helpers ──────────────────────────────────────────────────────────
 
+# Nie den Zeitungsnamen als Verfasser: ohne Autor steht nur das Datum.
+# Monatsnamen fest auf Deutsch, format("%B") hängt sonst vom Locale ab.
+.dst_byline <- function(author = "") {
+  monate <- c("Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli",
+              "August", "September", "Oktober", "November", "Dezember")
+  heute <- Sys.Date()
+  datum <- paste0(as.integer(format(heute, "%d")), ". ",
+                  monate[as.integer(format(heute, "%m"))], " ", format(heute, "%Y"))
+  if (nchar(author) > 0) paste0(author, " \u00b7 ", datum) else datum
+}
+
 .dst_qmd <- function(title, subtitle, ressort, accent_color, author = "") {
   paste0(
 '---
@@ -126,6 +157,8 @@ format:
     toc: false
     embed-resources: true
     page-layout: custom
+filters:
+  - dw
 ---
 
 ```{=html}
@@ -146,8 +179,10 @@ format:
 ::: {.dst-article}
 
 ::: {.dst-byline}
-', if (nchar(author) > 0) paste0('*', author, '*') else '*DER STANDARD*', ' \u00b7 ', format(Sys.Date(), "%d. %B %Y"), '
+', .dst_byline(author), '
 :::
+
+<!-- Grafiken: {{dw CHART_ID}} oder {{</* dw CHART_ID */>}} (Datawrapper, veroeffentlicht) oder {{</* app https://b.staticfiles.at/... */>}} -->
 
 Einleitungstext des Artikels hier einf\u00fcgen.
 
@@ -371,9 +406,27 @@ body {
 /*  Article body                                                                */
 /* --------------------------------------------------------------------------- */
 
-.dst-article {
+/* 615px is the text column on derstandard.at; content-box keeps padding outside it */
+.dst-article,
+.page-layout-custom > :not(.dst-header, .dst-article, style, script) {
   max-width: 615px;
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: content-box;
+  padding-left: 24px;
+  padding-right: 24px;
+  font-family: "STMatilda Text Variable", system-ui, serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.dst-article img,
+.page-layout-custom img {
+  max-width: 100%;
+  height: auto;
+}
+
+.dst-article {
   padding: 32px 24px 64px;
   font-family: "STMatilda Text Variable", system-ui, serif;
   font-size: 18px;
@@ -385,6 +438,10 @@ body {
 @media (min-width: 640px) {
   .dst-article {
     padding: 40px 32px 80px;
+  }
+  .page-layout-custom > :not(.dst-header, .dst-article, style, script) {
+    padding-left: 32px;
+    padding-right: 32px;
   }
 }
 

@@ -3,11 +3,21 @@
 #' Downloads and returns Austrian gemeinde (municipality) geodaten for any year
 #' from 2011 to 2025. The data is downloaded on-demand and returned as an sf object.
 #'
+#' Help: [Gliederung Österreichs in Gemeinden (OGD)](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_GEM_1),
+#' [Regionale Gliederungen](https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/regionale-gliederungen).
+#'
 #' @param year Integer. The year for which to download gemeinde data (2011-2025).
 #' @param cache Logical. If TRUE (default), caches the downloaded data in a temporary
 #'   directory to avoid re-downloading the same year multiple times in the same session.
 #'
 #' @return An sf object containing gemeinde geodaten for the specified year
+#'
+#' @source Statistik Austria Open Data, municipal boundaries (`OGDEXT_GEM_1`),
+#'   via WFS.
+#'   Metadata: \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_GEM_1}
+#' @references Statistik Austria.
+#'   [Regionale Gliederungen](https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/regionale-gliederungen).
+#' @seealso [geodata_vienna_bezirke], [geodata_austria_capitals]
 #'
 #' @examples
 #' # Get gemeinde data for 2025

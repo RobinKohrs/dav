@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+
+# Write the Raycast command that opens this story's handwritten Readme.md
+# in the Obsidian vault eu. Same script newstory creates for dst and ndr.
+# Run it inside the project, or pass the project path.
+
+set -euo pipefail
+
+BASE="${NEWSTORY_BASE:-$HOME/projects}"
+EU_VAULT="${NEWSTORY_EU_VAULT:-$HOME/vault/eu}"
+RAYCAST_DIR="${NEWSTORY_RAYCAST_DIR:-$HOME/Documents/raycast_shell_command}"
+
+usage() {
+  cat <<'EOF'
+Usage: notestory [project-path]
+       pj notes [project-path]
+
+  notestory
+  notestory ~/projects/dst/2026/08/2026-08-lobau
+EOF
+  exit 1
+}
+
+[ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ] && usage
+
+command -v python3 >/dev/null 2>&1 || { echo "Missing dependency: python3" >&2; exit 1; }
+
+TARGET="${1:-$PWD}"
+TARGET=$(python3 -c 'import os, sys; print(os.path.realpath(os.path.expanduser(sys.argv[1])))' "$TARGET")
+BASE_REAL=$(python3 -c 'import os, sys; print(os.path.realpath(os.path.expanduser(sys.argv[1])))' "$BASE")
+
+PROJECT=""
+dir="$TARGET"
+while [ "$dir" != "/" ] && [ "$dir" != "$BASE_REAL" ]; do
+  name=$(basename "$dir")
+  rel="${dir#"$BASE_REAL"/}"
+  outlet="${rel%%/*}"
+  if printf '%s' "$name" | grep -Eq '^[0-9]{4}-[0-9]{2}-.+' && { [ "$outlet" = dst ] || [ "$outlet" = ndr ]; }; then
+    PROJECT="$dir"
+    OUTLET="$outlet"
+    FOLDER="$name"
+    break
+  fi
+  dir=$(dirname "$dir")
+done
+
+if [ -z "$PROJECT" ]; then
+  echo "Kein dst- oder ndr-Story-Ordner (JJJJ-MM-titel) in: $TARGET" >&2
+  exit 1
+fi
+
+case "$OUTLET" in
+  dst) EU_DIR="$EU_VAULT/work/dst/01_Projekte/$FOLDER" ;;
+  ndr) EU_DIR="$EU_VAULT/work/ndr/projekte/$FOLDER" ;;
+esac
+
+if [ ! -d "$EU_VAULT/work" ]; then
+  echo "Obsidian-Vault eu nicht gefunden: $EU_VAULT" >&2
+  exit 1
+fi
+
+mkdir -p "$EU_DIR/links"
+if [ ! -f "$EU_DIR/Readme.md" ]; then
+  printf '# %s\n\n' "$FOLDER" > "$EU_DIR/Readme.md"
+fi
+
+SLUG="${FOLDER#????-??-}"
+RAYCAST_TITLE="notes ${OUTLET} ${SLUG}"
+EU_REL="${EU_DIR#"$EU_VAULT"/}"
+mkdir -p "$RAYCAST_DIR"
+RAYCAST_SCRIPT="$RAYCAST_DIR/notes-${OUTLET}-${SLUG}.sh"
+
+python3 - "$RAYCAST_SCRIPT" "$RAYCAST_TITLE" "$EU_REL/Readme.md" <<'PY'
+import pathlib, sys, urllib.parse
+script, title, rel = sys.argv[1:]
+file_q = urllib.parse.quote(rel, safe="/")
+uri = f"obsidian://open?vault=eu&file={file_q}"
+pathlib.Path(script).write_text(
+    "#!/bin/bash\n"
+    "\n"
+    "# @raycast.schemaVersion 1\n"
+    f"# @raycast.title {title}\n"
+    "# @raycast.mode silent\n"
+    "# @raycast.icon 📝\n"
+    "# @raycast.packageName Story notes\n"
+    "\n"
+    f'open "{uri}"\n',
+    encoding="utf-8",
+)
+pathlib.Path(script).chmod(0o755)
+PY
+
+echo "Raycast: $RAYCAST_TITLE"
+echo "Skript: ${RAYCAST_SCRIPT/#$HOME/~}"
+echo "Obsidian: ${EU_DIR/#$HOME/~}/Readme.md"

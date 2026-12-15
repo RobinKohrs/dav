@@ -4,94 +4,32 @@
 # A centralized function to manage and open projects
 
 # Configuration
-PROJECTS_CONFIG_FILE="$HOME/.config/dav/projects.json"
-PROJECTS_BASE_DIR="$HOME/projects"
-RAYCAST_SCRIPTS_DIR="$HOME/Documents/raycast_shell_command"
+PROJECTS_CONFIG_FILE="${PROJECTS_CONFIG_FILE:-$HOME/.config/dav/projects.json}"
+PROJECTS_BASE_DIR="${PROJECTS_BASE_DIR:-$HOME/projects}"
+RAYCAST_SCRIPTS_DIR="${RAYCAST_SCRIPTS_DIR:-$HOME/Documents/raycast_shell_command}"
 
 # Store the script path at source-time so dav_projects() can reload itself
-if [ -n "$ZSH_VERSION" ]; then
+if [ -n "${ZSH_VERSION:-}" ]; then
     _DAV_PM_SCRIPT_PATH="${(%):-%x}"
 else
     _DAV_PM_SCRIPT_PATH="${BASH_SOURCE[0]}"
 fi
 _DAV_PM_MTIME=$(stat -f %m "$_DAV_PM_SCRIPT_PATH" 2>/dev/null || stat -c %Y "$_DAV_PM_SCRIPT_PATH" 2>/dev/null)
 
-# Ensure config directory exists
-mkdir -p "$(dirname "$PROJECTS_CONFIG_FILE")"
+# Sourcing this library must not create files or change shell options.
+_DAV_REGISTRY_SCRIPT="$(cd "$(dirname "$_DAV_PM_SCRIPT_PATH")" && pwd)/dav_project_registry.py"
 
-# Initialize projects config if it doesn't exist
-init_projects_config() {
-    if [ ! -f "$PROJECTS_CONFIG_FILE" ]; then
-        cat > "$PROJECTS_CONFIG_FILE" << 'EOF'
-{
-  "projects": []
-}
-EOF
-    fi
+_dav_registry() {
+    python3 "$_DAV_REGISTRY_SCRIPT" --config "$PROJECTS_CONFIG_FILE" "$@"
 }
 
-# Add a project to the config
+# All writers use the same lock and atomic-write implementation.
 add_project() {
-    local project_name="$1"
-    local project_path="$2"
-
-    # Ensure the config file exists and is valid, or initialize it
-    if ! jq -e . >/dev/null 2>&1 "$PROJECTS_CONFIG_FILE"; then
-        echo '{"projects":[]}' > "$PROJECTS_CONFIG_FILE"
-    fi
-
-    # Check if project name already exists
-    if jq -e --arg name "$project_name" '.projects[] | select(.name == $name)' "$PROJECTS_CONFIG_FILE" > /dev/null 2>&1; then
-        echo "Project '$project_name' already exists!"
-        return 1
-    fi
-
-    # Find project files
-    local r_proj_file; r_proj_file=$(find "$project_path" -maxdepth 1 -name "*.Rproj" -print -quit)
-    local qgs_file; qgs_file=$(find "$project_path" -maxdepth 1 -name "*.qgs" -print -quit)
-
-    # Create the new project entry as a JSON string
-    local new_project_json;
-    new_project_json=$(jq -n \
-        --arg name "$project_name" \
-        --arg path "$project_path" \
-        --arg r_proj "$r_proj_file" \
-        --arg qgs "$qgs_file" \
-        '{name: $name, path: $path, r_proj_file: $r_proj, qgs_file: $qgs}')
-
-    # Read current config, add the new project to it in memory
-    local updated_config
-    updated_config=$(jq --argjson new_project "$new_project_json" '.projects += [$new_project]' "$PROJECTS_CONFIG_FILE")
-
-    # Check if the update was successful and produced valid JSON before writing to the file
-    if echo "$updated_config" | jq -e . >/dev/null 2>&1; then
-        echo "$updated_config" > "$PROJECTS_CONFIG_FILE"
-        echo "Added project: $project_name"
-    else
-        echo "Error: Failed to add project. The configuration file might be corrupt."
-        return 1
-    fi
+    _dav_registry add "$1" "$2"
 }
 
-# Remove a project from the config
 remove_project() {
-    local project_name="$1"
-
-    if ! jq -e --arg name "$project_name" '.projects[] | select(.name == $name)' "$PROJECTS_CONFIG_FILE" > /dev/null 2>&1; then
-        echo "Project '$project_name' not found."
-        return 1
-    fi
-
-    local updated_config
-    updated_config=$(jq --arg name "$project_name" 'del(.projects[] | select(.name == $name))' "$PROJECTS_CONFIG_FILE")
-
-    if echo "$updated_config" | jq -e . >/dev/null 2>&1; then
-        echo "$updated_config" > "$PROJECTS_CONFIG_FILE"
-        echo "Removed project: $project_name"
-    else
-        echo "Error: Failed to remove project. The configuration file might be corrupt."
-        return 1
-    fi
+    _dav_registry remove "$1"
 }
 
 # List all projects
@@ -117,7 +55,7 @@ _install_or_update_manager() {
 
     # The current, correct path of the script being executed
     local SCRIPT_PATH
-    if [ -n "$ZSH_VERSION" ]; then
+    if [ -n "${ZSH_VERSION:-}" ]; then
         SCRIPT_PATH=$(realpath "${(%):-%x}")
     else
         SCRIPT_PATH=$(realpath "${BASH_SOURCE[0]}")
@@ -183,8 +121,7 @@ _install_or_update_manager() {
 
 # Get project path by name
 get_project_path() {
-    local project_name="$1"
-    jq -r --arg name "$project_name" '.projects[] | select(.name == $name) | .path' "$PROJECTS_CONFIG_FILE" 2>/dev/null
+    _dav_registry get "$1" --field path
 }
 
 # Interactive project selection with enhanced UI
@@ -298,7 +235,7 @@ select_applications() {
     # Check for RStudio Project
     local r_proj_found=false
     if [ -n "$project_name" ]; then
-        local r_proj_file; r_proj_file=$(jq -r --arg name "$project_name" '.projects[] | select(.name == $name) | .r_proj_file' "$PROJECTS_CONFIG_FILE" 2>/dev/null)
+        local r_proj_file; r_proj_file=$(_dav_registry get "$project_name" --field r_proj_file) || return 1
         if [ -n "$r_proj_file" ] && [ "$r_proj_file" != "null" ] && [ -f "$r_proj_file" ]; then
             available_apps+=("r")
             app_descriptions+=("📊 RStudio (.Rproj)")
@@ -315,7 +252,7 @@ select_applications() {
     # Check for QGIS Project
     local qgs_found=false
     if [ -n "$project_name" ]; then
-        local qgs_file; qgs_file=$(jq -r --arg name "$project_name" '.projects[] | select(.name == $name) | .qgs_file' "$PROJECTS_CONFIG_FILE" 2>/dev/null)
+        local qgs_file; qgs_file=$(_dav_registry get "$project_name" --field qgs_file) || return 1
         if [ -n "$qgs_file" ] && [ "$qgs_file" != "null" ] && [ -f "$qgs_file" ]; then
             available_apps+=("qgis")
             app_descriptions+=("🗺️  QGIS (.qgs)")
@@ -363,8 +300,10 @@ select_applications() {
 open_project() {
     local project_name="$1"
     local app_type="$2"
+    project_name=$(_dav_registry get "$project_name" --field name) || return 1
     
-    local project_path=$(get_project_path "$project_name")
+    local project_path
+    project_path=$(get_project_path "$project_name") || return 1
     
     if [ -z "$project_path" ]; then
         echo "Project '$project_name' not found!"
@@ -395,7 +334,7 @@ open_project() {
             ;;
         "r"|"rstudio")
             local r_proj_file
-            r_proj_file=$(jq -r --arg name "$project_name" '.projects[] | select(.name == $name) | .r_proj_file' "$PROJECTS_CONFIG_FILE" 2>/dev/null)
+            r_proj_file=$(_dav_registry get "$project_name" --field r_proj_file) || return 1
 
             # Fallback for older entries or if config is weird: find the file
             if [ -z "$r_proj_file" ] || [ "$r_proj_file" = "null" ]; then
@@ -417,7 +356,7 @@ open_project() {
         "qgis")
             # New method: Use the direct path from config if available
             local qgs_file
-            qgs_file=$(jq -r --arg name "$project_name" '.projects[] | select(.name == $name) | .qgs_file' "$PROJECTS_CONFIG_FILE" 2>/dev/null)
+            qgs_file=$(_dav_registry get "$project_name" --field qgs_file) || return 1
 
             # Fallback for older entries: find the file
             if [ -z "$qgs_file" ] || [ "$qgs_file" = "null" ]; then
@@ -455,7 +394,8 @@ interactive_open() {
     local project_name=$(select_project)
     [ -z "$project_name" ] && return 1
     
-    local project_path=$(get_project_path "$project_name")
+    local project_path
+    project_path=$(get_project_path "$project_name") || return 1
     
     # Select applications (multi-select)
     local selected_apps=($(select_applications "$project_name" "$project_path"))
@@ -787,30 +727,30 @@ dav_projects() {
         return
     fi
 
-    # --- Auto-install/update check ---
-    # This runs once per shell session to ensure the script is properly installed.
-    : "${_DAV_PJ_INSTALL_CHECK_COMPLETE:=}"
-    if [[ -z "$_DAV_PJ_INSTALL_CHECK_COMPLETE" ]]; then
-        local ZSHRC_ALIASES_FILE="$HOME/.zshrc-aliases"
-        local ALIAS_FILE="${ZSHRC_ALIASES_FILE}"
-        [ ! -f "$ALIAS_FILE" ] && ALIAS_FILE="$HOME/.zshrc"
+    # Installation is explicit; ordinary commands never edit shell startup files.
+    local action="${1:-}"
 
-        if ! grep -q "dav_project_manager.sh" "$ALIAS_FILE" 2>/dev/null; then
-            _install_or_update_manager
-        fi
-        export _DAV_PJ_INSTALL_CHECK_COMPLETE=true
-    fi
-
-    init_projects_config
-    
-    local action="$1"
-    
     case "$action" in
+        "refresh")
+            shift
+            if [ "$#" -eq 0 ] || [[ "$1" == --* ]]; then
+                _dav_registry refresh "$PROJECTS_BASE_DIR" "$@"
+            else
+                _dav_registry refresh "$@"
+            fi
+            ;;
+        "doctor")
+            _dav_registry check
+            ;;
         "install")
             _install_or_update_manager
             ;;
         "raycast-sync")
             raycast_sync
+            ;;
+        "notes")
+            shift
+            "$(cd "$(dirname "$_DAV_PM_SCRIPT_PATH")" && pwd)/notestory" "$@"
             ;;
         "clean")
             clean_projects
@@ -945,7 +885,8 @@ dav_projects() {
             
             # If no app type specified, let user select
             if [ -z "$app_type" ]; then
-                local project_path=$(get_project_path "$project_name")
+                local project_path
+                project_path=$(get_project_path "$project_name") || return 1
                 local selected_apps=($(select_applications "$project_name" "$project_path"))
                 [ ${#selected_apps[@]} -eq 0 ] && return 1
                 
@@ -989,7 +930,10 @@ dav_projects() {
                 echo "  pj add [directory]           # Add a new project (interactively)"
                 echo "  pj remove [project]          # Remove a project"
                 echo "  pj list                      # List all projects"
+                echo "  pj refresh [directory]       # Discover projects and update Raycast registry"
+                echo "  pj doctor                    # Diagnose registry problems"
                 echo "  pj clean                     # Remove entries whose directories no longer exist"
+                echo "  pj notes [directory]         # Raycast command: Readme in Obsidian (eu)"
                 echo "  pj raycast-sync              # Sync all projects as Raycast script commands"
                 echo "                                # (also installs \"DAV Pick Cursor\" / \"DAV Pick RStudio\" pickers)"
                 echo "  pj help                      # Show this help"
@@ -1009,7 +953,10 @@ dav_projects() {
                 echo "  dav_projects add [directory]       # Add a new project (interactively)"
                 echo "  dav_projects remove [project]      # Remove a project"
                 echo "  dav_projects list                  # List all projects"
+                echo "  dav_projects refresh [directory]   # Discover projects and update Raycast registry"
+                echo "  dav_projects doctor                # Diagnose registry problems"
                 echo "  dav_projects clean                 # Remove entries whose directories no longer exist"
+                echo "  dav_projects notes [directory]     # Raycast command: Readme in Obsidian (eu)"
                 echo "  dav_projects raycast-sync          # Sync Raycast scripts + fuzzy pickers"
                 echo "  dav_projects help                  # Show this help"
                 echo ""

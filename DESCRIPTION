@@ -12,6 +12,8 @@ Imports:
     cli,
     glue,
     httr,
+    httr2,
+    httpuv,
     jsonlite,
     magrittr,
     purrr,
@@ -29,8 +31,11 @@ Imports:
     dplyr,
     ggtext,
     janitor,
+    later,
     lubridate,
     ncdf4,
+    processx,
+    promises,
     RCurl,
     readODS,
     readr,
@@ -44,9 +49,15 @@ Imports:
     tidyr
 Suggests:
     knitr,
+    testthat (>= 3.0.0),
     rmarkdown,
     DT,
-    ggplot2
+    ggplot2,
+    hms,
+    openxlsx,
+    units,
+    withr
+VignetteBuilder: knitr
 Depends:
     R (>= 3.5)
 LazyData: true

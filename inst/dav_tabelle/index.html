@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabelle</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="kopfbereich">
+    <div class="titelblock">
+      <h1 id="titel">Tabelle</h1>
+      <p id="meta" class="meta">Lade Daten …</p>
+      <div id="blattwahl" class="blattwahl" role="dialog" aria-label="Blatt wählen" hidden></div>
+      <div id="notizen" class="notizen" role="dialog" aria-label="Hinweise zum Blatt" hidden></div>
+    </div>
+
+    <div class="eingabebereich">
+      <div class="modus" role="tablist" aria-label="Modus">
+        <button type="button" role="tab" data-modus="suche" aria-selected="true" tabindex="0">Suchen</button>
+        <button type="button" role="tab" data-modus="ki" aria-selected="false" tabindex="-1">
+          <svg class="funke" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 12.5 6.4 8.3 2 7l4.4-1.3z"/></svg>
+          KI fragen
+        </button>
+      </div>
+      <div class="eingabe" id="eingabefeld">
+        <svg class="lupe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <svg class="funke gross" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 12.5 6.4 8.3 2 7l4.4-1.3z"/></svg>
+        <input id="eingabe" type="text" autocomplete="off" spellcheck="false" aria-label="Suchen oder KI fragen" placeholder="Suchen …">
+        <kbd id="eingabe-taste" aria-hidden="true">/</kbd>
+        <button type="button" id="hilfe-knopf" class="hilfe-knopf" aria-expanded="false" aria-controls="hilfe" title="So funktioniert die Suche" aria-label="Hilfe zur Suche">?</button>
+        <span class="fortschritt" aria-hidden="true"></span>
+      </div>
+      <div id="hilfe" class="hilfe" hidden>
+        <dl>
+          <dt><code>graz</code></dt><dd>in allen Spalten, auch unscharf: <code>stmk</code> findet Steiermark</dd>
+          <dt><code>spalte:wert</code></dt><dd>nur in einer Spalte, der Name darf abgekürzt sein</dd>
+          <dt><code>spalte&gt;5000</code></dt><dd>vergleichen mit <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> <code>=</code> <code>!=</code>; Zahlen als 5000, 5.000 oder 3,5, Datum als 2023-06-01 oder 1.6.2023</dd>
+          <dt><code>-wort</code></dt><dd>schließt Zeilen mit diesem Wort aus, auch <code>-2023</code>; eine negative Zahl sucht <code>"-1,5"</code></dd>
+          <dt><code>"genaue Wendung"</code></dt><dd>ohne Unschärfe, auch für Spaltennamen mit Leerzeichen</dd>
+          <dt><svg class="trichter" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11l-4.3 5.1v3.8l-2.4 1.3V8.6z"/></svg> im Spaltenkopf</dt><dd>Werte einer Textspalte abhaken; gilt auch für KI fragen</dd>
+          <dt>KI fragen</dt><dd>in eigenen Worten: welche Zeilen („nur Wien“) oder was gezählt wird („wie viele je Bundesland?“); Claude schreibt den dplyr-Code, R rechnet. ↑ holt frühere Fragen</dd>
+        </dl>
+        <p class="leise"><kbd>/</kbd> suchen · <kbd>⌥K</kbd> KI · <kbd>Esc</kbd> leeren · Klick auf eine Zeile oder <kbd>Enter</kbd> zeigt sie ganz</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="filterleiste" class="filterleiste" aria-label="Filter"></section>
+
+  <main id="tabelle" class="tabellenrahmen">
+    <div class="laden">Lade Daten …</div>
+  </main>
+
+  <footer class="status">
+    <span id="status-zeilen"></span>
+    <span id="status-rechts" class="leise"></span>
+  </footer>
+
+  <aside id="zeile" class="zeilenansicht" aria-label="Zeilenansicht" aria-hidden="true" tabindex="-1" inert>
+    <div class="zeilenkopf">
+      <div>
+        <div class="leise klein">Zeile</div>
+        <div id="zeile-titel" class="zeilentitel"></div>
+      </div>
+      <div class="zeilenknoepfe">
+        <button type="button" id="zeile-vor" title="Vorige Zeile (↑)" aria-label="Vorige Zeile">↑</button>
+        <button type="button" id="zeile-nach" title="Nächste Zeile (↓)" aria-label="Nächste Zeile">↓</button>
+        <button type="button" id="zeile-zu" title="Schließen (Esc)" aria-label="Zeilenansicht schließen">×</button>
+      </div>
+    </div>
+    <dl id="zeile-inhalt" class="zeileninhalt"></dl>
+  </aside>
+
+  <div id="meldung" class="meldung" role="status"></div>
+  <div id="ansage" class="nur-sr" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

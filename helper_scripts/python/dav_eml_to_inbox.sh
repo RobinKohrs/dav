@@ -1,12 +1,12 @@
 #!/bin/zsh
 # Converts .eml/.mbox files to .md with YAML frontmatter, sorted into
-# ~/vault/work/sources/emails/YYYY-MM/YYYY-MM-DD_slug.md
+# ~/vault/vault_work_ai/sources/emails/YYYY-MM/YYYY-MM-DD_slug.md
 # Called from Finder Quick Action "Email to Wiki Inbox".
 
 set -euo pipefail
 
 SCRIPT="$HOME/projects/personal/davR/helper_scripts/python/dav_mbox_to_text.py"
-DEST="$HOME/vault/work/sources/emails"
+DEST="$HOME/vault/vault_work_ai/sources/emails"
 UV="/opt/homebrew/bin/uv"
 
 mkdir -p "$DEST"

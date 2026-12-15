@@ -3,6 +3,11 @@
 \name{statistik_get_1km_grid}
 \alias{statistik_get_1km_grid}
 \title{Download the Statistik Austria 1km LAEA Grid}
+\source{
+Statistik Austria Open Data, regional statistical grid
+(\code{OGDEXT_RASTER_1}).
+Metadata: \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_RASTER_1}
+}
 \usage{
 statistik_get_1km_grid(cache_dir = tempdir(), verbose = TRUE)
 }
@@ -23,13 +28,26 @@ Downloads the official 1km INSPIRE LAEA grid polygon layer from
 Statistik Austria's OGD portal, unzips it, reads it as an \code{sf} object,
 and optionally joins population data.
 }
+\details{
+Help: \href{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_RASTER_1}{Regionalstatistische Rastereinheiten (OGD)},
+\href{https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/regionale-gliederungen}{Regionale Gliederungen},
+\href{https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/inspire}{INSPIRE}.
+}
 \examples{
 \dontrun{
 grid <- statistik_get_1km_grid()
 
 # Join with population data
-pop  <- statistik_get_1km_pop(2025)
+pop  <- statistik_get_pop_grid(2025)
 grid_pop <- dplyr::left_join(grid, pop, by = "cell_id")
 }
 
+}
+\references{
+Statistik Austria.
+\href{https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/regionale-gliederungen}{Regionale Gliederungen};
+\href{https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/inspire}{INSPIRE}.
+}
+\seealso{
+\code{\link[=statistik_get_pop_grid]{statistik_get_pop_grid()}}
 }

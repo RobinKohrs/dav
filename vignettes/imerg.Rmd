@@ -1,0 +1,208 @@
+---
+title: "NASA IMERG V07 precipitation (PPS HTTPS)"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{NASA IMERG V07 precipitation (PPS HTTPS)}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE
+)
+```
+
+# When to use IMERG
+
+IMERG (Integrated Multi-satellitE Retrievals for GPM) is NASA's flagship
+global precipitation product. davR talks to the Precipitation Processing
+System (**PPS**) over HTTPS and reads the **GIS GeoTIFF** translation
+(0.1° geographic grid, not a projected 10 km grid).
+
+Use IMERG when:
+
+- you need **~10 km** fields or **30-minute** accumulations
+- **near-real-time** latency of about **4–5 hours** (Early run) matters
+- you want **90°S–90°N** (with the usual high-latitude caveats)
+- you will later switch to **Late** or **Final** for quality / gauges
+
+Use **PERSIANN** instead (see `vignette("persiann")`) when you have **no PPS
+account**, 0.25° / hourly is enough, and a ~2 day delay is fine.
+
+| | IMERG Early (this vignette) | PERSIANN |
+|---|---|---|
+| Provider | NASA GPM / PPS | UCI CHRS |
+| Grid | 0.1° (~10 km) | 0.25° (~25 km) |
+| Domain | 90°S–90°N | 60°S–60°N |
+| Finest step | 30 minutes | 1 hour |
+| Latency | ~4–5 hours | ~2 days |
+| Login | PPS email | none |
+| Format | GeoTIFF integers | `.bin.gz` float |
+| Scaling | ×10 → divide by 10 for mm | already mm |
+| Best for | NRT hazards, storms | simple public maps |
+
+# Early, Late, Final are not the same dataset
+
+Think of three **processing runs**, not three time steps:
+
+```
+Early  (~4–5 h)   →  microwave + IR, forward morphing only
+Late   (~14–15 h) →  morphing both directions, still no monthly gauges
+Final  (~3–4 months) →  research product, monthly gauge calibration
+```
+
+| Run | GIS root | Time steps | Typical use |
+|---|---|---|---|
+| `early` | `jsimpsonhttps…/imerg/gis/early/YYYY/MM/` | 30min, 3hr, 1day | monitoring, nowcasting |
+| `late` | `jsimpsonhttps…/imerg/gis/YYYY/MM/` | + 3day, 7day, 1month | better NRT, accumulations |
+| `final` | `arthurhouhttps…/gpmdata/YYYY/MM/DD/gis/` | 30min, 1day, 1month | papers, climatology |
+
+Do **not** overwrite Early files with Late or Final. Keep separate folders.
+davR stores `dest_dir/<run>/YYYY/MM/…`.
+
+Official GIS scaling ([IMERG GIS / GeoTIFF documentation](https://gpm.nasa.gov/resources/documents/imerg-gis-geotiff-documentation)):
+
+- Early/Late 30min–7day **accumulation**: integer ×10 (0.1 mm). `17` → **1.7 mm**
+- Late/Final **monthly accumulation**: ×1 (already mm)
+- Final **rate** GeoTIFFs: ×10 (mm/h) or ×1000 for monthly mean rate
+- Missing data: **29999**
+
+`imerg_read_rast()` and `imerg_get_precip()` apply this for you.
+
+# PPS login
+
+Register at <https://registration.pps.eosdis.nasa.gov/> and enable
+**near-real-time** for Early/Late. NASA uses the **registered email as both
+username and password**.
+
+```{r}
+library(davR)
+
+# Current session only (not written to disk)
+imerg_set_credentials("you@example.com")
+
+# Or in ~/.Renviron:
+# PPS_USER=you@example.com
+# PPS_PASS=you@example.com
+```
+
+# Discover files — do not invent names
+
+The sequence token in a name such as `.1320.` is **not** a clock time.
+Guessing `S220000-E222959.0440` fails; the listing may show `.1320`.
+Always **list the month directory**, then parse timestamps from filenames.
+
+```{r}
+files <- imerg_list(run = "early", year = 2026, month = 8, temporal = "30min")
+files
+```
+
+`timestamp` / `start` / `end` come from `YYYYMMDD-Shhmmss-Ehhmmss` in the
+filename, not from the HTTP "Last modified" column.
+
+# Latest 30-minute map
+
+Queries the current **and previous** UTC month so month-end is safe:
+
+```{r}
+latest <- imerg_latest(run = "early", temporal = "30min")
+latest
+
+r <- imerg_get_precip(latest = TRUE, run = "early", timestep = "30min")
+# already in millimetres
+terra::plot(r)
+```
+
+Or split discovery and download:
+
+```{r}
+local <- imerg_download(latest, dest_dir = "data/imerg")
+r <- imerg_read_rast(local$local_path)
+```
+
+# Last five days, global daily
+
+Early **1-day** GIS files are *rolling* 24-hour accumulations, updated about
+every 3 hours. `imerg_get_precip(..., timestep = "daily")` keeps **one file
+per UTC date** (the latest that day) so the stack is comparable to PERSIANN
+daily grids:
+
+```{r}
+end   <- Sys.Date()
+start <- end - 4
+
+r <- imerg_get_precip(start, end, timestep = "daily", run = "early")
+terra::plot(terra::app(r, sum, na.rm = TRUE),
+            main = "IMERG Early 5-day precipitation (mm)")
+```
+
+Every 30-minute file in a range (heavier):
+
+```{r}
+imerg_download_range(
+  start = "2026-08-26 00:00",
+  end   = "2026-08-26 06:00",
+  run = "early",
+  temporal = "30min"
+)
+```
+
+Near-real-time archive sync (only missing files):
+
+```{r}
+imerg_update(dest_dir = "data/imerg", run = "early", temporal = "30min")
+```
+
+# Point extract and crop
+
+```{r}
+imerg_get_precip(
+  "2026-08-26", "2026-08-26 03:00",
+  timestep = "30min",
+  run = "early",
+  lon = 16.37,
+  lat = 48.21
+)
+
+imerg_get_precip(
+  start, end,
+  timestep = "daily",
+  run = "early",
+  bbox = c(9, 17, 46, 49)
+)
+```
+
+# Late and Final
+
+```{r}
+imerg_get_precip("2026-08-01", "2026-08-07", "daily", run = "late")
+# Final lives on arthurhouhttps and is months behind
+imerg_list(run = "final", year = 2026, month = 4, temporal = "1day")
+```
+
+Final GIS often arrives as **zip** files with `*.total.accum.tif` (depth) and
+`*.total.rate.tif` (mean rate). davR unpacks accumulation by default
+(`variable = "accum"`).
+
+# API map
+
+| Task | Function |
+|---|---|
+| Set PPS email | `imerg_set_credentials()` |
+| List one month | `imerg_list()` |
+| Newest timestamp | `imerg_latest()` |
+| Download a listing | `imerg_download()` |
+| Date range | `imerg_download_range()` |
+| Fill holes | `imerg_update()` |
+| Scaled raster | `imerg_read_rast()` |
+| One-call extract | `imerg_get_precip()` |
+
+Documentation used: [IMERG GIS / GeoTIFF](https://gpm.nasa.gov/resources/documents/imerg-gis-geotiff-documentation),
+[jsimpsonhttps retrieval](https://gpm.nasa.gov/sites/default/files/2021-01/jsimpsonhttps_retrieval.pdf),
+[Early GIS](https://gpm.nasa.gov/data/directory/imerg-early-run-pps-near-real-time-gis),
+[Late GIS](https://gpm.nasa.gov/data/directory/imerg-late-run-pps-near-real-time-gis),
+[Final GIS](https://gpm.nasa.gov/data/directory/imerg-final-run-pps-research-gis),
+[IMERG V07 ATBD](https://gpm.nasa.gov/resources/documents/imerg-v07-atbd).

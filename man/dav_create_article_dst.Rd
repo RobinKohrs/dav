@@ -34,7 +34,8 @@ below the headline in the dark header.}
 Defaults to an empty string (byline line is still rendered).}
 
 \item{overwrite}{Logical. If \code{FALSE} (the default), an existing
-\code{article.qmd} is left untouched — only \code{article-dst.css} is updated. Set
+\code{article.qmd} is left untouched — only \code{article-dst.css} and
+\verb{_extensions/} are updated. Set
 to \code{TRUE} to also regenerate the QMD (this will discard any content you
 have written in the file).}
 }
@@ -46,6 +47,21 @@ Creates a directory containing a Quarto HTML article (\code{article.qmd}) and a
 CSS file (\code{article-dst.css}) that together reproduce the visual identity of
 derstandard.at, using the STMatilda font family and ressort-specific accent
 colours.
+}
+\details{
+The directory also gets two Quarto shortcode extensions in \verb{_extensions/}:
+\itemize{
+\item \verb{\{\{< dw CHART_ID >\}\}} embeds a published Datawrapper chart. Optional:
+\code{height=400}, \code{title="..."}. \verb{\{\{< dw TODO >\}\}} shows a placeholder.
+The short form \verb{\{\{dw CHART_ID\}\}} (as written in Typiful) works too,
+through the filter \code{dw} in the YAML header.
+\item \verb{\{\{< app URL >\}\}} embeds a derStandard app (e.g. from
+\code{b.staticfiles.at}). Optional: \code{height=700}, \code{title="..."}.
+}
+
+Both render an iframe that a small script loads in the browser and resizes
+to the height the chart or app reports. The template puts \verb{filters: [dw]}
+in the YAML header for the short form; the shortcodes need nothing there.
 }
 \examples{
 \dontrun{

@@ -89,7 +89,7 @@
 }
 
 .kba_fz28_is_jahr_bisher_label <- function(label) {
-  grepl("^Januar\\s+-\\s+", label) ||
+  grepl("^Januar\\s*-\\s*", label) ||
     grepl("insgesamt$", label, ignore.case = TRUE)
 }
 

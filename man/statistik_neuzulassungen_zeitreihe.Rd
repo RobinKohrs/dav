@@ -5,6 +5,12 @@
 \alias{statistik_pkw_neuzulassungen_zeitreihe}
 \alias{statistik_pkw_kraftstoff_zeitreihe}
 \title{Kfz-Neuzulassungen Zeitreihe nach Bundesland und Kraftstoffart (2006 – heute)}
+\source{
+Statistik Austria, Kfz-Neuzulassungen.
+Topic page: \url{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen}
+Historical PKW series (2006–2025): bundled special evaluation,
+see \link{data_austria_pkw_kraftstoff_hist}.
+}
 \usage{
 statistik_neuzulassungen_zeitreihe(
   fahrzeugtyp = "pkw",
@@ -67,6 +73,14 @@ Liefert monatliche Neuzulassungszahlen aus Statistik Austria. Kombiniert
 gebündelte Historik (2006–2025) mit den jeweils aktuellen Daten des laufenden
 Jahres, die dynamisch von der Statistik-Austria-Website geladen werden.
 }
+\details{
+Die Zahlen umfassen \strong{alle Halter} (privat und gewerblich gemeinsam). Es
+gibt keine Aufschlüsselung nach Haltergruppe.
+
+Help: \href{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen}{Kfz-Neuzulassungen}
+(topic page),
+\href{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}{Standard-Dokumentation Kfz-Statistik}.
+}
 \examples{
 \dontrun{
 # PKW-Zeitreihe 2006 bis heute (Standard)
@@ -84,4 +98,13 @@ statistik_neuzulassungen_zeitreihe(fahrzeugtyp = NULL)
 # Seit 2020
 statistik_neuzulassungen_zeitreihe(date_from = "2020-01")
 }
+}
+\references{
+Statistik Austria.
+\emph{Standard-Dokumentation: Kfz-Statistik} (from 2008).
+\url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}
+}
+\seealso{
+\code{\link[=statistik_kfz_neuzulassungen]{statistik_kfz_neuzulassungen()}}, \code{\link[=statistik_pkw_marken_zeitreihe]{statistik_pkw_marken_zeitreihe()}},
+\code{\link[=statistik_kfz_bestand]{statistik_kfz_bestand()}}
 }

@@ -4,7 +4,11 @@
 \alias{statistik_pkw_marken_zeitreihe}
 \title{Pkw-Neuzulassungen nach Marken ab Jänner 2000}
 \source{
-\url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_fkfzul0759_OD_PkwNZL_1}
+Statistik Austria Open Data,
+\emph{Pkw-Neuzulassungen nach Marken ab Jänner 2000}
+(\code{OGD_fkfzul0759_OD_PkwNZL_1}).
+Metadata: \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_fkfzul0759_OD_PkwNZL_1}
+Topic page: \url{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen}
 }
 \usage{
 statistik_pkw_marken_zeitreihe(
@@ -53,6 +57,12 @@ long tibble with one row per brand × month combination.
 The dataset covers new passenger car (Pkw) registrations in Austria by
 brand and is updated monthly (typically around the 10th of the following
 month). Dimension lookup CSVs are downloaded automatically on each call.
+Counts include all holders (private and commercial together).
+
+Help: \href{https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen}{Kfz-Neuzulassungen}
+(topic page),
+\href{https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_fkfzul0759_OD_PkwNZL_1}{OGD metadata},
+\href{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}{Standard-Dokumentation Kfz-Statistik}.
 }
 \examples{
 \dontrun{
@@ -69,4 +79,12 @@ statistik_neuzulassungen_nach_marke(
 df <- statistik_pkw_marken_zeitreihe(date_from = Sys.Date() - 100)
 dplyr::slice_max(df, anzahl, by = monat, n = 10)
 }
+}
+\references{
+Statistik Austria.
+\emph{Standard-Dokumentation: Kfz-Statistik} (from 2008).
+\url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/RW/std_r_kfz-statistik.pdf}
+}
+\seealso{
+\code{\link[=statistik_kfz_neuzulassungen]{statistik_kfz_neuzulassungen()}}, \code{\link[=statistik_neuzulassungen_zeitreihe]{statistik_neuzulassungen_zeitreihe()}}
 }

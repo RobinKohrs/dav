@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Simple data project creator with templates
+# Legacy interactive creator (R, QGIS, Quarto). New stories use `newstory`.
 PROJECT_ROOT_DIR_TO_CLEANUP=""
 SCRIPT_SUCCESSFUL=false
 RESSORT=""
@@ -237,9 +237,14 @@ else
     mkdir -p data output docs
 fi
 
+# Raw emails (.eml) go in mails/, kept out of git
+mkdir -p mails
+grep -qx "mails/" .gitignore 2>/dev/null || echo "mails/" >> .gitignore
+
 # Setup R components
 if [ "$ADD_R" = true ]; then
-    mkdir -p R
+    # Ordnerregel: analysis/ holt und rechnet, grafiken/ baut nur Grafiken, kein R/
+    mkdir -p analysis grafiken
     cat > "$PROJECT_SLUG.Rproj" << EOF
 Version: 1.0
 RestoreWorkspace: Default
@@ -253,7 +258,7 @@ VersionControl: Git
 EOF
     
     # Create init.R file
-    cat > "R/init.R" << 'EOF'
+    cat > "analysis/00_init.R" << 'EOF'
 library(here)
 library(tidyverse)
 library(sf)
@@ -328,7 +333,8 @@ $GEO_LINE
 - docs/: Quarto documents
 EOF
 
-[ "$ADD_R" = true ] && echo "- R/: R scripts" >> README.md
+[ "$ADD_R" = true ] && echo "- analysis/: R scripts that get, clean and compute data" >> README.md
+[ "$ADD_R" = true ] && echo "- grafiken/: R scripts that only build charts (Datawrapper, ggplot)" >> README.md
 [ "$ADD_QGIS" = true ] && echo "- qgis/: QGIS files" >> README.md
 
 # Create Quarto Doc
@@ -400,7 +406,7 @@ fi
 # Create vault investigation folder for DST projects
 VAULT_INVESTIGATION_DIR=""
 if [ "$CATEGORY" = "DST" ]; then
-    VAULT_INVESTIGATION_DIR="$HOME/vault/work/dst/investigations/$YEAR/$MONTH/$YEAR-$MONTH-$PROJECT_SLUG"
+    VAULT_INVESTIGATION_DIR="$HOME/vault/vault_work_ai/dst/investigations/$YEAR/$MONTH/$YEAR-$MONTH-$PROJECT_SLUG"
     mkdir -p "$VAULT_INVESTIGATION_DIR"
 
     # Create raw notes file — HUMAN-ONLY, no LLM should ever touch this
@@ -416,7 +422,7 @@ human_only: true
   This file is exclusively for personal handwritten notes.
   AI assistants must NEVER modify, append to, summarize,
   rewrite, or read-and-incorporate this file.
-  Rule source: vault/work/AGENTS.md
+  Rule source: vault/vault_work_ai/AGENTS.md
   ============================================================ -->
 
 # Raw Notes — $PROJECT_NAME
@@ -437,19 +443,19 @@ EOF
     echo "  LLM CONTEXT PROMPT — copy-paste to find relevant vault info"
     echo "══════════════════════════════════════════════════════════════════"
     cat << LLMPROMPT
-Please read ~/vault/work/AGENTS.md and ~/vault/work/profil.md before we begin.
+Please read ~/vault/vault_work_ai/AGENTS.md and ~/vault/vault_work_ai/profil.md before we begin.
 
 I am starting a new investigation for der Standard (dst):
   Name:  $PROJECT_NAME
   Slug:  $PROJECT_SLUG
-  Vault: ~/vault/work/dst/investigations/$YEAR/$MONTH/$YEAR-$MONTH-$PROJECT_SLUG/
+  Vault: ~/vault/vault_work_ai/dst/investigations/$YEAR/$MONTH/$YEAR-$MONTH-$PROJECT_SLUG/
 
 Please search the vault for existing information relevant to this investigation:
-1. Check ~/vault/work/dst/topics/ — is there an existing topic cluster this fits into?
-2. Check ~/vault/work/dst/topics/*/entities/ and ~/vault/work/shared/entities/ — relevant entities?
-3. Check ~/vault/work/sources/emails/ and ~/vault/work/sources/documents/ — relevant past sources?
-4. Check ~/vault/work/dst/investigations/ — any related past investigations?
-5. Check ~/vault/work/index.md for a quick overview.
+1. Check ~/vault/vault_work_ai/dst/topics/ — is there an existing topic cluster this fits into?
+2. Check ~/vault/vault_work_ai/dst/topics/*/entities/ and ~/vault/vault_work_ai/shared/entities/ — relevant entities?
+3. Check ~/vault/vault_work_ai/sources/emails/ and ~/vault/vault_work_ai/sources/documents/ — relevant past sources?
+4. Check ~/vault/vault_work_ai/dst/investigations/ — any related past investigations?
+5. Check ~/vault/vault_work_ai/index.md for a quick overview.
 
 Summarize what you find and suggest:
 - Which topic slug this investigation belongs to (or propose a new one)
@@ -472,34 +478,6 @@ fi
 echo ""
 echo "Project created: $PROJECT_ROOT_DIR"
 ls -la
-
-# Offer global createdp alias
-if [ -n "$ZSH_VERSION" ]; then
-    SCRIPT_PATH=$(realpath "${(%):-%x}")
-else
-    SCRIPT_PATH=$(realpath "${BASH_SOURCE[0]}")
-fi
-
-GLOBAL_ALIAS_FILE="$HOME/.zshrc-aliases"
-[ ! -f "$GLOBAL_ALIAS_FILE" ] && GLOBAL_ALIAS_FILE="$HOME/.zshrc"
-
-if [ -f "$GLOBAL_ALIAS_FILE" ]; then
-    ALIAS_EXISTS=$(grep -c "alias createdp=" "$GLOBAL_ALIAS_FILE")
-    
-    if [ "$ALIAS_EXISTS" -gt 0 ]; then
-        # Alias exists, check if the path is correct
-        EXISTING_PATH=$(grep "alias createdp=" "$GLOBAL_ALIAS_FILE" | sed -n 's/.*source "\(.*\)".*/\1/p' | head -1)
-        if [ "$EXISTING_PATH" != "$SCRIPT_PATH" ]; then
-            sed -i.bak "s|alias createdp='source \".*\"'|alias createdp='source \"$SCRIPT_PATH\"'|g" "$GLOBAL_ALIAS_FILE"
-            echo "Updated 'createdp' alias in $GLOBAL_ALIAS_FILE to point to new location."
-        fi
-    else
-        # Alias does not exist, create it
-        echo "" >> "$GLOBAL_ALIAS_FILE"
-        echo "alias createdp='source \"$SCRIPT_PATH\"'" >> "$GLOBAL_ALIAS_FILE"
-        echo "Added global 'createdp' alias to $GLOBAL_ALIAS_FILE. Run 'source $GLOBAL_ALIAS_FILE' to use it."
-    fi
-fi
 
 # Git commit at the end
 if gum confirm "Make initial commit?"; then

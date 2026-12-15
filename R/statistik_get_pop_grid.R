@@ -4,6 +4,11 @@
 #' extracts cell centroids, and queries the WMS `GetFeatureInfo` endpoint to
 #' obtain population counts (Hauptwohnsitz) per grid cell.
 #'
+#' Help: [Bevölkerung zu Jahres-/Quartalsanfang](https://www.statistik.at/statistiken/bevoelkerung-und-soziales/bevoelkerung/bevoelkerungsstand/bevoelkerung-zu-jahres-/-quartalsanfang)
+#' (topic page),
+#' [Standard-Dokumentation Bevölkerungsstand](https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/B_1/std_b_bevoelkerungsstand.pdf),
+#' [Regionalstatistische Rastereinheiten (OGD)](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_RASTER_1).
+#'
 #' @param year Integer. The reference year (e.g. 2025). Passed to the WMS as
 #'   `YEAR:{year}-01-01`.
 #' @param resolution Character. Grid resolution: `"1km"` (default) or `"250m"`.
@@ -32,6 +37,15 @@
 #' grid   <- statistik_get_1km_grid()
 #' result <- dplyr::left_join(grid, pop1km, by = "cell_id")
 #' }
+#'
+#' @source Statistik Austria, Bevölkerungsstand (Hauptwohnsitz) via STATatlas
+#'   WMS, on the INSPIRE grid (`OGDEXT_RASTER_1`).
+#'   Topic page: \url{https://www.statistik.at/statistiken/bevoelkerung-und-soziales/bevoelkerung/bevoelkerungsstand/bevoelkerung-zu-jahres-/-quartalsanfang}
+#'   Grid metadata: \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_RASTER_1}
+#' @references Statistik Austria.
+#'   \emph{Standard-Dokumentation: Quartalsweise Statistik des Bevölkerungsstandes}.
+#'   \url{https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/B_1/std_b_bevoelkerungsstand.pdf}
+#' @seealso [statistik_get_1km_grid()], [geodata_austria_1km_centroids]
 #'
 #' @export
 statistik_get_pop_grid <- function(

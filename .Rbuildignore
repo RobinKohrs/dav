@@ -7,3 +7,8 @@
 ^pkgdown$
 ^\.github$
 ^data-raw$
+^scripts$
+^_wiener_linien_cache$
+^_copernicus_dem_cache$
+^tests/js$
+^lawinenkarte$
