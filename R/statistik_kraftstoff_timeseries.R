@@ -245,8 +245,9 @@ statistik_neuzulassungen_zeitreihe <- function(
   dt <- as_date_from(date_to)
   if (!is.null(df)) out <- dplyr::filter(out, date >= df)
   if (!is.null(dt)) out <- dplyr::filter(out, date <= dt)
-  if (!is.null(bundesland))    out <- dplyr::filter(out, bundesland %in% bundesland)
-  if (!is.null(kraftstoffart)) out <- dplyr::filter(out, kraftstoffart %in% kraftstoffart)
+  # .env: Argument, nicht die gleichnamige Spalte
+  if (!is.null(bundesland))    out <- dplyr::filter(out, bundesland %in% .env$bundesland)
+  if (!is.null(kraftstoffart)) out <- dplyr::filter(out, kraftstoffart %in% .env$kraftstoffart)
 
   if (verbose) {
     cli::cli_alert_success(
