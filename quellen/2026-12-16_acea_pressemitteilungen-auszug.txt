@@ -1,0 +1,56 @@
+Auszug aus ACEA-Pressemitteilungen zu den Pkw-Neuzulassungen, Text wie pdftools::pdf_text()
+Abgerufen am 16. 12. 2026. Quelle: ACEA (European Automobile Manufacturers' Association), www.acea.auto
+
+=== Oktober 2026: https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf
+--- Seite 1
+                                 EMBARGOED PRESS RELEASE
+                             6.00 CET (5.00 GMT), 24 November 2026
+New car registrations: +5.4% in October 2026 year-
+Data source: the European Automobile Manufacturers’ Association (ACEA), based on aggregated data provided
+by national automobile associations, ACEA members, and Mobility Global.
+The current year data contain provisional figures and may therefore be subject to future revision.
+© Reproduction of the content of this document is not permitted without the prior written consent of ACEA.
+Whenever reproduction is permitted, ACEA shall be referred to as source of the information. Quoting or referring to
+this document is permitted provided ACEA is referred to as the source of the information.
+--- Seite 3
+NEW CAR REGISTRATIONS BY MARKET AND POWER SOURCE
+MONTHLY2
+                       BATTERY ELECTRIC                  PLUG-IN HYBRID                 HYBRID ELECTRIC1                        OTHERS2                             PETROL                              DIESEL                                TOTAL
+                     October   October   % change    October   October    % change    October   October   % change    October      October    % change    October     October     % change    October     October     % change     October      October     % change
+                        2026      2025      26/25       2026      2025       26/25       2026      2025      26/25       2026         2025       26/25       2026        2025        26/25       2026        2025        26/25        2026         2025        26/25
+    Latvia               423       126     +235.7        382       244       +56.6         ꟷ         ꟷ                     79           42       +88.1        840        1,208        -30.5       139         211         -34.1      1,863        1,831         +1.7
+    Sweden            12,594     8,707      +44.6      5,376      7,111       -24.4     1,614     2,050       -21.3        30           29         3.4      4,037        4,717        -14.4     1,009       1,464         -31.1     24,660       24,078         +2.4
+    EUROPEAN UNION   279,799   173,309      +61.4    102,301     96,625       +5.9    316,940   316,010       +0.3     30,260       29,592        +2.3    158,970      226,323        -29.8    51,177      73,845         -30.7    939,447      915,704         +2.6
+    EFTA              23,369    15,394      +51.8      2,426      2,652        -8.5     6,362     6,576        -3.3         0             1      -100.0     2,957        4,349        -32.0       961       1,373         -30.0     36,075       30,345        +18.9
+    United Kingdom    48,858    36,830      +32.7     22,898     17,601      +30.1     48,650    50,536        -3.7         0             0                29,708       36,748        -19.2     2,616       3,230         -19.0    152,730      144,945         +5.4
+    EU + EFTA + UK   352,026   225,533      +56.1    127,625    116,878       +9.2    371,952   373,122        -0.3    30,260       29,593        +2.3    191,635      267,420        -28.3    54,754      78,448         -30.2   1,128,252    1,090,994        +3.4
+    Includes full and mild hybrids
+    Includes fuel-cell electric vehicles, natural gas vehicles, LPG, E85/ethanol, and other fuels
+--- Seite 4
+YEAR-TO-DATE3
+                        BATTERY ELECTRIC                      PLUG-IN HYBRID                     HYBRID ELECTRIC1                          OTHERS2                             PETROL                            DIESEL                             TOTAL
+                      Jan-Oct     Jan-Oct    % change     Jan-Oct     Jan-Oct    % change     Jan-Oct     Jan-Oct    % change    Jan-Oct     Jan-Oct   % change     Jan-Oct     Jan-Oct    % change    Jan-Oct    Jan-Oct   % change     Jan-Oct     Jan-Oct    % change
+                         2026        2025       26/25        2026        2025       26/25        2026        2025       26/25      2026        2025       26/25        2026        2025       26/25      2026       2025       26/25        2026        2025       26/25
+    Latvia              2,254       1,378       +63.6       2,700       2,324       +16.2           ꟷ           ꟷ                   554         329       +68.4      11,804       12,697        -7.0     2,081      2,669       -22.0     19,393      19,397         -0.0
+    EUROPEAN UNION   2,211,071   1,473,597      +50.0     961,959     822,099       +17.0    3,407,062   3,108,241       +9.6    260,641     291,297       -10.5   1,962,607   2,455,020       -20.1   652,364    821,961       -20.6   9,455,704   8,972,215       +5.4
+    Iceland             6,321       4,118       +53.5       1,994       2,418        -17.5      2,275       2,565        -11.3        0           0                     548        1,205       -54.5      513       1,130       -54.6     11,651      11,436        +1.9
+    Norway            128,362     118,732        +8.1         658       3,227        -79.6        761       1,470        -48.2        0           0                     200         418        -52.2      941       1,448       -35.0    130,922     125,295        +4.5
+    Switzerland        52,084      39,900       +30.5      23,623      20,910       +13.0      68,847      67,636        +1.8         6           9        -33.3     37,815       45,580       -17.0    10,148     13,343       -23.9    192,523     187,378        +2.7
+    EFTA              186,767     162,750       +14.8      26,275      26,555         -1.1     71,883      71,671        +0.3         6           9        -33.3     38,563       47,203       -18.3    11,602     15,921       -27.1    335,096     324,109        +3.4
+    United Kingdom    503,805     386,244       +30.4     267,667     190,240       +40.7     686,661     646,583        +6.2         2          14        -85.7    400,872      458,351       -12.5    32,993     41,685       -20.9   1,892,000   1,723,117       +9.8
+    EU + EFTA + UK   2,901,643   2,022,591      +43.5    1,255,901   1,038,894      +20.9    4,165,606   3,826,495       +8.9    260,649     291,320       -10.5   2,402,042   2,960,574       -18.9   696,959    879,567       -20.8 11,682,800 11,019,441         +6.0
+    Includes full and mild hybrids
+    Includes fuel-cell electric vehicles, natural gas vehicles, LPG, E85/ethanol, and other fuels
+
+=== Februar 2025: https://www.acea.auto/files/Press_release_car_registrations_February_2025.pdf
+--- Seite 3
+                       BATTERY ELECTRIC                  PLUG-IN HYBRID                 HYBRID ELECTRIC1                        OTHERS2                           PETROL                            DIESEL                            TOTAL
+                     February   February % change    February   February % change    February   February % change    February     February % change    February    February % change     February    February % change     February    February % change
+                         2025       2024    25/24        2025       2024    25/24        2025       2024    25/24        2025        2024      25/24       2025        2024     25/24        2025        2024      25/24       2025        2024    25/24
+    Romania               724      1,109     -34.7                                      5,510      3,736    +47.5       1,354         953      +42.1      3,007       3,729     -19.4       1,255       1,812      -30.7     11,850      11,339     +4.5
+
+=== November 2023: https://www.acea.auto/files/Press_release_car_registrations_November_2023.pdf
+--- Seite 5
+                        BATTERY ELECTRIC              PLUG-IN HYBRID                HYBRID ELECTRIC                   OTHERS                          PETROL                        DIESEL                        TOTAL
+                           2023      2022  23/22       2023       2022    23/22        2023      2022  23/22       2023       2022    23/22        2023      2022  23/22         2023      2022  23/22         2023      2022  23/22
+    EU + EFTA + UK    1,813,941 1,298,601  +39.7    900,890    881,410     +2.2   3,119,781 2,426,135  +28.6    295,200    252,886    +16.7   4,251,907 3,831,542  +11.0    1,418,122 1,512,572   -6.2   11,799,842 ########   +15.6

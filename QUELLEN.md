@@ -1,7 +1,7 @@
 # Quellen
 
 **davR** · woher jede Angabe im Code stammt, zum Nachprüfen  
-Stand 15. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-tabelle`) und `dav_blatt_lesen()`; ein SKRIPTE.md gibt es in diesem Paket nicht
+Stand 16. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-tabelle`), `dav_blatt_lesen()` und `acea_neuzulassungen()`; ein SKRIPTE.md gibt es in diesem Paket nicht
 
 > ✅ **belegt** steht so in der Quelle &nbsp;·&nbsp; 🔶 **abgeleitet** aus der Quelle geschlossen &nbsp;·&nbsp; ⚠️ **Annahme** eigene Entscheidung &nbsp;·&nbsp; ⏳ **ungeprüft** noch ohne Beleg
 
@@ -27,6 +27,12 @@ Stand 15. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-t
 | [Q18](#q18) | `%in%` findet `NA` nur, wenn `NA` in der Liste steht, und gibt nie `NA` zurück | R-Hilfe `?match` (R 4.4.2) | ✅ |
 | [Q19](#q19) | „-“ heißt nichts vorhanden und wird 0; „.“, „/“ und „X“ werden `NA`; Werte in Klammern oder mit r/p gelten | Zeichenerklärung des KBA in FZ 8, November 2026 | 🔶 |
 | [Q20](#q20) | `zeilenart`: insgesamt/zusammen ist eine Summe, darunter ein Teil der Zeile darüber | Aufbau der Tabellen in FZ 8 | ⚠️ |
+| [Q21](#q21) | ACEA-Antriebe: HEV mit Mildhybriden, Sonstige mit Brennstoffzelle, Gas und E85 | ACEA-Pressemitteilung Oktober 2026, Fußnoten | ✅ |
+| [Q22](#q22) | Anzahl ohne Vorzeichen und Punkt, rechtsbündig unter der Jahreszahl; Veränderung mit Vorzeichen oder Punkt | Aufbau der ACEA-Tabellen | 🔶 |
+| [Q23](#q23) | Strich, leere Zelle und „########“ werden `NA` | ACEA-Pressemitteilungen Oktober 2026, Februar 2025, November 2023 | ⚠️ |
+| [Q24](#q24) | Zahlen des laufenden Jahres sind vorläufig; Datenbasis nationale Verbände, ACEA-Mitglieder, Mobility Global | ACEA-Pressemitteilung Oktober 2026, Seite 1 | ✅ |
+| [Q25](#q25) | PDF über die Medienliste finden, je Monat die zuletzt hochgeladene; keine Excel-Dateien seit 2023; kein Juli 2026 | ACEA-Website, WordPress-Schnittstelle | 🔶 |
+| [Q26](#q26) | `gruppe` und `ebene` aus der Reihenfolge der Länder | Aufbau der ACEA-Tabellen | 🔶 |
 
 Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem Abrufdatum, so bleibt nachvollziehbar, was damals dort stand.
 
@@ -372,5 +378,109 @@ Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem 
 | **Im Code** | [`R/dav_blatt.R:331`](R/dav_blatt.R#L331) |
 | **Was wir daraus machen** | Eine Zeile, deren Beschriftung „insgesamt“, „zusammen“, „gesamt“, „Summe“ oder „total“ enthält, ist eine Summe; eine, die mit „darunter“ beginnt, ein Teil der Zeile darüber; „Durchschnitt“, „Mittelwert“ oder „Median“ ein Mittelwert. Nachgerechnet in FZ 8.15, Baden-Württemberg: „Krafträder insgesamt“ 1.017 = dreirädrige 6 + leichte vierrädrige 22 + zweirädrige zusammen 989; „Personenkraftwagen insgesamt“ 37.693, „darunter Wohnmobile“ 518. |
 | **Achtung** | Erkannt wird an den Wörtern, nicht an den Zahlen. „Kraftfahrzeuganhänger insgesamt“ in FZ 8.15 ist eine eigene Fahrzeugart, keine Summe der Zeilen darüber, und heißt trotzdem „Summe“. Zeilen wie „Deutschland“ ohne eines der Wörter bleiben „Einzelwert“. |
+
+</details>
+
+<a id="q21"></a>
+<details>
+<summary><b>Q21 · ACEA: Antriebe</b> &nbsp;·&nbsp; ✅ belegt</summary>
+<br>
+
+> „BATTERY ELECTRIC · PLUG-IN HYBRID · HYBRID ELECTRIC¹ · OTHERS² · PETROL · DIESEL · TOTAL“ … „¹ Includes full and mild hybrids“ · „² Includes fuel-cell electric vehicles, natural gas vehicles, LPG, E85/ethanol, and other fuels“
+
+| | |
+|:--|:--|
+| **Fundstelle** | ACEA, Pressemitteilung „New car registrations: +5.4% in October 2026 year-to-date“, 24. 11. 2026, Seiten 3 und 4: [PDF](https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf) |
+| **Schnappschuss** | [`quellen/2026-12-16_acea_pressemitteilungen-auszug.txt`](quellen/2026-12-16_acea_pressemitteilungen-auszug.txt), Zeile 18 (Spaltenköpfe), Zeilen 27–28 (Fußnoten) |
+| **Abgerufen** | 16. 12. 2026 |
+| **Im Code** | [`R/acea_neuzulassungen.R:8`](R/acea_neuzulassungen.R#L8) |
+| **Was wir daraus machen** | Die Spaltenköpfe werden ohne Fußnotenziffer zu `BEV`, `PHEV`, `HEV`, `Sonstige`, `Benzin`, `Diesel`, `Insgesamt`. `HEV` sind Voll- und Mildhybride zusammen; wer „Elektroautos“ zählt, nimmt `BEV` oder `BEV` + `PHEV`, nie `HEV`. |
+
+</details>
+
+<a id="q22"></a>
+<details>
+<summary><b>Q22 · ACEA: Anzahl und Veränderung</b> &nbsp;·&nbsp; 🔶 abgeleitet</summary>
+<br>
+
+> „October  October  % change“ · „2026  2025  26/25“ · „Sweden … 30  29  3.4“
+
+| | |
+|:--|:--|
+| **Fundstelle** | wie Q21, Seiten 3 und 4 |
+| **Schnappschuss** | [`quellen/2026-12-16_acea_pressemitteilungen-auszug.txt`](quellen/2026-12-16_acea_pressemitteilungen-auszug.txt), Zeilen 19–20 (Kopf), Zeile 22 (Schweden, Veränderung ohne Vorzeichen), Zeile 41 (Zahlen nur durch ein Leerzeichen getrennt) |
+| **Abgerufen** | 16. 12. 2026 |
+| **Im Code** | [`R/acea_neuzulassungen.R:27`](R/acea_neuzulassungen.R#L27) (Anzahl), [`R/acea_neuzulassungen.R:242`](R/acea_neuzulassungen.R#L242) (Spalte) |
+| **Was wir daraus machen** | Je Antrieb stehen drei Spalten: Berichtsjahr, Vorjahr, Veränderung in Prozent. Eine Anzahl hat nur Ziffern und Tausenderkommas („2,211,071“); eine Veränderung hat ein Vorzeichen oder einen Punkt („+63.3“, „3.4“) und wird nicht gelesen. Jede Anzahl gehört zu der Jahreszahl im Kopf, unter der sie rechtsbündig endet; so verschiebt eine leere Zelle nichts. Geprüft an allen 73 Tabellen von September 2023 bis Oktober 2026 (Jänner 2024 hat nur die Monatstabelle): Keine Zahl lag mehr als 5 Zeichen neben ihrer Spalte, die Spalten liegen rund 10 Zeichen auseinander. |
+
+</details>
+
+<a id="q23"></a>
+<details>
+<summary><b>Q23 · ACEA: Strich, leere Zelle, ########</b> &nbsp;·&nbsp; ⚠️ Annahme</summary>
+<br>
+
+> „Latvia  423  126  +235.7  382  244  +56.6  ꟷ  ꟷ  79  42 …“ · „Romania  724  1,109  -34.7  ⟨leer⟩  5,510 …“ · „EU + EFTA + UK … 11,799,842 ########“
+
+| | |
+|:--|:--|
+| **Fundstelle** | wie Q21 (Lettland); ACEA, [Februar 2025](https://www.acea.auto/files/Press_release_car_registrations_February_2025.pdf), Seite 3 (Rumänien); ACEA, [November 2023](https://www.acea.auto/files/Press_release_car_registrations_November_2023.pdf), Seite 5 |
+| **Schnappschuss** | [`quellen/2026-12-16_acea_pressemitteilungen-auszug.txt`](quellen/2026-12-16_acea_pressemitteilungen-auszug.txt), Zeilen 21 und 34 (Lettland), 50 (Rumänien), 56 (########) |
+| **Abgerufen** | 16. 12. 2026 |
+| **Im Code** | [`R/acea_neuzulassungen.R:30`](R/acea_neuzulassungen.R#L30), [`R/acea_neuzulassungen.R:242`](R/acea_neuzulassungen.R#L242) |
+| **Was wir daraus machen** | Ein Strich (in der PDF das Zeichen U+A7F7, dazu „-“, „–“, „—“), eine leere Zelle und „########“ werden `NA`, nicht 0. Eine Zeichenerklärung gibt es in der PDF nicht. Für Lettland im Oktober 2026 ergeben die übrigen Antriebe genau „Insgesamt“ (423 + 382 + 79 + 840 + 139 = 1.863): Hybride sind dort nicht eigens ausgewiesen, nicht null. „########“ ist ein übergelaufenes Excel-Feld. |
+| **Achtung** | Rumänien PHEV steht 2026 bis September als Strich, im Oktober als „0“. |
+
+</details>
+
+<a id="q24"></a>
+<details>
+<summary><b>Q24 · ACEA: vorläufige Zahlen und Datenbasis</b> &nbsp;·&nbsp; ✅ belegt</summary>
+<br>
+
+> „Data source: the European Automobile Manufacturers' Association (ACEA), based on aggregated data provided by national automobile associations, ACEA members, and Mobility Global. The current year data contain provisional figures and may therefore be subject to future revision.“
+
+| | |
+|:--|:--|
+| **Fundstelle** | wie Q21, Seite 1 |
+| **Schnappschuss** | [`quellen/2026-12-16_acea_pressemitteilungen-auszug.txt`](quellen/2026-12-16_acea_pressemitteilungen-auszug.txt), Zeilen 9–11; Weitergabe Zeilen 12–14 |
+| **Abgerufen** | 16. 12. 2026 |
+| **Im Code** | [`R/acea_neuzulassungen.R:49`](R/acea_neuzulassungen.R#L49) (Doku), [`R/acea_neuzulassungen.R:83`](R/acea_neuzulassungen.R#L83) (`@source`) |
+| **Was wir daraus machen** | Die Doku sagt, dass Zahlen des laufenden Jahres vorläufig sind und spätere Pressemitteilungen sie berichtigen können. Die Spalte `quelle` nennt die PDF, aus der jede Zahl stammt. |
+| **Achtung** | „Reproduction of the content of this document is not permitted without the prior written consent of ACEA“, Zitieren mit Quellenangabe ist erlaubt. Darum liegt keine ganze PDF im Paket, der Test liest einen kurzen Auszug ([`tests/testthat/fixtures/`](tests/testthat/fixtures/)). |
+
+</details>
+
+<a id="q25"></a>
+<details>
+<summary><b>Q25 · ACEA: die PDF finden</b> &nbsp;·&nbsp; 🔶 abgeleitet</summary>
+<br>
+
+> `https://www.acea.auto/files/Press_release_car_registrations_December_2025-1.pdf` (26. 1. 2026, 16:42) und `…_December_2025.pdf` (26. 1. 2026, 15:46) · `…_January_2025_rev.pdf` (28. 2. 2025) und `…_January_2025.pdf` (24. 2. 2025) · jüngste Excel-Datei: `20230201_PRPC-fuel_Q4-2022_FINAL.xlsx` (31. 1. 2023)
+
+| | |
+|:--|:--|
+| **Fundstelle** | WordPress-Schnittstelle der ACEA-Website: [Medienliste, PDFs 2026](https://www.acea.auto/wp-json/wp/v2/media?search=car_registrations%202026&mime_type=application/pdf&per_page=100&_fields=source_url,date), [Excel-Dateien](https://www.acea.auto/wp-json/wp/v2/media?mime_type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&per_page=5&_fields=source_url,date), [Pressemitteilungen](https://www.acea.auto/wp-json/wp/v2/pr-pc?per_page=12&_fields=date,title,link) |
+| **Schnappschuss** | [`quellen/2026-12-16_acea_medienliste-pdf-2026.json`](quellen/2026-12-16_acea_medienliste-pdf-2026.json); [`quellen/2026-12-16_acea_medienliste-pdf-2025.json`](quellen/2026-12-16_acea_medienliste-pdf-2025.json), Zeilen 3–8 (Dezember 2025), 51–56 (Jänner 2025); [`quellen/2026-12-16_acea_medienliste-xlsx.json`](quellen/2026-12-16_acea_medienliste-xlsx.json), Zeilen 3–4; [`quellen/2026-12-16_acea_pressemitteilungen-liste.json`](quellen/2026-12-16_acea_pressemitteilungen-liste.json), Zeilen 17 und 24 |
+| **Abgerufen** | 16. 12. 2026 |
+| **Im Code** | [`R/acea_neuzulassungen.R:138`](R/acea_neuzulassungen.R#L138), Dateiname [`:156`](R/acea_neuzulassungen.R#L156), jüngste Fassung [`:170`](R/acea_neuzulassungen.R#L170) |
+| **Was wir daraus machen** | Die Funktion sucht in der Medienliste nach „car_registrations“ und dem Jahr, liest den Monat aus dem Dateinamen (`_October_2026`, `-April_2024`, `_full_year_2023` für Dezember) und nimmt je Monat die zuletzt hochgeladene Datei; `-1` und `_rev` sind spätere Fassungen. Excel-Dateien gibt es seit Februar 2023 nicht mehr. Nach der Pressemitteilung zum ersten Halbjahr (23. 7. 2026) folgte die zu August (24. 9. 2026); Juli 2026 hat keine eigene. Ältere PDFs als September 2023 heißen anders und werden nicht gefunden. |
+
+</details>
+
+<a id="q26"></a>
+<details>
+<summary><b>Q26 · ACEA: Gruppe und Ebene</b> &nbsp;·&nbsp; 🔶 abgeleitet</summary>
+<br>
+
+> „… Sweden · EUROPEAN UNION · Iceland · Norway · Switzerland · EFTA · United Kingdom · EU + EFTA + UK“
+
+| | |
+|:--|:--|
+| **Fundstelle** | wie Q21, Seiten 3 und 4 |
+| **Schnappschuss** | [`quellen/2026-12-16_acea_pressemitteilungen-auszug.txt`](quellen/2026-12-16_acea_pressemitteilungen-auszug.txt), Zeilen 35–41 |
+| **Abgerufen** | 16. 12. 2026 |
+| **Im Code** | [`R/acea_neuzulassungen.R:18`](R/acea_neuzulassungen.R#L18), [`R/acea_neuzulassungen.R:228`](R/acea_neuzulassungen.R#L228) |
+| **Was wir daraus machen** | Länder bis einschließlich „EUROPEAN UNION“ sind `gruppe = "EU"`, danach bis „EFTA“ `"EFTA"`, „United Kingdom“ ist `"UK"`. „EUROPEAN UNION“, „EFTA“ und „EU + EFTA + UK“ sind `ebene = "summe"`. Nachgerechnet für alle Monate von September 2023 bis Oktober 2026: Die Länder ergeben je Antrieb genau die Summe von EU und EFTA, bis auf „Insgesamt“ November 2023 (885.580 gegen 885.581 im Monat, ACEA selbst). |
 
 </details>
