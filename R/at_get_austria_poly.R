@@ -33,7 +33,7 @@
 #' }
 at_get_austria_poly = function(resolution = "10") {
 
-  shape_data = geodata_austria_country
+  shape_data = davR::geodata_austria_country
 
   # Validate the requested resolution
   available_resolutions = names(shape_data)

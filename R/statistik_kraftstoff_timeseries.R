@@ -90,7 +90,7 @@ statistik_neuzulassungen_zeitreihe <- function(
   # ---- 1. Gebündelte Historik (nur PKW) ----
   if (pkw_only) {
     if (verbose) cli::cli_alert_info("Loading bundled historical data (2006–2025, PKW only)...")
-    hist <- data_austria_pkw_kraftstoff_hist
+    hist <- davR::data_austria_pkw_kraftstoff_hist
     if (verbose) cli::cli_alert_success("{nrow(hist)} historical rows ({min(hist$date)} \u2013 {max(hist$date)})")
   } else {
     cli::cli_alert_warning(

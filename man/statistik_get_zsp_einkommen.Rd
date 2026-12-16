@@ -13,7 +13,7 @@ Zählsprengel geodata: \url{https://data.statistik.gv.at/web/meta.jsp?dataset=OG
 statistik_get_zsp_einkommen(
   year,
   income_var = c("pers_geseink", "pers_netto", "hh_geseink", "hh_netto"),
-  poi = geodata_austria_zaehlsprengel_poi,
+  poi = davR::geodata_austria_zaehlsprengel_poi,
   sleep_ms = 10,
   cache_dir = "/Volumes/rr/geodata/österreich/einkommen_zählsprengel",
   verbose = TRUE
