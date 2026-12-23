@@ -25,7 +25,8 @@
 #' @param date_to `"YYYY-MM"` oder `Date`. Nur Zeilen bis zu diesem Monat.
 #'   Standard: `NULL`.
 #' @param include_current_year Logical. `TRUE` (Standard) lädt das aktuelle
-#'   Jahr von Statistik Austria nach. `FALSE` gibt nur die gebündelte Historik
+#'   Jahr von Statistik Austria nach. Bis im Februar die ersten Monatszahlen
+#'   kommen, ist das noch das Vorjahr. `FALSE` gibt nur die gebündelte Historik
 #'   zurück.
 #' @param verbose Logical. Fortschrittsmeldungen ausgeben.
 #' @param page_url URL der Statistik-Austria-Seite zur ODS-Erkennung.
@@ -104,8 +105,7 @@ statistik_neuzulassungen_zeitreihe <- function(
   current_data <- NULL
 
   if (include_current_year) {
-    current_year <- as.integer(format(Sys.Date(), "%Y"))
-    if (verbose) cli::cli_alert_info("Fetching current-year ({current_year}) ODS from Statistik Austria...")
+    if (verbose) cli::cli_alert_info("Fetching current-year ODS from Statistik Austria...")
 
     raw_lines <- tryCatch(
       readLines(page_url, warn = FALSE, encoding = "UTF-8"),
@@ -190,6 +190,8 @@ statistik_neuzulassungen_zeitreihe <- function(
             if (length(result_rows) == 0) return(NULL)
             res       <- do.call(rbind, result_rows)
             res$monat <- sheet_name
+            # Titel endet auf Monat und Jahr, z.B. "... Jänner 2026" (QUELLEN.md Q27)
+            res$year  <- as.integer(sub(".*(\\d{4})$", "\\1", trimws(raw[[1]][1])))
             res
           }
 
@@ -199,7 +201,6 @@ statistik_neuzulassungen_zeitreihe <- function(
             cur_raw      <- do.call(rbind, sheets_parsed)
             current_data <- tibble::as_tibble(cur_raw) |>
               dplyr::mutate(
-                year   = current_year,
                 month  = MONTH_NUM[monat],
                 date   = as.Date(sprintf("%d-%02d-01", year, month)),
                 anzahl = suppressWarnings(as.integer(dplyr::case_when(
@@ -213,7 +214,7 @@ statistik_neuzulassungen_zeitreihe <- function(
 
             if (verbose)
               cli::cli_alert_success(
-                "{nrow(current_data)} current-year rows ({length(month_sheets)} month(s))"
+                "{nrow(current_data)} rows for {unique(current_data$year)} ({length(month_sheets)} month(s))"
               )
           }
         }
@@ -223,7 +224,7 @@ statistik_neuzulassungen_zeitreihe <- function(
 
   # ---- 3. Kombinieren ----
   out <- if (!is.null(hist) && !is.null(current_data)) {
-    hist_trimmed <- dplyr::filter(hist, year < as.integer(format(Sys.Date(), "%Y")))
+    hist_trimmed <- dplyr::filter(hist, !year %in% current_data$year)
     dplyr::bind_rows(hist_trimmed, current_data)
   } else if (!is.null(hist)) {
     hist

@@ -1,0 +1,30 @@
+Statistik Austria, Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle
+Titelzeile (Zelle A1) jedes Monatsblatts, abgerufen am 23. 12. 2026
+Seite: https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen
+
+Datei: https://www.statistik.at/fileadmin/pages/77/NeuzulassungenKraftfahrzeugeBundeslandKraftstoffartEnergiequelleJaennerBisDezember2025.ods
+  Jänner | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Jänner 2025
+  Februar | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Februar 2025
+  März | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle März 2025
+  April | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle April 2025
+  Mai | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Mai 2025
+  Juni | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Juni 2025
+  Juli | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Juli 2025
+  August | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle August 2025
+  September | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle September 2025
+  Oktober | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Oktober 2025
+  November | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle November 2025
+  Dezember | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Dezember 2025
+
+Datei: https://www.statistik.at/fileadmin/pages/77/DE3_NeuzulassungenKraftfahrzeugeBundeslandKraftstoffartEnergiequelleJaennerBisNovember2026.ods
+  Jänner | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Jänner 2026
+  Februar | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Februar 2026
+  März | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle März 2026
+  April | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle April 2026
+  Mai | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Mai 2026
+  Juni | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Juni 2026
+  Juli | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Juli 2026
+  August | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle August 2026
+  September | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle September 2026
+  Oktober | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Oktober 2026
+  November | Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle November 2026

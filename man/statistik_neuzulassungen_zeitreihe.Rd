@@ -50,7 +50,8 @@ Standard: \code{NULL} (alle verfügbaren Daten).}
 Standard: \code{NULL}.}
 
 \item{include_current_year}{Logical. \code{TRUE} (Standard) lädt das aktuelle
-Jahr von Statistik Austria nach. \code{FALSE} gibt nur die gebündelte Historik
+Jahr von Statistik Austria nach. Bis im Februar die ersten Monatszahlen
+kommen, ist das noch das Vorjahr. \code{FALSE} gibt nur die gebündelte Historik
 zurück.}
 
 \item{verbose}{Logical. Fortschrittsmeldungen ausgeben.}

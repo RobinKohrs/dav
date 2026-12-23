@@ -1,7 +1,7 @@
 # Quellen
 
 **davR** · woher jede Angabe im Code stammt, zum Nachprüfen  
-Stand 15. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-tabelle`) und `dav_blatt_lesen()`; ein SKRIPTE.md gibt es in diesem Paket nicht
+Stand 23. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-tabelle`), `dav_blatt_lesen()` und `statistik_neuzulassungen_zeitreihe()`; ein SKRIPTE.md gibt es in diesem Paket nicht
 
 > ✅ **belegt** steht so in der Quelle &nbsp;·&nbsp; 🔶 **abgeleitet** aus der Quelle geschlossen &nbsp;·&nbsp; ⚠️ **Annahme** eigene Entscheidung &nbsp;·&nbsp; ⏳ **ungeprüft** noch ohne Beleg
 
@@ -27,6 +27,7 @@ Stand 15. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-t
 | [Q18](#q18) | `%in%` findet `NA` nur, wenn `NA` in der Liste steht, und gibt nie `NA` zurück | R-Hilfe `?match` (R 4.4.2) | ✅ |
 | [Q19](#q19) | „-“ heißt nichts vorhanden und wird 0; „.“, „/“ und „X“ werden `NA`; Werte in Klammern oder mit r/p gelten | Zeichenerklärung des KBA in FZ 8, November 2026 | 🔶 |
 | [Q20](#q20) | `zeilenart`: insgesamt/zusammen ist eine Summe, darunter ein Teil der Zeile darüber | Aufbau der Tabellen in FZ 8 | ⚠️ |
+| [Q27](#q27) | Das Jahr der Zahlen steht am Ende des Titels jedes Monatsblatts | Statistik Austria, Kfz-Neuzulassungen nach Bundesland und Kraftstoffart | 🔶 |
 
 Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem Abrufdatum, so bleibt nachvollziehbar, was damals dort stand.
 
@@ -372,5 +373,23 @@ Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem 
 | **Im Code** | [`R/dav_blatt.R:331`](R/dav_blatt.R#L331) |
 | **Was wir daraus machen** | Eine Zeile, deren Beschriftung „insgesamt“, „zusammen“, „gesamt“, „Summe“ oder „total“ enthält, ist eine Summe; eine, die mit „darunter“ beginnt, ein Teil der Zeile darüber; „Durchschnitt“, „Mittelwert“ oder „Median“ ein Mittelwert. Nachgerechnet in FZ 8.15, Baden-Württemberg: „Krafträder insgesamt“ 1.017 = dreirädrige 6 + leichte vierrädrige 22 + zweirädrige zusammen 989; „Personenkraftwagen insgesamt“ 37.693, „darunter Wohnmobile“ 518. |
 | **Achtung** | Erkannt wird an den Wörtern, nicht an den Zahlen. „Kraftfahrzeuganhänger insgesamt“ in FZ 8.15 ist eine eigene Fahrzeugart, keine Summe der Zeilen darüber, und heißt trotzdem „Summe“. Zeilen wie „Deutschland“ ohne eines der Wörter bleiben „Einzelwert“. |
+
+</details>
+
+<a id="q27"></a>
+<details>
+<summary><b>Q27 · Jahr im Titel des Monatsblatts</b> &nbsp;·&nbsp; 🔶 abgeleitet</summary>
+<br>
+
+> „Kfz-Neuzulassungen nach Bundesland und Kraftstoffart bzw. Energiequelle Jänner 2026“
+
+| | |
+|:--|:--|
+| **Fundstelle** | Statistik Austria, [Tabelle Jänner bis November 2026](https://www.statistik.at/fileadmin/pages/77/DE3_NeuzulassungenKraftfahrzeugeBundeslandKraftstoffartEnergiequelleJaennerBisNovember2026.ods), Blatt „Jänner“, Zelle A1; verlinkt auf der [Seite Kfz-Neuzulassungen](https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen) |
+| **Schnappschuss** | [`quellen/2026-12-23_statistik-austria_titel-monatsblaetter.txt`](quellen/2026-12-23_statistik-austria_titel-monatsblaetter.txt), Zeile 20 |
+| **Abgerufen** | 23. 12. 2026 |
+| **Im Code** | [`R/statistik_kraftstoff_timeseries.R:194`](R/statistik_kraftstoff_timeseries.R#L194) |
+| **Was wir daraus machen** | Die vier Ziffern am Ende des Titels sind das Jahr der Zahlen. So endet der Titel in allen 23 Monatsblättern der Tabellen für 2025 und 2026. |
+| **Achtung** | Gelesen wird nur die Tabelle mit „DE3_“ im Dateinamen. Die Tabelle für 2025 steht auf der Seite ohne „DE3_“. Wird die für 2026 genauso umbenannt, fehlt dieses Jahr in der Reihe, bis es in `data_austria_pkw_kraftstoff_hist` steht. |
 
 </details>
