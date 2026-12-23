@@ -55,6 +55,7 @@ Suggests:
     ggplot2,
     hms,
     openxlsx,
+    pdftools,
     units,
     withr
 VignetteBuilder: knitr

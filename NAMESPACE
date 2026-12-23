@@ -3,6 +3,7 @@
 S3method(print,dav_anachb)
 S3method(print,dav_tabelle)
 export("%>%")
+export(acea_neuzulassungen)
 export(acled_escape_cli_text)
 export(acled_gaza_explosions)
 export(asfinag_read_traffic)
