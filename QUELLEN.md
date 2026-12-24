@@ -542,7 +542,7 @@ Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem 
 | **Im Code** | [`R/kba_neuzulassungen.R:41`](R/kba_neuzulassungen.R#L41) (Blätter), [`R/kba_neuzulassungen.R:278`](R/kba_neuzulassungen.R#L278) (Jahrestabelle) |
 | **Was wir daraus machen** | Steht im Titel von FZ 28.3 das Wort „Diagramm“, gelten die alten Nummern. Die Jahrestabelle nach Marken besteht aus zwei gleich gebauten Blöcken nebeneinander: Januar bis Berichtsmonat, dann derselbe Zeitraum im Vorjahr. Das Jahr kommt aus der Überschrift des Blocks. |
 | **Nachgerechnet** | 24. 12. 2026, 67 Tabellen von Januar 2021 bis November 2026 (ohne Juni bis September 2026): Alle Zellen der Jahrestabelle stimmen, und ihre Summenzeile ist gleich „Jahr … insgesamt“ in FZ 28.2. Marken und Haltergruppen ergeben die Summe des Monats. |
-| **Achtung** | Im Dezember 2021 steht bei MG Roewe „X“ statt der Zahlen für 2021, das wird `NA`. Laut Fußnote waren es im ganzen Jahr 3.239, davon 1.924 unter „Sonstige“. Die Summenzeile heißt mal „Insgesamt“, mal „INSGESAMT“, im Februar 2022 „Insgeamt“; in den Daten immer „INSGESAMT“. |
+| **Achtung** | Im Dezember 2021 steht bei MG Roewe „X“ statt der Zahlen für 2021, das wird `NA`. Laut Fußnote waren es im ganzen Jahr 3.239, davon 1.924 unter „Sonstige“. „Jahr … insgesamt“ in FZ 28.2 reicht nur beim laufenden Jahr bis zum Berichtsmonat, bei früheren Jahren ist es das volle Jahr (alle 550 Jahreszeilen nachgerechnet). Die Summenzeile heißt mal „Insgesamt“, mal „INSGESAMT“, im Februar 2022 „Insgeamt“; in den Daten immer „INSGESAMT“. |
 
 </details>
 

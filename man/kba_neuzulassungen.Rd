@@ -26,8 +26,10 @@ kba_neuzulassungen(
 \item{page_url}{KBA-Übersichtsseite mit Download-Links.}
 
 \item{zeitraum}{\code{"monat"} (Standard), \code{"jahr_bisher"} (Januar bis
-Berichtsmonat) oder \code{"alle"}. In Januartabellen fehlt der Jahresblock.
-\code{pkw_marken} hat nur Monatswerte, \code{pkw_marken_jahr} immer Jahreswerte.}
+Berichtsmonat) oder \code{"alle"}. \code{pkw_marken} hat nur Monatswerte,
+\code{pkw_marken_jahr} immer Jahreswerte. Bei \code{pkw_monate} reicht nur das
+laufende Jahr bis zum Berichtsmonat, frühere Jahre sind volle Jahre. Bei
+den übrigen Auswertungen fehlt in Januartabellen der Jahresblock.}
 }
 \value{
 Tibble mit einer Zeile je Gruppe und Zeitraum, siehe Details.

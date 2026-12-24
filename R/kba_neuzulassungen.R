@@ -385,8 +385,10 @@
 #' @param verbose Fortschrittsmeldungen.
 #' @param page_url KBA-Übersichtsseite mit Download-Links.
 #' @param zeitraum `"monat"` (Standard), `"jahr_bisher"` (Januar bis
-#'   Berichtsmonat) oder `"alle"`. In Januartabellen fehlt der Jahresblock.
-#'   `pkw_marken` hat nur Monatswerte, `pkw_marken_jahr` immer Jahreswerte.
+#'   Berichtsmonat) oder `"alle"`. `pkw_marken` hat nur Monatswerte,
+#'   `pkw_marken_jahr` immer Jahreswerte. Bei `pkw_monate` reicht nur das
+#'   laufende Jahr bis zum Berichtsmonat, frühere Jahre sind volle Jahre. Bei
+#'   den übrigen Auswertungen fehlt in Januartabellen der Jahresblock.
 #' @return Tibble mit einer Zeile je Gruppe und Zeitraum, siehe Details.
 #'   `berichtsmonat` ist der Monat der Tabelle.
 #' @examples
