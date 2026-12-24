@@ -1,7 +1,7 @@
 # Quellen
 
 **davR** · woher jede Angabe im Code stammt, zum Nachprüfen  
-Stand 23. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-tabelle`), `dav_blatt_lesen()`, `acea_neuzulassungen()` und `statistik_neuzulassungen_zeitreihe()`; ein SKRIPTE.md gibt es in diesem Paket nicht
+Stand 24. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-tabelle`), `dav_blatt_lesen()`, `acea_neuzulassungen()`, `statistik_neuzulassungen_zeitreihe()` und `kba_neuzulassungen()`; ein SKRIPTE.md gibt es in diesem Paket nicht
 
 > ✅ **belegt** steht so in der Quelle &nbsp;·&nbsp; 🔶 **abgeleitet** aus der Quelle geschlossen &nbsp;·&nbsp; ⚠️ **Annahme** eigene Entscheidung &nbsp;·&nbsp; ⏳ **ungeprüft** noch ohne Beleg
 
@@ -34,6 +34,7 @@ Stand 23. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-t
 | [Q25](#q25) | PDF über die Medienliste finden, je Monat die zuletzt hochgeladene; keine Excel-Dateien seit 2023; kein Juli 2026 | ACEA-Website, WordPress-Schnittstelle | 🔶 |
 | [Q26](#q26) | `gruppe` und `ebene` aus der Reihenfolge der Länder | Aufbau der ACEA-Tabellen | 🔶 |
 | [Q27](#q27) | Das Jahr der Zahlen steht am Ende des Titels jedes Monatsblatts | Statistik Austria, Kfz-Neuzulassungen nach Bundesland und Kraftstoffart | 🔶 |
+| [Q28](#q28) | FZ 28: Gas und Wasserstoff stehen seit Januar 2022 drei Spalten weiter rechts | KBA, FZ 28 Dezember 2021 und Januar 2022 | 🔶 |
 
 Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem Abrufdatum, so bleibt nachvollziehbar, was damals dort stand.
 
@@ -501,5 +502,24 @@ Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem 
 | **Im Code** | [`R/statistik_kraftstoff_timeseries.R:194`](R/statistik_kraftstoff_timeseries.R#L194) |
 | **Was wir daraus machen** | Die vier Ziffern am Ende des Titels sind das Jahr der Zahlen. So endet der Titel in allen 23 Monatsblättern der Tabellen für 2025 und 2026. |
 | **Achtung** | Gelesen wird nur die Tabelle mit „DE3_“ im Dateinamen. Die Tabelle für 2025 steht auf der Seite ohne „DE3_“. Wird die für 2026 genauso umbenannt, fehlt dieses Jahr in der Reihe, bis es in `data_austria_pkw_kraftstoff_hist` steht. |
+
+</details>
+
+<a id="q28"></a>
+<details>
+<summary><b>Q28 · FZ 28: Spalten an der Überschrift finden</b> &nbsp;·&nbsp; 🔶 abgeleitet</summary>
+<br>
+
+> Dezember 2021: „Gas insgesamt“ in Spalte N, „Wasserstoff“ in Spalte O · Januar 2022: „darunter Voll-Hybrid“ in den Spalten L, N und P, „Gas insgesamt“ in Spalte Q, „Wasserstoff“ in Spalte R
+
+| | |
+|:--|:--|
+| **Fundstelle** | Kraftfahrt-Bundesamt, FZ 28 Monatsergebnisse, Dateien `fz28_2021_12.xlsx` und `fz28_2022_01.xlsx`, Blatt „FZ 28.2“, Zeilen 8 bis 12; [Produktseite FZ 28](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz28) |
+| **Schnappschuss** | [`quellen/2026-12-24_kba_fz28-spalten-und-blaetter.txt`](quellen/2026-12-24_kba_fz28-spalten-und-blaetter.txt), Zeilen 7–22 (Dezember 2021), 24–42 (Januar 2022) |
+| **Abgerufen** | Dateien heruntergeladen am 25. 6. 2026, abgeschrieben am 24. 12. 2026 |
+| **Im Code** | [`R/kba_neuzulassungen.R:135`](R/kba_neuzulassungen.R#L135) |
+| **Was wir daraus machen** | Die Funktion sucht BEV, Brennstoffzelle, Plug-in-Hybrid, Hybrid, Gas und Wasserstoff an ihrer Überschrift, nicht an der Nummer der Spalte. Nur die Spalten 2 bis 6 (insgesamt, alternative Antriebe, Elektro-Antriebe) liest sie nach Nummer, dort heißen mehrere Spalten gleich. |
+| **Nachgerechnet** | 24. 12. 2026, 67 Tabellen von Januar 2021 bis November 2026 (ohne Juni bis September 2026): In jeder Zeile ergeben Elektro, Hybrid, Gas und Wasserstoff genau die Zahl der alternativen Antriebe. |
+| **Achtung** | Im April 2023 fehlt auf dem Blatt nach Marken die Spalte „Wasserstoff“. In FZ 28.2 sind seit der Tabelle Juni 2025 die Wasserstoff-Zellen von Juni bis Oktober 2024 leer. Beides wird `NA`. |
 
 </details>

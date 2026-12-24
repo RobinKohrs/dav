@@ -131,6 +131,18 @@
   raw[idx, , drop = FALSE]
 }
 
+# Zählwerte aus der Spalte mit dieser Überschrift, NA, wenn das Blatt sie nicht hat.
+# Seit Januar 2022 stehen Gas und Wasserstoff drei Spalten weiter rechts (QUELLEN.md Q28)
+.kba_fz28_spalte <- function(raw, dr, kopf) {
+  hat_kopf <- vapply(
+    raw,
+    function(x) kopf %in% gsub("\\s+", " ", trimws(x)),
+    logical(1L)
+  )
+  if (!any(hat_kopf)) return(NA_integer_)
+  .kba_int(dr[[which(hat_kopf)[1L]]])
+}
+
 .kba_parse_fz28_alt_antrieb <- function(
     raw,
     entity_name,
@@ -182,12 +194,12 @@
     alternativ_pct      = .kba_num(dr[[4L]]),
     elektro_gesamt_n    = .kba_int(dr[[5L]]),
     elektro_gesamt_pct  = .kba_num(dr[[6L]]),
-    bev_n               = .kba_int(dr[[7L]]),
-    brennstoffzelle_n   = .kba_int(dr[[8L]]),
-    phev_n              = .kba_int(dr[[9L]]),
-    hybrid_ohne_phev_n = .kba_int(dr[[10L]]),
-    gas_n               = .kba_int(dr[[12L]]),
-    wasserstoff_n       = .kba_int(dr[[13L]])
+    bev_n               = .kba_fz28_spalte(raw, dr, "Elektro (BEV)"),
+    brennstoffzelle_n   = .kba_fz28_spalte(raw, dr, "Brennstoffzelle (Wasserstoff)"),
+    phev_n              = .kba_fz28_spalte(raw, dr, "Plug-in-Hybrid"),
+    hybrid_ohne_phev_n  = .kba_fz28_spalte(raw, dr, "Hybrid (ohne Plug-in-Hybrid)"),
+    gas_n               = .kba_fz28_spalte(raw, dr, "Gas insgesamt"),
+    wasserstoff_n       = .kba_fz28_spalte(raw, dr, "Wasserstoff")
   ) |>
     dplyr::mutate(
       entity_name = entity_name,

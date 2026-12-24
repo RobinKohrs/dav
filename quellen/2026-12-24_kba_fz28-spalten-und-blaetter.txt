@@ -1,0 +1,100 @@
+Kraftfahrt-Bundesamt, FZ 28 Neuzulassungen von Kraftfahrzeugen mit alternativem Antrieb, Monatsergebnisse
+Dateien fz28_2021_12.xlsx, fz28_2022_01.xlsx, fz28_2023_12.xlsx, fz28_2024_01.xlsx, als Text abgeschrieben am 24. 12. 2026
+Quelle: https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz28 (Dateien heruntergeladen am 25. 6. 2026)
+© Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0 (Blatt „Impressum“)
+Format der Spaltenköpfe: Excel-Spalte | Texte im Kopf von oben nach unten, getrennt mit /
+
+== fz28_2021_12.xlsx, Blatt „FZ 28.2“, Zeilen 8 bis 12
+   FZ 28.2 Neuzulassungen von Personenkraftwagen nach Monaten sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+  B | Monat
+  C | Anzahl insgesamt
+  D | Darunter mit alternativem Antrieb / Anzahl insgesamt
+  E | Anteil in %
+  F | davon / Elektro-Antriebe / Anzahl insgesamt
+  G | Anteil in %
+  H | davon / Elektro (BEV)
+  I | Brennstoffzelle (Wasserstoff)
+  J | Plug-in-Hybrid
+  K | Hybrid (ohne Plug-in-Hybrid) / Anzahl insgesamt
+  L | darunter / Benzin-Hybrid
+  M | Diesel-Hybrid
+  N | Gas insgesamt
+  O | Wasserstoff
+
+== fz28_2022_01.xlsx, Blatt „FZ 28.2“, Zeilen 8 bis 12
+   FZ 28.2 Neuzulassungen von Personenkraftwagen nach Monaten sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+  B | Monat
+  C | Anzahl insgesamt
+  D | Darunter mit alternativem Antrieb / Anzahl insgesamt
+  E | Anteil in %
+  F | davon / Elektro-Antriebe / Anzahl insgesamt
+  G | Anteil in %
+  H | davon / Elektro (BEV)
+  I | Brennstoffzelle (Wasserstoff)
+  J | Plug-in-Hybrid
+  K | Hybrid (ohne Plug-in-Hybrid) / Anzahl insgesamt
+  L | darunter Voll-Hybrid
+  M | darunter / Benzin-Hybrid
+  N | darunter Voll-Hybrid
+  O | darunter / Diesel-Hybrid
+  P | darunter Voll-Hybrid
+  Q | Gas insgesamt
+  R | Wasserstoff
+
+== fz28_2023_12.xlsx, Blatt „FZ 28.6“, Zeilen 8 bis 12
+   FZ 28.6 Neuzulassungen von Personenkraftwagen von Januar bis Dezember 2023 nach Marken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+  B | Marke
+  C | Januar-Dezember 2023 / Anzahl insgesamt
+  D | darunter mit alternativem Antrieb / Anzahl insgesamt
+  E | Anteil in %
+  F | darunter Elektro-Antriebe / Anzahl insgesamt
+  G | Anteil in %
+  H | darunter Elektro (BEV) / Anzahl
+  I | Anteil in %
+  J | Januar-Dezember 2022 / Anzahl insgesamt
+  K | darunter mit alternativem Antrieb / Anzahl insgesamt
+  L | Anteil in %
+  M | darunter Elektro-Antriebe / Anzahl insgesamt
+  N | Anteil in %
+  O | darunter Elektro (BEV) / Anzahl
+  P | Anteil in %
+
+== fz28_2024_01.xlsx, Blatt „FZ 28.5“, Zeilen 8 bis 12
+   FZ 28.5 Neuzulassungen von Personenkraftwagen im Januar 2024 nach Marken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+  B | Marke
+  C | Januar- 2024 / Anzahl insgesamt
+  D | darunter mit alternativem Antrieb / Anzahl insgesamt
+  E | Anteil in %
+  F | darunter Elektro-Antriebe / Anzahl insgesamt
+  G | Anteil in %
+  H | darunter Elektro (BEV) / Anzahl
+  I | Anteil in %
+  J | Januar- 2023 / Anzahl insgesamt
+  K | darunter mit alternativem Antrieb / Anzahl insgesamt
+  L | Anteil in %
+  M | darunter Elektro-Antriebe / Anzahl insgesamt
+  N | Anteil in %
+  O | darunter Elektro (BEV) / Anzahl
+  P | Anteil in %
+
+== fz28_2023_12.xlsx, Blatt „Inhaltsverzeichnis“ (Excel-Zeile | Tabellenblatt | Tabellenüberschrift)
+  8 | FZ 28.1 | Neuzulassungen von Kraftfahrzeugen im Dezember 2023 nach Fahrzeugklassen sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+  9 | FZ 28.2 | Neuzulassungen von Personenkraftwagen nach Monaten sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 10 | FZ 28.3 | Neuzulassungen von Personenkraftwagen im Dezember 2023 mit alternativen Antriebsarten und Marken (Top 15) (Diagramme)
+ 11 | FZ 28.4 | Neuzulassungen von Personenkraftwagen im Dezember 2023 nach ausgewählten Haltergruppen sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 12 | FZ 28.5 | Neuzulassungen von Personenkraftwagen im Dezember 2023 nach Marken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 13 | FZ 28.6 | Neuzulassungen von Personenkraftwagen von Januar bis Dezember 2023 nach Marken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 14 | FZ 28.7 | Neuzulassungen von Personenkraftwagen im Dezember 2023 nach ausgewählten Modellen (Top 10) sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 15 | FZ 28.8 | Neuzulassungen von Personenkraftwagen im Dezember 2023 nach Segmenten sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 16 | FZ 28.9 | Neuzulassungen von Personenkraftwagen im Dezember 2023 nach Bundesländern sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+
+== fz28_2024_01.xlsx, Blatt „Inhaltsverzeichnis“ (Excel-Zeile | Tabellenblatt | Tabellenüberschrift)
+  8 | FZ 28.1 | Neuzulassungen von Kraftfahrzeugen im Januar 2024 nach Fahrzeugklassen sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+  9 | FZ 28.2 | Neuzulassungen von Personenkraftwagen nach Monaten sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 10 | FZ 28.3 | Neuzulassungen von Personenkraftwagen im Januar 2024 nach ausgewählten Haltergruppen sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 11 | FZ 28.4 | Neuzulassungen von Personenkraftwagen im Januar 2024 nach Marken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 12 | FZ 28.5 | Neuzulassungen von Personenkraftwagen im Januar 2024 gegenüber dem Januar 2023 nach Marken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 13 | FZ 28.6 | Neuzulassungen von Personenkraftwagen im Januar 2024 mit alternativen Antriebsarten und Marken (Top 15) (Diagramme)
+ 14 | FZ 28.7 | Neuzulassungen von Personenkraftwagen im Januar 2024 nach ausgewählten Modellen (Top 10) sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 15 | FZ 28.8 | Neuzulassungen von Personenkraftwagen im Januar 2024 nach Segmenten sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 16 | FZ 28.9 | Neuzulassungen von Personenkraftwagen im Januar 2024 nach Bundesländern sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
