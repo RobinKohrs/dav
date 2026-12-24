@@ -517,7 +517,7 @@ Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem 
 | **Fundstelle** | Kraftfahrt-Bundesamt, FZ 28 Monatsergebnisse, Dateien `fz28_2021_12.xlsx` und `fz28_2022_01.xlsx`, Blatt „FZ 28.2“, Zeilen 8 bis 12; [Produktseite FZ 28](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz28) |
 | **Schnappschuss** | [`quellen/2026-12-24_kba_fz28-spalten-und-blaetter.txt`](quellen/2026-12-24_kba_fz28-spalten-und-blaetter.txt), Zeilen 7–22 (Dezember 2021), 24–42 (Januar 2022) |
 | **Abgerufen** | Dateien heruntergeladen am 25. 6. 2026, abgeschrieben am 24. 12. 2026 |
-| **Im Code** | [`R/kba_neuzulassungen.R:135`](R/kba_neuzulassungen.R#L135) |
+| **Im Code** | [`R/kba_neuzulassungen.R:134`](R/kba_neuzulassungen.R#L134) |
 | **Was wir daraus machen** | Die Funktion sucht BEV, Brennstoffzelle, Plug-in-Hybrid, Hybrid, Gas und Wasserstoff an ihrer Überschrift, nicht an der Nummer der Spalte. Nur die Spalten 2 bis 6 (insgesamt, alternative Antriebe, Elektro-Antriebe) liest sie nach Nummer, dort heißen mehrere Spalten gleich. |
 | **Nachgerechnet** | 24. 12. 2026, 67 Tabellen von Januar 2021 bis November 2026 (ohne Juni bis September 2026): In jeder Zeile ergeben Elektro, Hybrid, Gas und Wasserstoff genau die Zahl der alternativen Antriebe. |
 | **Achtung** | Im April 2023 fehlt auf dem Blatt nach Marken die Spalte „Wasserstoff“. In FZ 28.2 sind seit der Tabelle Juni 2025 die Wasserstoff-Zellen von Juni bis Oktober 2024 leer. Beides wird `NA`. |

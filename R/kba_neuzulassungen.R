@@ -74,28 +74,27 @@
 .kba_fz28_entity_ebene <- function(entity, berichtsmonat) {
   dplyr::case_when(
     entity %in% .KBA_BUNDESLAENDER ~ "bundesland",
-    grepl("^Jahr\\s", entity) ~ "jahr_gesamt",
+    .kba_fz28_is_jahr_bisher_label(entity) ~ "jahr_gesamt",
     entity %in% names(.KBA_DE_MONTHS) ~ "monat",
-    !is.na(.kba_fz28_berichtsmonat_from_label(entity)) ~ "berichtsmonat",
+    .kba_fz28_is_monats_label(entity) ~ "berichtsmonat",
     TRUE ~ "sonstige"
   )
 }
 
+# "November 2026", in FZ 28.2 nur "November"
 .kba_fz28_is_monats_label <- function(label) {
-  parts <- strsplit(trimws(label), "\\s+")[[1L]]
-  length(parts) == 2L &&
-    !is.na(.KBA_DE_MONTHS[parts[1L]]) &&
-    !is.na(suppressWarnings(as.integer(parts[2L])))
+  sub("\\s+\\d{4}$", "", label) %in% names(.KBA_DE_MONTHS)
 }
 
+# "Januar - November 2026" oder "Jahr 2026 insgesamt", nicht "Zugmaschinen insgesamt"
 .kba_fz28_is_jahr_bisher_label <- function(label) {
-  grepl("^Januar\\s*-\\s*", label) ||
-    grepl("insgesamt$", label, ignore.case = TRUE)
+  grepl("^Januar\\s*-|^Jahr\\s+\\d{4}\\s+insgesamt$", label)
 }
 
 .kba_fz28_zeitraum_vector <- function(labels) {
   zeitraum <- rep(NA_character_, length(labels))
-  current <- NA_character_
+  # die Tabelle nach Marken nennt ihren Monat nur im Titel
+  current <- "monat"
 
   for (i in seq_along(labels)) {
     lab <- labels[i]
@@ -152,9 +151,6 @@
 ) {
   zeitraum <- match.arg(zeitraum)
   dr <- .kba_fz28_data_rows(raw)
-  if (nrow(dr) == 0L) {
-    return(tibble::tibble())
-  }
 
   entity <- .kba_chr(dr[[1L]])
   zeitraum_vec <- .kba_fz28_zeitraum_vector(entity)
@@ -171,9 +167,6 @@
     dr <- dr[keep_e, , drop = FALSE]
     entity <- entity[keep_e]
     zeitraum_vec <- zeitraum_vec[keep_e]
-  }
-  if (nrow(dr) == 0L) {
-    return(tibble::tibble())
   }
 
   if (is.null(berichtsmonat)) {
@@ -218,13 +211,21 @@
 }
 
 .kba_parse_fz28_pkw_monate <- function(raw, berichtsmonat, zeitraum = "alle") {
-  .kba_parse_fz28_alt_antrieb(
+  # das Jahr steht nur in der Zeile über den Monaten: "Jahr 2026 insgesamt"
+  monate <- .kba_parse_fz28_alt_antrieb(
     raw,
     entity_name = "monat",
     berichtsmonat = berichtsmonat,
-    zeitraum = zeitraum
+    zeitraum = "alle"
   ) |>
-    dplyr::rename(monat = entity)
+    dplyr::rename(monat = entity) |>
+    dplyr::mutate(
+      jahr = .kba_fill_down(as.integer(stringr::str_extract(monat, "\\d{4}"))),
+      .after = monat
+    )
+
+  if (zeitraum == "alle") return(monate)
+  monate[monate$zeitraum == zeitraum, ]
 }
 
 .kba_parse_fz28_pkw_halter <- function(raw, berichtsmonat, zeitraum = "monat") {
@@ -433,7 +434,7 @@ kba_neuzulassungen <- function(
   if (nrow(result) == 0L) {
     cli::cli_abort(c(
       "Keine Daten geparst.",
-      "i" = "Tabellenlayout von {.val {sheet}} evtl. ge\u00e4ndert."
+      "i" = "{.val {sheet}} hat keine Werte f\u00fcr {.val {zeitraum}}, oder das Tabellenlayout hat sich ge\u00e4ndert."
     ))
   }
 

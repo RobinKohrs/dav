@@ -1,20 +1,5 @@
-# Auszüge aus drei Tabellen FZ 28: je Blatt der Kopf und einige Zeilen, Zellen wie in der Excel-Datei
-# © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0
-# https://www.govdata.de/dl-de/by-2-0
-fz28_datei <- function(monat, name = paste0("fz28_", monat, ".xlsx"), env = parent.frame()) {
-  skip_if_not_installed("openxlsx")
-
-  zellen <- utils::read.csv(
-    test_path("fixtures", paste0("kba_fz28_", monat, ".csv")),
-    colClasses = "character", na.strings = "", encoding = "UTF-8"
-  )
-  datei <- file.path(withr::local_tempdir(.local_envir = env), name)
-  openxlsx::write.xlsx(split(zellen[-1], zellen$blatt), datei, colNames = FALSE)
-  datei
-}
-
 lies <- function(type, monat, ...) {
-  kba_neuzulassungen(type, file = fz28_datei(monat), verbose = FALSE, ...)
+  kba_neuzulassungen(type, file = kba_datei(paste0("fz28_", monat)), verbose = FALSE, ...)
 }
 
 
@@ -56,4 +41,53 @@ test_that("Fehlt eine Spalte im Blatt, bleiben ihre Werte leer", {
 
   expect_equal(davR:::.kba_fz28_spalte(raw, raw[2, ], "Gas insgesamt"), 17L)
   expect_equal(davR:::.kba_fz28_spalte(raw, raw[2, ], "Wasserstoff"), NA_integer_)
+})
+
+test_that("Monatswerte und Jahreswerte aller Fahrzeugarten bleiben getrennt", {
+  monat <- lies("kfz_fahrzeugarten", "2026_11")
+  jahr <- lies("kfz_fahrzeugarten", "2026_11", zeitraum = "jahr_bisher")
+
+  arten <- c(
+    "Kraftr\u00e4der", "Personenkraftwagen", "Kraftomnibusse", "Lastkraftwagen",
+    "Zugmaschinen insgesamt", "darunter Sattelzugmaschinen", "Sonstige Kfz"
+  )
+  expect_equal(monat$fahrzeugart, c("November 2026", arten))
+  expect_equal(jahr$fahrzeugart, c("Januar - November 2026", arten))
+
+  zugmaschinen <- function(x) x$insgesamt_n[x$fahrzeugart == "Zugmaschinen insgesamt"]
+  expect_equal(zugmaschinen(monat), 5735L)
+  expect_equal(zugmaschinen(jahr), 70928L)
+
+  # die Summenzeilen sind als solche zu erkennen
+  expect_equal(monat$entity_ebene, c("berichtsmonat", rep("sonstige", 7)))
+  expect_equal(jahr$entity_ebene, c("jahr_gesamt", rep("sonstige", 7)))
+})
+
+test_that("Monate in FZ 28.2 tragen ihr Jahr", {
+  monate <- lies("pkw_monate", "2026_11")
+
+  expect_equal(nrow(monate), 13)
+  expect_equal(monate$insgesamt_n[monate$monat == "November" & monate$jahr == 2026], 261709L)
+  expect_equal(monate$insgesamt_n[monate$monat == "November" & monate$jahr == 2025], 250671L)
+
+  jahre <- lies("pkw_monate", "2026_11", zeitraum = "jahr_bisher")
+  expect_equal(jahre$jahr, c(2026L, 2025L))
+  expect_equal(jahre$insgesamt_n[1], sum(monate$insgesamt_n[monate$jahr == 2026]))
+})
+
+test_that("Januartabellen haben keinen Jahresblock und halten einen Ordner nicht auf", {
+  # "Januar -            2026" steht da, die Zeilen darunter sind leer
+  zeilen <- c("November 2026" = "Januar 2026", "Januar - November 2026" = "Januar -            2026")
+  raw <- suppressMessages(readxl::read_excel(
+    kba_datei("fz28_2026_11"), sheet = "FZ 28.1", col_names = FALSE, col_types = "text"
+  ))
+  jahresblock <- seq(which(raw[[1]] == "Januar - November 2026"), nrow(raw))
+  raw[jahresblock, -1] <- NA
+  raw[[1]] <- dplyr::coalesce(unname(zeilen[raw[[1]]]), raw[[1]])
+
+  leer <- davR:::.kba_parse_fz28_kfz_fahrzeugarten(raw, as.Date("2026-01-01"), "jahr_bisher")
+  monat <- davR:::.kba_parse_fz28_kfz_fahrzeugarten(raw, as.Date("2026-01-01"), "monat")
+  expect_equal(nrow(leer), 0)
+  expect_equal(names(leer), names(monat))
+  expect_equal(nrow(monat), 8)
 })
