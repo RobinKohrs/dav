@@ -43,4 +43,10 @@ und \code{anteil_an_elektro_pct} den Anteil der Marke an allen Pkw dieses Antrie
 
 \code{pkw_quartale}, \code{pkw_marken} und \code{pkw_segmente} gibt es in den Tabellen ab
 Juli 2021.
+
+Bei \code{pkw_emissionen} und \code{kfz_emissionen} sind die Klassen mit "darunter",
+etwa "darunter Euro 6d", schon in "Euro 6 insgesamt" enthalten. Beim
+Addieren müssen sie weg, sonst zählen diese Fahrzeuge doppelt. Elektroautos
+stehen beim KBA unter "Sonstige". "darunter Euro 6e" gibt es ab Januar 2024,
+"Euro 7" ab Oktober 2026.
 }

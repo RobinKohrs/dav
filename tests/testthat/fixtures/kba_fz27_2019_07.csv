@@ -1,0 +1,73 @@
+"blatt","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14"
+"FZ 27.3","zurück zum Inhaltsverzeichnis",,,,,,,,,,,,,
+"FZ 27.3",,,,,,,,,,,,,,
+"FZ 27.3","Fahrzeugzulassungen (FZ)",,,,,,,,,,,,,
+"FZ 27.3","Bestand an Kraftfahrzeugen und Kraftfahrzeuganhängern nach Bundesländern, Fahrzeugklassen und ausgewählten Merkmalen",,,,,,,,,,,,,
+"FZ 27.3","FZ 27.3 Bestand an Kraftfahrzeugen am 1. Juli 2019 nach Bundesländern, Kraftstoffarten und Fahrzeugklassen",,,,,,,,,,,,,
+"FZ 27.3",,,,,,,,,,,,,,
+"FZ 27.3","Land","Kraftstoffart","Krafträder","Personenkraftwagen","Kraftomnibusse","Lastkraftwagen","Zugmaschinen
+insgesamt","davon 
+Sattelzugmaschinen","davon 
+sonstige Zugmaschinen","davon 
+land-/ forstwirtschaftliche 
+Zugmaschinen","Sonstige Kfz","Kraftfahrzeuge 
+insgesamt",,
+"FZ 27.4","zurück zum Inhaltsverzeichnis",,,,,,,,,,,,,
+"FZ 27.4",,,,,,,,,,,,,,
+"FZ 27.4","Fahrzeugzulassungen (FZ)",,,,,,,,,,,,,
+"FZ 27.4","Bestand an Kraftfahrzeugen und Kraftfahrzeuganhängern nach Bundesländern, Fahrzeugklassen und ausgewählten Merkmalen",,,,,,,,,,,,,
+"FZ 27.4","FZ 27.4 Bestand an Kraftfahrzeugen am 1. Juli 2019 nach Bundesländern, Emissionsgruppen und Fahrzeugklassen",,,,,,,,,,,,,
+"FZ 27.4",,,,,,,,,,,,,,
+"FZ 27.4","Land","Emissionsgruppe","Krafträder","Personenkraftwagen","Kraftomnibusse","Lastkraftwagen","Zugmaschinen
+insgesamt","davon 
+Sattelzugmaschinen","davon 
+sonstige Zugmaschinen","davon 
+land-/ forstwirtschaftliche 
+Zugmaschinen","Sonstige Kfz","Kraftfahrzeuge
+insgesamt",,
+"FZ 27.4","Baden-Württemberg","Euro 1/S1","53641","88488","17","7430","384","36","176","172","764","150724",,
+"FZ 27.4",,"Euro 2/S2","67044","439856","203","19713","1141","198","349","594","2479","530436",,
+"FZ 27.4",,"Euro 3/S3","202783","506870","776","67290","1012","709","250","53","4047","782778",,
+"FZ 27.4",,"Euro 4/S4","61608","1761124","450","21330","485","307","150","28","1816","1846813",,
+"FZ 27.4",,"Euro 5/S5","-","1743883","1389","133835","4351","4055","244","52","6089","1889547",,
+"FZ 27.4",,"Euro 6/S6 insgesamt","-","2029742","4517","112077","19148","18923","187","38","4367","2169851",,
+"FZ 27.4",,"darunter Euro 6d-temp","-","324260","-","1327","-","-","-","-","62","325649",,
+"FZ 27.4",,"darunter Euro 6d","-","1875","-","4","-","-","-","-","1","1880",,
+"FZ 27.4",,"Sonstige","322470","141658","1907","23744","357145","1510","118240","237395","14413","861337",,
+"FZ 27.4","Baden-Württemberg zusammen",,"707546","6711621","9259","385419","383666","25738","119596","238332","33975","8231486",,
+"FZ 27.4","Deutschland","Euro 1/S1","364049","585505","237","81013","2556","342","1185","1029","6737","1040097",,
+"FZ 27.4",,"Euro 2/S2","463952","3010236","4244","185928","8165","1936","2099","4130","21322","3693847",,
+"FZ 27.4",,"Euro 3/S3","1218809","3583219","11268","572246","8303","6245","1796","262","35127","5428972",,
+"FZ 27.4",,"Euro 4/S4","379150","12867606","5281","169997","4146","3069","931","146","15406","13441586",,
+"FZ 27.4",,"Euro 5/S5","10","12530871","10005","1095495","37023","35125","1652","246","52478","13725882",,
+"FZ 27.4",,"Euro 6/S6 insgesamt","-","14074820","32173","933469","172645","171380","1124","141","46323","15259430",,
+"FZ 27.4",,"darunter Euro 6d-temp","-","2217037","1","12180","7","7","-","-","1760","2230985",,
+"FZ 27.4",,"darunter Euro 6d","-","5630","-","53","-","-","-","-","1","5684",,
+"FZ 27.4",,"Sonstige","2129537","949029","18421","201484","2039209","12383","526671","1500155","132276","5469962",,
+"FZ 27.4","Deutschland insgesamt",,"4555507","47601286","81629","3239632","2272047","230480","535458","1506109","309669","58059776",,
+"FZ 27.5","zurück zum Inhaltsverzeichnis",,,,,,,,,,,,,
+"FZ 27.5",,,,,,,,,,,,,,
+"FZ 27.5","Fahrzeugzulassungen (FZ)",,,,,,,,,,,,,
+"FZ 27.5","Bestand an Kraftfahrzeugen und Kraftfahrzeuganhängern nach Bundesländern, Fahrzeugklassen und ausgewählten Merkmalen",,,,,,,,,,,,,
+"FZ 27.5","FZ 27.5 Bestand an Personenkraftwagen am 1. Juli 2019 nach Bundesländern, Kraftstoffarten und Emissionsgruppen",,,,,,,,,,,,,
+"FZ 27.5",,,,,,,,,,,,,,
+"FZ 27.5","Land","Kraftstoffart","Euro 1","Euro 2","Euro 3","Euro 4","Euro 5","Euro 6 insgesamt","darunter 
+Euro 6d-temp","darunter 
+Euro 6d","Sonstige","Personenkraftwagen 
+Insgesamt",,
+"FZ 27.5","Baden-Württemberg","Benzin","79130","357692","291046","1356116","971792","1205669","206067","266","99388","4360833",,
+"FZ 27.5",,"Diesel","9010","78080","210495","380916","752423","765085","96489","1562","20916","2216925",,
+"FZ 27.5",,"Gas insgesamt","341","4073","5314","21294","8287","5816","744","-","344","45469",,
+"FZ 27.5",,"Elektro","1","-","1","3","-","-","-","-","20628","20633",,
+"FZ 27.5",,"Hybrid insgesamt","-","4","9","2571","10585","53136","20959","47","139","66444",,
+"FZ 27.5",,"darunter Plug-in","-","-","-","1","534","14341","4028","42","122","14998",,
+"FZ 27.5",,"Sonstige","6","7","5","224","796","36","1","-","243","1317",,
+"FZ 27.5","Baden-Württemberg zusammen",,"88488","439856","506870","1761124","1743883","2029742","324260","1875","141658","6711621",,
+"FZ 27.5","Deutschland","Benzin","515616","2445769","2110874","10030007","7090477","8496193","1434818","1165","694942","31383878",,
+"FZ 27.5",,"Diesel","66284","517137","1413292","2592131","5279422","5195087","657515","4369","137704","15201057",,
+"FZ 27.5",,"Gas insgesamt","3570","47224","58910","225718","78059","49438","5863","1","3690","466609",,
+"FZ 27.5",,"Elektro","3","1","1","9","3","1","1","-","110277","110295",,
+"FZ 27.5",,"Hybrid insgesamt","5","59","76","17499","76099","333923","118839","95","1446","429107",,
+"FZ 27.5",,"darunter Plug-in","-","3","2","14","3213","75206","23876","90","1154","79592",,
+"FZ 27.5",,"Sonstige","27","46","66","2242","6811","178","1","-","970","10340",,
+"FZ 27.5","Deutschland insgesamt",,"585505","3010236","3583219","12867606","12530871","14074820","2217037","5630","949029","47601286",,

@@ -19,5 +19,6 @@ kba_emissionsklassen(bundesland = NULL, file = NULL, dir = NULL, ...)
 Tibble mit \code{stichtag}, \code{bundesland}, \code{kraftstoffart}, \code{emissionsklasse}, \code{anzahl}
 }
 \description{
-Emissionsklassen (Euro-Normen) für PKW
+Die Klassen mit "darunter" sind schon in "Euro 6 insgesamt" enthalten,
+Elektroautos stehen unter "Sonstige". Mehr dazu bei \code{\link[=kba_bestand]{kba_bestand()}}.
 }

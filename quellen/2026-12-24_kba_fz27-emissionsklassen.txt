@@ -1,0 +1,143 @@
+Kraftfahrt-Bundesamt, FZ 27 Bestand an Kraftfahrzeugen und Kraftfahrzeuganhängern nach ausgewählten Merkmalen, Vierteljahresergebnisse
+Dateien fz27_201907_xlsx.xlsx, fz27_202010_xlsx.xlsx, fz27_202104.xlsx, fz27_202107.xlsx, fz27_202310.xlsx, fz27_202401.xlsx, fz27_202610.xlsx, als Text abgeschrieben am 24. 12. 2026
+Quelle: https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz27_b_uebersicht.html (Dateien heruntergeladen am 29. 7. 2026, Oktober 2026 am 9. 12. 2026)
+© Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0 (Blatt „Impressum“)
+
+== fz27_202104.xlsx, Titel der Blätter (Tabellenblatt | Excel-Zelle | Titel)
+ FZ 27.1 | B6 | Bestand an Kraftfahrzeugen und Kraftfahrzeuganhängern am 1. April 2021 nach Bundesländern und Fahrzeugklassen
+ FZ 27.2 | B6 | Bestand an Kraftfahrzeugen am 1. April 2021 nach Bundesländern und Kraftstoffarten
+ FZ 27.3 | B6 | Bestand an Kraftfahrzeugen am 1. April 2021 nach Bundesländern, Kraftstoffarten und Fahrzeugklassen
+ FZ 27.4 | B6 | Bestand an Kraftfahrzeugen am 1. April 2021 nach Bundesländern, Emissionsgruppen und Fahrzeugklassen
+ FZ 27.5 | B6 | Bestand an Personenkraftwagen am 1. April 2021 nach Bundesländern, Kraftstoffarten und Emissionsgruppen
+ FZ 27.6 | B6 | Bestand an Personenkraftwagen am 1. April 2021 nach Bundesländern, Haltergruppen und Kraftstoffarten
+ FZ 27.7 | B6 | Bestand an Nutzfahrzeugen (N1, N2, N3) am 1. April 2021 nach Bundesländern, zulässiger Gesamtmasse und Emissionsgruppen
+ FZ 27.8 | B6 | Bestand an Kraftfahrzeugen am 1. April 2021 nach Fahrzeugalter, Kraftstoffarten und Fahrzeugklassen
+
+== fz27_202107.xlsx, Titel der Blätter (Tabellenblatt | Excel-Zelle | Titel)
+ FZ 27.1 | B6 | Bestand an Kraftfahrzeugen und Kraftfahrzeuganhängern am 1. Juli 2021 nach Bundesländern und Fahrzeugklassen
+ FZ 27.2 | B6 | Bestand an Kraftfahrzeugen am 1. Juli 2021 nach Bundesländern, Kraftstoffarten und Fahrzeugklassen
+ FZ 27.3 | B6 | Bestand an Kraftfahrzeugen am 1. Juli 2021 nach Bundesländern, Emissionsgruppen und Fahrzeugklassen
+ FZ 27.4 | B6 | Bestand an Personenkraftwagen am 1. Juli 2021 nach Bundesländern, Kraftstoffarten und Emissionsgruppen
+ FZ 27.5 | B6 | Bestand an Personenkraftwagen am 1. Juli 2021 nach Bundesländern, Haltergruppen und Kraftstoffarten
+ FZ 27.6 | B6 | Bestand an Nutzfahrzeugen (N1, N2, N3) am 1. Juli 2021 nach Bundesländern, zulässiger Gesamtmasse und Emissionsgruppen
+ FZ 27.7 | B6 | Bestand an Kraftfahrzeugen am 1. Juli 2021 nach Fahrzeugalter, Kraftstoffarten und Fahrzeugklassen
+ FZ 27.8 | B6 | Bestand an Kraftfahrzeugen am 1. Juli 2021 nach Fahrzeugklassen sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+
+== fz27_202310.xlsx, Blatt „FZ 27.4“, Zeile 8 (Excel-Spalte | Überschrift)
+  B | Land
+  C | Kraftstoffart
+  D | Euro 1
+  E | Euro 2
+  F | Euro 3
+  G | Euro 4
+  H | Euro 5
+  I | Euro 6 insgesamt
+  J | darunter Euro 6d-temp
+  K | darunter Euro 6d
+  L | Sonstige
+  M | Personenkraftwagen Insgesamt
+
+== fz27_202401.xlsx, Blatt „FZ 27.4“, Zeile 8 (Excel-Spalte | Überschrift)
+  B | Land
+  C | Kraftstoffart
+  D | Euro 1
+  E | Euro 2
+  F | Euro 3
+  G | Euro 4
+  H | Euro 5
+  I | Euro 6 insgesamt
+  J | darunter Euro 6d-temp
+  K | darunter Euro 6d
+  L | darunter Euro 6e
+  M | Sonstige
+  N | Personenkraftwagen Insgesamt
+
+== fz27_202610.xlsx, Blatt „FZ 27.4“, Zeile 8 (Excel-Spalte | Überschrift)
+  B | Land
+  C | Kraftstoffart
+  D | Euro 1
+  E | Euro 2
+  F | Euro 3
+  G | Euro 4
+  H | Euro 5
+  I | Euro 6 insgesamt
+  J | darunter Euro 6d-temp
+  K | darunter Euro 6d
+  L | darunter Euro 6e
+  M | Euro 7
+  N | Sonstige
+  O | Personenkraftwagen Insgesamt
+
+== fz27_202610.xlsx, Blatt „FZ 27.3“, Zeile 8 (Excel-Spalte | Überschrift)
+  B | Land
+  C | Emissionsgruppe
+  D | Krafträder
+  E | Personenkraftwagen
+  F | Kraftomnibusse
+  G | Lastkraftwagen
+  H | Zugmaschinen insgesamt
+  I | davon Sattelzugmaschinen
+  J | davon sonstige Zugmaschinen
+  K | davon land-/ forstwirtschaftliche Zugmaschinen
+  L | Sonstige Kfz
+  M | Kraftfahrzeuge insgesamt
+
+== fz27_201907_xlsx.xlsx, Blatt „FZ 27.5“ (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+  9 | Baden-Württemberg | Benzin | 79130 | 357692 | 291046 | 1356116 | 971792 | 1205669 | 206067 | 266 | 99388 | 4360833
+ 10 |  | Diesel | 9010 | 78080 | 210495 | 380916 | 752423 | 765085 | 96489 | 1562 | 20916 | 2216925
+ 11 |  | Gas insgesamt | 341 | 4073 | 5314 | 21294 | 8287 | 5816 | 744 | - | 344 | 45469
+ 12 |  | Elektro | 1 | - | 1 | 3 | - | - | - | - | 20628 | 20633
+ 13 |  | Hybrid insgesamt | - | 4 | 9 | 2571 | 10585 | 53136 | 20959 | 47 | 139 | 66444
+ 14 |  | darunter Plug-in | - | - | - | 1 | 534 | 14341 | 4028 | 42 | 122 | 14998
+ 15 |  | Sonstige | 6 | 7 | 5 | 224 | 796 | 36 | 1 | - | 243 | 1317
+ 16 | Baden-Württemberg zusammen |  | 88488 | 439856 | 506870 | 1761124 | 1743883 | 2029742 | 324260 | 1875 | 141658 | 6711621
+
+== fz27_202610.xlsx, Blatt „FZ 27.4“ (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+  9 | Baden-Württemberg | Benzin | 40479 | 144425 | 121129 | 825140 | 770529 | 1984142 | 443354 | 422248 | 220867 | - | 136142 | 4021986
+ 10 |  | Diesel | 5609 | 41072 | 100346 | 168130 | 492917 | 1006667 | 185762 | 210705 | 109944 | - | 25219 | 1839960
+ 11 |  | Gas insgesamt | 184 | 1646 | 1956 | 9581 | 5430 | 17546 | 3051 | 5872 | 3405 | - | 782 | 37125
+ 12 |  | Elektro (BEV) | - | - | - | - | - | - | - | - | - | - | 395971 | 395971
+ 13 |  | Hybrid insgesamt | 1 | 1 | 4 | 1487 | 8240 | 709348 | 46108 | 305612 | 334029 | - | 671 | 719752
+ 14 |  | darunter Plug-in | - | - | - | 2 | 399 | 198433 | 10428 | 90427 | 92759 | - | 438 | 199272
+ 15 |  | Sonstige | 6 | 13 | 9 | 181 | 580 | 155 | 14 | 21 | 63 | - | 273 | 1217
+ 16 | Baden-Württemberg zusammen |  | 46279 | 187157 | 223444 | 1004519 | 1277696 | 3717858 | 678289 | 944458 | 668308 | - | 559058 | 7016011
+
+== fz27_202610.xlsx, Blatt „FZ 27.3“ (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+  9 | Baden-Württemberg | Euro 1/S1 | 42134 | 46279 | 2 | 4158 | 336 | 17 | 119 | 200 | 452 | 93361
+ 10 |  | Euro 2/S2 | 52795 | 187157 | 26 | 9950 | 991 | 94 | 233 | 664 | 1718 | 252637
+ 11 |  | Euro 3/S3 | 172315 | 223444 | 114 | 34920 | 507 | 253 | 151 | 103 | 2892 | 434192
+ 12 |  | Euro 4/S4 | 96576 | 1004519 | 100 | 11293 | 257 | 117 | 89 | 51 | 1240 | 1113985
+ 13 |  | Euro 5/S5 | 156724 | 1277696 | 517 | 89503 | 1160 | 880 | 197 | 83 | 5387 | 1530987
+ 14 |  | Euro 6/S6 insgesamt | - | 3717858 | 7819 | 293287 | 25067 | 24619 | 335 | 113 | 14518 | 4058549
+ 15 |  | darunter Euro 6d-temp | - | 678289 | 2 | 37446 | 4 | 4 | - | - | 1118 | 716859
+ 16 |  | darunter Euro 6d | - | 944458 | 9 | 70344 | - | - | - | - | 1817 | 1016628
+ 17 |  | darunter Euro 6e | - | 668308 | 2 | 45671 | - | - | - | - | 862 | 714843
+ 18 |  | Euro 7 | - | - | - | - | - | - | - | - | - | -
+ 19 |  | Sonstige | 282840 | 559058 | 1607 | 30306 | 376223 | 798 | 91954 | 283471 | 14298 | 1264332
+ 20 | Baden-Württemberg zusammen |  | 803384 | 7016011 | 10185 | 473417 | 404541 | 26778 | 93078 | 284685 | 40505 | 8748043
+
+== fz27_202010_xlsx.xlsx, Blatt „FZ 27.5“ (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+145 | Deutschland | Benzin | 443618 | 1984667 | 1779169 | 9240404 | 6862553 | 10490925 | 3182482 | 206606 | 745402 | 31546738
+146 |  | Diesel | 59787 | 451172 | 1224176 | 2269809 | 4989890 | 6010024 | 1512388 | 138898 | 141550 | 15146408
+147 |  | Gas insgesamt | 3176 | 39442 | 49399 | 198685 | 74397 | 65930 | 19810 | 125 | 4365 | 435394
+148 |  | Elektro | 3 | 2 | 2 | 9 | 2 | 112 | 2 | - | 221838 | 221968
+149 |  | Hybrid insgesamt | 3 | 45 | 66 | 16201 | 73332 | 723039 | 388510 | 130648 | 2282 | 814968
+150 |  | darunter Plug-in | - | 2 | 2 | 14 | 3222 | 189927 | 101985 | 46031 | 1622 | 194789
+151 |  | Sonstige | 22 | 47 | 60 | 2130 | 6486 | 213 | 23 | - | 1228 | 10186
+152 | Deutschland insgesamt |  | 506609 | 2475375 | 3052872 | 11727238 | 12006660 | 17290243 | 5103215 | 476277 | 1116665 | 48175662
+
+== fz27_202010_xlsx.xlsx, Blatt „FZ 27.5“, unter der Tabelle (Excel-Zeile | Text)
+154 | Hinweis:
+155 | Die Spalte "Personenkraftwagen insgesamt" beinhaltet alle Fahrzeuge einschließlich fehlender/unplausibler Angaben zur Kraftstoffart.
+156 | Die Zeilen "zusammen" und "Deutschland insgesamt" beinhalten alle Fahrzeuge einschließlich fehlender/unplausibler Angaben zur Kraftstoffart.
+157 | © Kraftfahrt-Bundesamt, Flensburg
+
+== fz27_202107.xlsx, Blatt „FZ 27.9“ (Excel-Zeile | Quartal in Spalte B | Anzahl insgesamt in Spalte C | Elektro (BEV) in Spalte H)
+ 16 | 01.10.2020 | 48175662 | 221968
+ 17 | 01.07.2020 | 47878709 | 173435
+ 18 | 01.04.2020 | 47739970 | 158880
+ 19 | 01.01.2020 | 47715977 | 136617
+ 20 | 01.10.2019 | 47744878 | 125168
+ 21 | 01.07.2019 | 47601286 | 110295
+ 22 | 01.04.2019 | 47304872 | 97200
+ 23 | 01.01.2019 | 47095784 | 83175

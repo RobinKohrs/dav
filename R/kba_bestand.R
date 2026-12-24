@@ -55,11 +55,9 @@
   "Elektro (BEV)", "Hybrid insgesamt", "darunter Plug-in", "Sonstige"
 )
 
-# KBA renumbered sheets in Oct 2022:
-#   FZ 27.5 (old: PKW×Emissionsgruppen) → dropped
-#   FZ 27.6 (old: PKW×Haltergruppen)    → new FZ 27.5
-#   FZ 27.7 (old: Nutzfahrzeuge×Gewicht) → new FZ 27.6
-# For files before Oct 2022, these types live on the legacy sheet number.
+# Im Juli 2021 fiel das alte Blatt FZ 27.2 weg, die folgenden rückten eine Nummer
+# nach vorn (QUELLEN.md Q32). Hier die alten Nummern, falls das Blatt mit der
+# neuen keine Zeilen ergibt.
 .KBA_LEGACY_SHEETS <- c(pkw_halter = "FZ 27.6", nutzfahrzeuge_gewicht = "FZ 27.7")
 
 .KBA_FZ27_SHEETS <- c(
@@ -83,6 +81,12 @@
 .KBA_FZ27_SHEETS_BIS_2023 <- c(
   pkw_segmente = "FZ 27.11",
   pkw_marken   = "FZ 27.12"
+)
+
+# Emissionsklassen bis April 2021 (QUELLEN.md Q32)
+.KBA_FZ27_SHEETS_BIS_APRIL_2021 <- c(
+  kfz_emissionen = "FZ 27.4",
+  pkw_emissionen = "FZ 27.5"
 )
 
 # ── interne Helfer ───────────────────────────────────────────────────────────
@@ -129,6 +133,10 @@
 }
 
 .kba_fz27_sheet <- function(file, type, available) {
+  if (type %in% names(.KBA_FZ27_SHEETS_BIS_APRIL_2021) && "FZ 27.3" %in% available &&
+      !any(grepl("Emissionsgruppe", .kba_titel(file, "FZ 27.3")))) {
+    return(.KBA_FZ27_SHEETS_BIS_APRIL_2021[[type]])
+  }
   if (type %in% names(.KBA_FZ27_SHEETS_BIS_2023) &&
       .kba_ist_diagramm(file, "FZ 27.10", available)) {
     return(.KBA_FZ27_SHEETS_BIS_2023[[type]])
@@ -324,7 +332,7 @@
 }
 
 .kba_parse_pkw_halter <- function(raw) {
-  # Guard: pre-Oct 2022 files placed a different sheet at "FZ 27.5" (PKW × Emissionsgruppen).
+  # Guard: files before July 2021 placed a different sheet at "FZ 27.5" (PKW × Emissionsgruppen).
   # The correct halter sheet has "Haltergruppe" in row 7, col 2.
   if (nrow(raw) < 7L || !grepl("Halter", as.character(raw[[2L]][7L]), ignore.case = TRUE)) {
     return(dplyr::tibble())
@@ -390,26 +398,30 @@
 }
 
 .kba_parse_pkw_emissionen <- function(raw) {
+  # im Juli 2019 liest readxl links eine leere Spalte mit
+  raw      <- raw[colSums(!is.na(raw)) > 0L]
   stichtag <- .kba_stichtag_from_title(raw)
   all_rows <- raw[8:nrow(raw), ]
   col1     <- .kba_chr(all_rows[[1L]])
-  col2     <- .kba_chr(all_rows[[2L]])
+  # bis Oktober 2020 heißt die Zeile nur "Elektro" (QUELLEN.md Q33)
+  col2     <- sub("^Elektro$", "Elektro (BEV)", .kba_chr(all_rows[[2L]]))
 
   keep <- !is.na(col2) & col2 %in% .KBA_KRAFTSTOFFARTEN
   data_rows <- all_rows[keep, ]
   bl        <- .kba_fill_down(col1[keep])
   kraftstoff <- col2[keep]
 
-  emi_cols <- c("Euro 1", "Euro 2", "Euro 3", "Euro 4", "Euro 5",
-                "Euro 6 insgesamt", "darunter Euro 6d-temp", "darunter Euro 6d",
-                "Sonstige")
-  result <- lapply(seq_along(emi_cols), function(i) {
+  # Neue Klassen wie Euro 6e kommen als Spalte vor "Sonstige" dazu, darum die
+  # Namen aus der Kopfzeile (QUELLEN.md Q33)
+  kopf    <- gsub("\\s+", " ", .kba_chr(unlist(raw[7L, ])))
+  klassen <- grep("^(Euro|darunter Euro|Sonstige)", kopf)
+  result <- lapply(klassen, function(j) {
     tibble::tibble(
       stichtag       = stichtag,
       bundesland     = bl,
       kraftstoffart  = kraftstoff,
-      emissionsklasse = emi_cols[i],
-      anzahl         = .kba_int(data_rows[[i + 2L]])
+      emissionsklasse = kopf[j],
+      anzahl         = .kba_int(data_rows[[j]])
     )
   })
   dplyr::bind_rows(result) |>
@@ -422,17 +434,18 @@
   col1     <- .kba_chr(all_rows[[1L]])
   col2     <- .kba_chr(all_rows[[2L]])
 
-  is_emission <- !is.na(col2) & grepl("^(Euro|Sonstige)", col2)
+  is_emission <- !is.na(col2) & grepl("^(Euro|darunter Euro|Sonstige)", col2)
   data_rows   <- all_rows[is_emission, ]
   bl         <- .kba_fill_down(col1[is_emission])
   emi        <- col2[is_emission]
 
-  result <- lapply(seq_along(.KBA_FZ271_VARTYPES), function(j) {
+  # dieselben Spalten wie nach Kraftstoffart, ohne Anhänger (QUELLEN.md Q33)
+  result <- lapply(seq_along(.KBA_FZ272_VARTYPES), function(j) {
     tibble::tibble(
       stichtag      = stichtag,
       bundesland    = bl,
       emissionsklasse = emi,
-      fahrzeugart   = .KBA_FZ271_VARTYPES[j],
+      fahrzeugart   = .KBA_FZ272_VARTYPES[j],
       anzahl        = .kba_int(data_rows[[j + 2L]])
     )
   })
@@ -607,6 +620,12 @@
 #' `pkw_quartale`, `pkw_marken` und `pkw_segmente` gibt es in den Tabellen ab
 #' Juli 2021.
 #'
+#' Bei `pkw_emissionen` und `kfz_emissionen` sind die Klassen mit "darunter",
+#' etwa "darunter Euro 6d", schon in "Euro 6 insgesamt" enthalten. Beim
+#' Addieren müssen sie weg, sonst zählen diese Fahrzeuge doppelt. Elektroautos
+#' stehen beim KBA unter "Sonstige". "darunter Euro 6e" gibt es ab Januar 2024,
+#' "Euro 7" ab Oktober 2026.
+#'
 #' @param type Character. Auswahl der Auswertung.
 #' @param file Character oder `NULL`. Pfad zu einer lokalen Excel-Datei.
 #' @param dir Character oder `NULL`. Verzeichnis mit mehreren Dateien.
@@ -684,8 +703,8 @@ kba_bestand <- function(
         pkw_plz               = .kba_parse_pkw_plz(raw),
         pkw_gemeinden         = .kba_parse_pkw_gemeinden(raw)
       )
-      # Legacy sheet fallback: KBA renumbered FZ 27.5/6/7 in Oct 2022.
-      # If primary sheet returns 0 rows, retry with the pre-2022 sheet number.
+      # Legacy sheet fallback: KBA renumbered FZ 27.5/6/7 in July 2021.
+      # If primary sheet returns 0 rows, retry with the old sheet number.
       if (nrow(parsed) == 0L && type %in% names(.KBA_LEGACY_SHEETS)) {
         legacy_sh <- .KBA_LEGACY_SHEETS[[type]]
         if (legacy_sh %in% available) {
@@ -796,12 +815,12 @@ kba_bestand <- function(
     pkw_gemeinden         = .kba_parse_pkw_gemeinden(raw)
   )
 
-  # Legacy sheet fallback: KBA renumbered FZ 27.5/6/7 in Oct 2022.
+  # Legacy sheet fallback: KBA renumbered FZ 27.5/6/7 in July 2021.
   if (nrow(result) == 0L && type %in% names(.KBA_LEGACY_SHEETS)) {
     legacy_sh      <- .KBA_LEGACY_SHEETS[[type]]
     available_file <- tryCatch(suppressMessages(readxl::excel_sheets(file)), error = function(e) character(0L))
     if (legacy_sh %in% available_file) {
-      if (verbose) cli::cli_alert_warning("Fallback auf Legacy-Sheet {.val {legacy_sh}} (Datei vor Okt. 2022).")
+      if (verbose) cli::cli_alert_warning("Fallback auf Legacy-Sheet {.val {legacy_sh}} (Datei vor Juli 2021).")
       raw    <- suppressMessages(readxl::read_excel(file, sheet = legacy_sh, col_names = FALSE, col_types = "text"))
       result <- switch(type,
         pkw_halter            = .kba_parse_pkw_halter(raw),
@@ -1060,6 +1079,9 @@ kba_bev_anteil <- function(geo = c("bundesland", "kreis", "plz", "gemeinde"),
 }
 
 #' Emissionsklassen (Euro-Normen) für PKW
+#'
+#' Die Klassen mit "darunter" sind schon in "Euro 6 insgesamt" enthalten,
+#' Elektroautos stehen unter "Sonstige". Mehr dazu bei [kba_bestand()].
 #'
 #' @param bundesland Optional einschränken auf ein Bundesland.
 #' @param file Pfad zu einer lokalen Excel-Datei (oder `NULL` für Auto-Download).
