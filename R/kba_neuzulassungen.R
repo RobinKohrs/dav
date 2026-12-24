@@ -38,7 +38,23 @@
   pkw_bundeslaender = "FZ 28.9"
 )
 
+# Bis Dezember 2023 lagen auf FZ 28.3 Diagramme, Halter und Marken standen
+# darum eine Nummer weiter hinten (QUELLEN.md Q29)
+.KBA_FZ28_SHEETS_BIS_2023 <- c(
+  pkw_halter      = "FZ 28.4",
+  pkw_marken      = "FZ 28.5",
+  pkw_marken_jahr = "FZ 28.6"
+)
+
 # ── interne Helfer (FZ 28) ───────────────────────────────────────────────────
+
+.kba_fz28_sheet <- function(file, type, available) {
+  if (type %in% names(.KBA_FZ28_SHEETS_BIS_2023) &&
+      .kba_ist_diagramm(file, "FZ 28.3", available)) {
+    return(.KBA_FZ28_SHEETS_BIS_2023[[type]])
+  }
+  .KBA_FZ28_SHEETS[[type]]
+}
 
 .kba_fz28_berichtsmonat_from_file <- function(file) {
   fname <- basename(file)
@@ -48,17 +64,10 @@
   as.Date(sprintf("%s-%s-01", parts[2L], parts[3L]))
 }
 
-.kba_fz28_berichtsmonat_from_raw <- function(raw) {
-  labels <- .kba_chr(raw[[1L]])
-  hits <- vapply(
-    labels,
-    function(l) !is.na(.kba_fz28_berichtsmonat_from_label(l)),
-    logical(1L)
-  )
-  if (!any(hits)) {
-    return(as.Date(NA))
-  }
-  .kba_fz28_berichtsmonat_from_label(labels[which(hits)[1L]])
+# "FZ 28.1 Neuzulassungen von Kraftfahrzeugen im November 2026 nach ..."
+.kba_fz28_berichtsmonat_from_titel <- function(file) {
+  monat <- stringr::str_extract(.kba_titel(file, "FZ 28.1"), "\\S+ \\d{4}")
+  .kba_fz28_berichtsmonat_from_label(stats::na.omit(monat)[1L])
 }
 
 .kba_fz28_berichtsmonat_from_label <- function(label) {
@@ -228,6 +237,7 @@
   monate[monate$zeitraum == zeitraum, ]
 }
 
+# Anteile an allen Pkw des Antriebs, nicht an denen der Haltergruppe (QUELLEN.md Q30)
 .kba_parse_fz28_pkw_halter <- function(raw, berichtsmonat, zeitraum = "monat") {
   .kba_parse_fz28_alt_antrieb(
     raw,
@@ -235,9 +245,21 @@
     berichtsmonat = berichtsmonat,
     zeitraum = zeitraum
   ) |>
-    dplyr::rename(haltergruppe = entity)
+    dplyr::rename(
+      haltergruppe = entity,
+      anteil_an_alternativ_pct = alternativ_pct,
+      anteil_an_elektro_gesamt_pct = elektro_gesamt_pct
+    )
 }
 
+# Die Summenzeile heißt mal "Insgesamt", mal "INSGESAMT", im Februar 2022 "Insgeamt"
+.kba_fz28_marke <- function(x) {
+  marke <- .kba_chr(x)
+  marke[tolower(marke) %in% c("insgesamt", "insgeamt")] <- "INSGESAMT"
+  marke
+}
+
+# Anteile an allen Pkw des Antriebs, nicht an denen der Marke (QUELLEN.md Q30)
 .kba_parse_fz28_pkw_marken <- function(raw, berichtsmonat, zeitraum = "monat") {
   .kba_parse_fz28_alt_antrieb(
     raw,
@@ -245,7 +267,46 @@
     berichtsmonat = berichtsmonat,
     zeitraum = zeitraum
   ) |>
-    dplyr::rename(marke = entity)
+    dplyr::rename(
+      marke = entity,
+      anteil_an_alternativ_pct = alternativ_pct,
+      anteil_an_elektro_gesamt_pct = elektro_gesamt_pct
+    ) |>
+    dplyr::mutate(marke = .kba_fz28_marke(marke))
+}
+
+# Zwei gleich gebaute Tabellen nebeneinander, dieses Jahr und Vorjahr. Über jeder
+# steht der Zeitraum: "Januar - November 2026" (QUELLEN.md Q29, Q30)
+.kba_parse_fz28_pkw_marken_jahr <- function(raw, berichtsmonat) {
+  # Fußnoten füllen nur Spalte 1. "X" statt einer Zahl: MG Roewe im Dezember 2021
+  marke <- .kba_fz28_marke(raw[[1L]])
+  hat_zahl <- !is.na(marke) & marke != "Marke" & !is.na(.kba_chr(raw[[2L]]))
+  marke <- marke[hat_zahl]
+  dr <- raw[hat_zahl, ]
+
+  kopf <- vapply(
+    raw,
+    function(x) grep("^Januar.*\\d{4}$", trimws(x), value = TRUE)[1L],
+    character(1L)
+  )
+
+  purrr::map(which(!is.na(kopf)), function(i) {
+    tibble::tibble(
+      berichtsmonat                = berichtsmonat,
+      entity_name                  = "marke",
+      zeitraum                     = "jahr_bisher",
+      marke                        = marke,
+      jahr                         = as.integer(stringr::str_extract(kopf[[i]], "\\d{4}$")),
+      insgesamt_n                  = .kba_int(dr[[i]]),
+      alternativ_n                 = .kba_int(dr[[i + 1L]]),
+      anteil_an_alternativ_pct     = .kba_num(dr[[i + 2L]]),
+      elektro_gesamt_n             = .kba_int(dr[[i + 3L]]),
+      anteil_an_elektro_gesamt_pct = .kba_num(dr[[i + 4L]]),
+      bev_n                        = .kba_int(dr[[i + 5L]]),
+      anteil_an_bev_pct            = .kba_num(dr[[i + 6L]])
+    )
+  }) |>
+    dplyr::bind_rows()
 }
 
 .kba_parse_fz28_pkw_segmente <- function(raw, berichtsmonat, zeitraum = "monat") {
@@ -284,14 +345,65 @@
 #' von der KBA-Übersichtsseite. Die Tabellenblätter können sich über die Jahre
 #' leicht unterscheiden; fehlende Sheets werden in `dir`-Modus übersprungen.
 #'
+#' @details
+#' Was eine Zeile ist und von welchem Blatt sie kommt:
+#'
+#' | `type` | eine Zeile ist | Blatt bis Dezember 2023 | Blatt seit Januar 2024 |
+#' |:--|:--|:--|:--|
+#' | `pkw_bundeslaender` | ein Bundesland, ohne die Zeile "Sonstige" | FZ 28.9 | FZ 28.9 |
+#' | `pkw_monate` | ein Monat, das Jahr steht in `jahr` | FZ 28.2 | FZ 28.2 |
+#' | `kfz_fahrzeugarten` | eine Fahrzeugart, alle Kraftfahrzeuge | FZ 28.1 | FZ 28.1 |
+#' | `pkw_halter` | eine Haltergruppe | FZ 28.4 | FZ 28.3 |
+#' | `pkw_marken` | eine Marke im Berichtsmonat | FZ 28.5 | FZ 28.4 |
+#' | `pkw_marken_jahr` | eine Marke von Januar bis zum Berichtsmonat, je eine Zeile für dieses Jahr und das Vorjahr (`jahr`) | FZ 28.6 | FZ 28.5 |
+#' | `pkw_segmente` | ein Segment | FZ 28.8 | FZ 28.8 |
+#'
+#' Spalten auf `_n` zählen Fahrzeuge. `alternativ_n` ist die Summe aus
+#' `elektro_gesamt_n`, `hybrid_ohne_phev_n`, `gas_n` und `wasserstoff_n`,
+#' `elektro_gesamt_n` die Summe aus `bev_n`, `brennstoffzelle_n` und `phev_n`.
+#' "-" in der Tabelle heißt keine und wird 0. Leere Zellen, "." und "X" werden
+#' `NA`, ebenso eine Spalte, die das Blatt nicht hat.
+#'
+#' Die Anteile haben verschiedene Nenner:
+#'
+#' * `alternativ_pct`: alternative Antriebe an allen Fahrzeugen der Zeile.
+#' * `elektro_gesamt_pct`: Elektro-Antriebe an den alternativen Antrieben der
+#'   Zeile, nicht an allen Fahrzeugen.
+#' * `anteil_an_alternativ_pct`, `anteil_an_elektro_gesamt_pct` und
+#'   `anteil_an_bev_pct` bei Marken und Haltergruppen: Anteil der Zeile an allen
+#'   Pkw dieses Antriebs. 12,6 bei VW heißt, dass 12,6 Prozent aller neuen BEV
+#'   ein VW waren, nicht, dass 12,6 Prozent der neuen VW ein BEV waren.
+#'
+#' Summenzeilen bleiben in den Daten: bei Marken "INSGESAMT", sonst der Zeitraum
+#' ("November 2026", "Januar - November 2026"). Namen von Marken und Gruppen
+#' stehen da wie in der Tabelle und wechseln manchmal, etwa "Private Halter" und
+#' "Private Halterinnen und Halter".
+#'
 #' @param type Auswertung, siehe Details.
 #' @param file Pfad zu einer lokalen `.xlsx`-Datei.
 #' @param dir Verzeichnis mit mehreren `fz28_*.xlsx`-Dateien.
 #' @param verbose Fortschrittsmeldungen.
 #' @param page_url KBA-Übersichtsseite mit Download-Links.
-#' @param zeitraum Bei Tabellen mit Monats- und Jahresblock: `"monat"`,
-#'   `"jahr_bisher"` oder `"alle"` (Standard: `"monat"`).
-#' @return Tibble mit Neuzulassungszahlen.
+#' @param zeitraum `"monat"` (Standard), `"jahr_bisher"` (Januar bis
+#'   Berichtsmonat) oder `"alle"`. In Januartabellen fehlt der Jahresblock.
+#'   `pkw_marken` hat nur Monatswerte, `pkw_marken_jahr` immer Jahreswerte.
+#' @return Tibble mit einer Zeile je Gruppe und Zeitraum, siehe Details.
+#'   `berichtsmonat` ist der Monat der Tabelle.
+#' @examples
+#' \dontrun{
+#' # aktuellste Tabelle laden, Bundesländer im Berichtsmonat
+#' kba_neuzulassungen("pkw_bundeslaender")
+#'
+#' # Marken von Januar bis November 2026 und im gleichen Zeitraum 2025
+#' marken <- kba_neuzulassungen("pkw_marken_jahr", file = "fz28_2026_11.xlsx")
+#'
+#' # Anteil der Elektroautos an den neuen Pkw jeder Marke
+#' marken$bev_anteil_pct <- 100 * marken$bev_n / marken$insgesamt_n
+#'
+#' # Zeitreihe aus allen Tabellen in einem Ordner
+#' kba_download_fz28(dir = "kba_fz28")
+#' kba_neuzulassungen("pkw_halter", dir = "kba_fz28")
+#' }
 #' @export
 kba_neuzulassungen <- function(
     type     = c(
@@ -311,19 +423,18 @@ kba_neuzulassungen <- function(
 ) {
   type <- match.arg(type)
   zeitraum <- match.arg(zeitraum)
-  sheet <- .KBA_FZ28_SHEETS[[type]]
 
   if (!is.null(file) && !is.null(dir)) {
     cli::cli_abort("Bitte nur {.arg file} oder {.arg dir} angeben, nicht beides.")
   }
 
-  parse_one <- function(f) {
+  parse_one <- function(f, sheet) {
     raw <- suppressMessages(
       readxl::read_excel(f, sheet = sheet, col_names = FALSE, col_types = "text")
     )
     berichtsmonat <- .kba_fz28_berichtsmonat_from_file(f)
     if (is.na(berichtsmonat)) {
-      berichtsmonat <- .kba_fz28_berichtsmonat_from_raw(raw)
+      berichtsmonat <- .kba_fz28_berichtsmonat_from_titel(f)
     }
     zr <- zeitraum
     result <- switch(type,
@@ -331,7 +442,7 @@ kba_neuzulassungen <- function(
       pkw_monate        = .kba_parse_fz28_pkw_monate(raw, berichtsmonat, zr),
       pkw_halter        = .kba_parse_fz28_pkw_halter(raw, berichtsmonat, zr),
       pkw_marken        = .kba_parse_fz28_pkw_marken(raw, berichtsmonat, zr),
-      pkw_marken_jahr   = .kba_parse_fz28_pkw_marken(raw, berichtsmonat, "jahr_bisher"),
+      pkw_marken_jahr   = .kba_parse_fz28_pkw_marken_jahr(raw, berichtsmonat),
       pkw_segmente      = .kba_parse_fz28_pkw_segmente(raw, berichtsmonat, zr),
       pkw_bundeslaender = .kba_parse_fz28_pkw_bundeslaender(raw, berichtsmonat, zr)
     )
@@ -352,7 +463,7 @@ kba_neuzulassungen <- function(
 
     if (verbose) {
       cli::cli_alert_info(
-        "Lese {.strong {type}} ({sheet}) aus {length(files)} Datei(en) \u2026"
+        "Lese {.strong {type}} aus {length(files)} Datei(en) \u2026"
       )
     }
 
@@ -364,6 +475,7 @@ kba_neuzulassungen <- function(
         suppressMessages(readxl::excel_sheets(f)),
         error = function(e) character(0L)
       )
+      sheet <- .kba_fz28_sheet(f, type, available)
       if (!sheet %in% available) {
         if (verbose) {
           cli::cli_alert_warning(
@@ -373,7 +485,7 @@ kba_neuzulassungen <- function(
         skipped <- skipped + 1L
         next
       }
-      parsed <- parse_one(f)
+      parsed <- parse_one(f, sheet)
       if (nrow(parsed) == 0L) {
         if (verbose) {
           cli::cli_alert_warning(
@@ -423,13 +535,14 @@ kba_neuzulassungen <- function(
   if (!file.exists(file)) {
     cli::cli_abort("Datei nicht gefunden: {.file {file}}")
   }
+  sheet <- .kba_fz28_sheet(file, type, readxl::excel_sheets(file))
 
   if (verbose) {
     cli::cli_h2("KBA FZ28 \u2014 {.strong {type}} ({sheet})")
     cli::cli_alert_info("Lese {.file {basename(file)}} \u2026")
   }
 
-  result <- parse_one(file)
+  result <- parse_one(file, sheet)
 
   if (nrow(result) == 0L) {
     cli::cli_abort(c(

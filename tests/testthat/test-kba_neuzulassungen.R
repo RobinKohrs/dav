@@ -91,3 +91,112 @@ test_that("Januartabellen haben keinen Jahresblock und halten einen Ordner nicht
   expect_equal(names(leer), names(monat))
   expect_equal(nrow(monat), 8)
 })
+
+test_that("Marken und Halter kommen vor und nach 2024 vom richtigen Blatt", {
+  # bis 2023 stand alles nach FZ 28.2 eine Nummer weiter hinten
+  vw <- function(monat) {
+    x <- lies("pkw_marken", monat)
+    x[x$marke == "VW", ]
+  }
+  expect_equal(vw("2021_03")$insgesamt_n, 56550L)
+  expect_equal(vw("2022_12")$insgesamt_n, 50512L)
+  expect_equal(vw("2026_11")$insgesamt_n, 49336L)
+  expect_equal(vw("2026_11")$bev_n, 12871L)
+
+  privat <- function(monat) {
+    x <- lies("pkw_halter", monat)
+    x[grepl("^Private", x$haltergruppe), ]
+  }
+  expect_equal(privat("2021_03")$insgesamt_n, 100904L)
+  expect_equal(privat("2022_12")$insgesamt_n, 109253L)
+  expect_equal(privat("2026_11")$insgesamt_n, 105956L)
+})
+
+test_that("pkw_marken_jahr liefert alle Marken für beide Jahre", {
+  x <- lies("pkw_marken_jahr", "2026_11")
+
+  marken <- c("AUDI", "TESLA", "VW", "ZEEKR", "SONSTIGE", "INSGESAMT")
+  expect_equal(x$marke, rep(marken, 2))
+  expect_equal(x$jahr, rep(c(2026L, 2025L), each = 6))
+  expect_equal(unique(x$zeitraum), "jahr_bisher")
+
+  vw <- x[x$marke == "VW", ]
+  expect_equal(vw$insgesamt_n, c(492111L, 516756L))
+  expect_equal(vw$alternativ_n, c(259842L, 196062L))
+  expect_equal(vw$elektro_gesamt_n, c(151417L, 142133L))
+  expect_equal(vw$bev_n, c(100778L, 94599L))
+
+  # "-" im Vorjahr: noch keine zugelassen
+  expect_equal(x$insgesamt_n[x$marke == "ZEEKR"], c(617L, 0L))
+
+  # auch von FZ 28.6 aus der Zeit davor
+  alt <- lies("pkw_marken_jahr", "2021_03")
+  expect_equal(alt$jahr[alt$marke == "VW"], c(2021L, 2020L))
+  expect_equal(alt$bev_n[alt$marke == "VW"], c(16220L, 6321L))
+})
+
+test_that("Die Summenzeile der Marken heißt in jeder Tabelle INSGESAMT", {
+  # in der Excel-Datei auch "Insgesamt" und einmal "Insgeamt"
+  for (monat in c("2021_03", "2022_12", "2026_11")) {
+    for (type in c("pkw_marken", "pkw_marken_jahr")) {
+      x <- lies(type, monat)
+      expect_equal(unique(x$marke[grepl("^insge", x$marke, ignore.case = TRUE)]), "INSGESAMT")
+    }
+  }
+  expect_equal(davR:::.kba_fz28_marke(c("Insgeamt", "VW", NA)), c("INSGESAMT", "VW", NA))
+})
+
+test_that("Eine Marke mit X statt einer Zahl bleibt in der Jahrestabelle", {
+  # so MG Roewe im Dezember 2021
+  raw <- suppressMessages(readxl::read_excel(
+    kba_datei("fz28_2026_11"), sheet = "FZ 28.5", col_names = FALSE, col_types = "text"
+  ))
+  raw[which(raw[[1]] == "TESLA"), 2:8] <- "X"
+
+  x <- davR:::.kba_parse_fz28_pkw_marken_jahr(raw, as.Date("2026-11-01"))
+  tesla <- x[x$marke == "TESLA", ]
+  expect_equal(tesla$jahr, c(2026L, 2025L))
+  expect_equal(tesla$insgesamt_n, c(NA, 17358L))
+  expect_equal(tesla$bev_n, c(NA, 17358L))
+})
+
+test_that("Anteile bei Marken und Haltern beziehen sich auf alle Pkw des Antriebs", {
+  x <- lies("pkw_marken_jahr", "2026_11")
+  gesamt <- x[x$marke == "INSGESAMT", ]
+  vw <- x[x$marke == "VW", ]
+  expect_equal(vw$anteil_an_alternativ_pct, round(100 * vw$alternativ_n / gesamt$alternativ_n, 1))
+  expect_equal(vw$anteil_an_elektro_gesamt_pct, round(100 * vw$elektro_gesamt_n / gesamt$elektro_gesamt_n, 1))
+  expect_equal(vw$anteil_an_bev_pct, round(100 * vw$bev_n / gesamt$bev_n, 1))
+
+  halter <- lies("pkw_halter", "2026_11")
+  expect_equal(halter$anteil_an_alternativ_pct, round(100 * halter$alternativ_n / halter$alternativ_n[1], 1))
+})
+
+test_that("Ohne Werte für den Zeitraum nennt die Meldung Blatt und Zeitraum", {
+  # FZ 28.4 zeigt nur den Berichtsmonat
+  expect_error(
+    lies("pkw_marken", "2026_11", zeitraum = "jahr_bisher"),
+    '"FZ 28.4" hat keine Werte'
+  )
+})
+
+test_that("Der Berichtsmonat steht notfalls im Titel", {
+  # beim direkten Laden heißt die Datei nicht fz28_JJJJ_MM.xlsx
+  ohne_monat <- kba_datei("fz28_2021_03", name = "tabelle.xlsx")
+  for (type in c("pkw_monate", "pkw_marken", "pkw_marken_jahr")) {
+    x <- kba_neuzulassungen(type, file = ohne_monat, verbose = FALSE)
+    expect_equal(unique(x$berichtsmonat), as.Date("2021-03-01"))
+  }
+})
+
+test_that("Ein Ordner mit alten und neuen Tabellen ergibt eine Reihe", {
+  ordner <- withr::local_tempdir()
+  file.copy(c(kba_datei("fz28_2022_12"), kba_datei("fz28_2026_11")), ordner)
+  # eine kaputte Datei wird übersprungen
+  writeLines("kein Excel", file.path(ordner, "fz28_2026_12.xlsx"))
+
+  x <- kba_neuzulassungen("pkw_marken_jahr", dir = ordner, verbose = FALSE)
+  vw <- x[x$marke == "VW", ]
+  expect_equal(vw$jahr, c(2022L, 2021L, 2026L, 2025L))
+  expect_equal(vw$insgesamt_n, c(480967L, 489962L, 492111L, 516756L))
+})

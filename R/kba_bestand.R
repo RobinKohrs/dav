@@ -94,6 +94,17 @@
   v
 }
 
+.kba_titel <- function(file, sheet) {
+  kopf <- suppressMessages(
+    readxl::read_excel(file, sheet = sheet, col_names = FALSE, col_types = "text", n_max = 8L)
+  )
+  .kba_chr(unlist(kopf))
+}
+
+.kba_ist_diagramm <- function(file, sheet, available) {
+  sheet %in% available && any(grepl("Diagramm", .kba_titel(file, sheet)))
+}
+
 .kba_stichtag_from_title <- function(raw) {
   txt <- paste(as.character(unlist(raw[5L, ])), collapse = " ")
   m <- regmatches(txt, regexpr(

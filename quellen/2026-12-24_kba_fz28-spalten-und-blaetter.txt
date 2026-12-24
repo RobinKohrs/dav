@@ -1,6 +1,6 @@
 Kraftfahrt-Bundesamt, FZ 28 Neuzulassungen von Kraftfahrzeugen mit alternativem Antrieb, Monatsergebnisse
-Dateien fz28_2021_12.xlsx, fz28_2022_01.xlsx, fz28_2023_12.xlsx, fz28_2024_01.xlsx, als Text abgeschrieben am 24. 12. 2026
-Quelle: https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz28 (Dateien heruntergeladen am 25. 6. 2026)
+Dateien fz28_2021_12.xlsx, fz28_2022_01.xlsx, fz28_2023_12.xlsx, fz28_2024_01.xlsx, fz28_2026_11.xlsx, als Text abgeschrieben am 24. 12. 2026
+Quelle: https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz28 (Dateien heruntergeladen am 25. 6. 2026, November 2026 am 23. 12. 2026)
 © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0 (Blatt „Impressum“)
 Format der Spaltenköpfe: Excel-Spalte | Texte im Kopf von oben nach unten, getrennt mit /
 
@@ -98,3 +98,22 @@ Format der Spaltenköpfe: Excel-Spalte | Texte im Kopf von oben nach unten, getr
  14 | FZ 28.7 | Neuzulassungen von Personenkraftwagen im Januar 2024 nach ausgewählten Modellen (Top 10) sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
  15 | FZ 28.8 | Neuzulassungen von Personenkraftwagen im Januar 2024 nach Segmenten sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
  16 | FZ 28.9 | Neuzulassungen von Personenkraftwagen im Januar 2024 nach Bundesländern sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+
+== fz28_2026_11.xlsx, Blatt „FZ 28.5“ (Excel-Zeile | Zellen ab Spalte B, leere Zellen fehlen)
+ 80 | VW | 492111 | 259842 | 13.8 | 151417 | 13.7 | 100778 | 12.6 | 516756 | 196062 | 12.8 | 142133 | 18.399999999999999 | 94599 | 19.3
+ 84 | INSGESAMT | 2737999 | 1885865 | 100 | 1105203 | 100 | 797619 | 100 | 2611152 | 1527366 | 100 | 771556 | 100 | 490368 | 100
+
+== fz28_2026_11.xlsx, Blatt „FZ 28.3“ (Excel-Zeile | Zellen ab Spalte B, leere Zellen fehlen)
+ 14 | Private Halterinnen und Halter | 105956 | 87693 | 44.2 | 63787 | 48.7 | 55296 | - | 8491 | 22399 | 6245 | 19639 | 5917 | 2345 | - | 1507 | -
+ 15 | Gewerbliche Halterinnen und Halter | 155444 | 110598 | 55.7 | 67012 | 51.2 | 43975 | 1 | 23036 | 43198 | 6843 | 33350 | 6708 | 9695 | - | 388 | -
+ 19 | Unbekannt | 309 | 224 | 0.1 | 169 | 0.1 | 118 | - | 51 | 54 | 6 | 29 | 3 | 22 | - | 1 | -
+ 20 | Januar - November 2026 | 2737999 | 1885865 | 100 | 1105203 | 100 | 797619 | 18 | 307566 | 765778 | 134159 | 620728 | 130805 | 139482 | - | 14884 | -
+ 21 | Private Halterinnen und Halter | 1007695 | 733741 | 38.9 | 472604 | 42.8 | 398517 | 1 | 74086 | 248650 | 61251 | 217204 | 58836 | 27279 | - | 12487 | -
+ 22 | Gewerbliche Halterinnen und Halter | 1728731 | 1150941 | 61 | 631736 | 57.2 | 398477 | 17 | 233242 | 516811 | 72873 | 403321 | 71939 | 112096 | - | 2394 | -
+ 26 | Unbekannt | 1573 | 1183 | 0.1 | 863 | 0.1 | 625 | - | 238 | 317 | 35 | 203 | 30 | 107 | - | 3 | -
+
+== fz28_2021_12.xlsx, Blatt „FZ 28.6“ (Excel-Zeile | Zellen ab Spalte B, leere Zellen fehlen)
+ 42 | MG ROEWE | X | X | X | X | X | X | X | - | - | - | - | - | - | -
+ 65 | Hinweis:
+ 66 | Die Marke MG Roewe wurde erstmalig im Berichtsmonat November 2021 ausgewiesen. Die Neuzulassungen dieser Marke von Jan.-Oktober 2021 (Anzahl insgesamt: 1.924) wurden den "Sonstigen" zugeordnet.
+ 67 | Die Neuzulassungen Jan.-Dezember 2021 betragen insgesamt 3.239.
