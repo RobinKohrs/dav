@@ -62,6 +62,29 @@
 # For files before Oct 2022, these types live on the legacy sheet number.
 .KBA_LEGACY_SHEETS <- c(pkw_halter = "FZ 27.6", nutzfahrzeuge_gewicht = "FZ 27.7")
 
+.KBA_FZ27_SHEETS <- c(
+  bundesland            = "FZ 27.1",
+  bundesland_kraftstoff = "FZ 27.2",
+  pkw_quartale          = "FZ 27.9",
+  pkw_marken            = "FZ 27.11",
+  pkw_segmente          = "FZ 27.10",
+  pkw_halter            = "FZ 27.5",
+  pkw_emissionen        = "FZ 27.4",
+  kfz_emissionen        = "FZ 27.3",
+  nutzfahrzeuge_gewicht = "FZ 27.6",
+  kfz_alter             = "FZ 27.7",
+  pkw_kreise            = "FZ 27.15",
+  pkw_plz               = "FZ 27.16",
+  pkw_gemeinden         = "FZ 27.17"
+)
+
+# Bis Oktober 2023 lag auf FZ 27.10 ein Diagramm, Segmente und Marken standen
+# darum eine Nummer weiter hinten (QUELLEN.md Q31)
+.KBA_FZ27_SHEETS_BIS_2023 <- c(
+  pkw_segmente = "FZ 27.11",
+  pkw_marken   = "FZ 27.12"
+)
+
 # ── interne Helfer ───────────────────────────────────────────────────────────
 
 .kba_int <- function(x) {
@@ -103,6 +126,14 @@
 
 .kba_ist_diagramm <- function(file, sheet, available) {
   sheet %in% available && any(grepl("Diagramm", .kba_titel(file, sheet)))
+}
+
+.kba_fz27_sheet <- function(file, type, available) {
+  if (type %in% names(.KBA_FZ27_SHEETS_BIS_2023) &&
+      .kba_ist_diagramm(file, "FZ 27.10", available)) {
+    return(.KBA_FZ27_SHEETS_BIS_2023[[type]])
+  }
+  .KBA_FZ27_SHEETS[[type]]
 }
 
 .kba_stichtag_from_title <- function(raw) {
@@ -230,30 +261,32 @@
   ) |> dplyr::arrange(.data$stichtag)
 }
 
+# Anteile an allen Pkw des Antriebs, nicht an denen der Marke (QUELLEN.md Q30)
 .kba_parse_pkw_marken <- function(raw) {
   stichtag <- .kba_stichtag_from_title(raw)
   all_rows <- raw[12:nrow(raw), ]
   col1     <- .kba_chr(all_rows[[1L]])
 
-  keep <- !is.na(col1) & !grepl("Kraftfahrt-Bundesamt|Hinweis|Deutschland|^INSGESAMT$", col1)
+  # Fußnoten füllen nur Spalte 1. Die Summenzeile heißt mal "Insgesamt", mal "INSGESAMT"
+  keep <- !is.na(col1) & !is.na(.kba_chr(all_rows[[2L]])) & toupper(col1) != "INSGESAMT"
   dr   <- all_rows[keep, ]
 
   tibble::tibble(
-    stichtag         = stichtag,
-    marke            = .kba_chr(dr[[1L]]),
-    pkw_insgesamt    = .kba_int(dr[[2L]]),
-    alt_antriebe_n   = .kba_int(dr[[3L]]),
-    alt_antriebe_pct = .kba_num(dr[[4L]]),
-    elektro_n        = .kba_int(dr[[5L]]),
-    elektro_pct      = .kba_num(dr[[6L]]),
-    bev_n            = .kba_int(dr[[7L]]),
-    fcev_n           = .kba_int(dr[[8L]]),
-    phev_n           = .kba_int(dr[[9L]]),
-    hybrid_n         = .kba_int(dr[[10L]]),
-    benzin_hybrid_n  = .kba_int(dr[[11L]]),
-    diesel_hybrid_n  = .kba_int(dr[[12L]]),
-    gas_n            = .kba_int(dr[[13L]]),
-    wasserstoff_n    = .kba_int(dr[[14L]])
+    stichtag                   = stichtag,
+    marke                      = .kba_chr(dr[[1L]]),
+    pkw_insgesamt              = .kba_int(dr[[2L]]),
+    alt_antriebe_n             = .kba_int(dr[[3L]]),
+    anteil_an_alt_antriebe_pct = .kba_num(dr[[4L]]),
+    elektro_n                  = .kba_int(dr[[5L]]),
+    anteil_an_elektro_pct      = .kba_num(dr[[6L]]),
+    bev_n                      = .kba_int(dr[[7L]]),
+    fcev_n                     = .kba_int(dr[[8L]]),
+    phev_n                     = .kba_int(dr[[9L]]),
+    hybrid_n                   = .kba_int(dr[[10L]]),
+    benzin_hybrid_n            = .kba_int(dr[[11L]]),
+    diesel_hybrid_n            = .kba_int(dr[[12L]]),
+    gas_n                      = .kba_int(dr[[13L]]),
+    wasserstoff_n              = .kba_int(dr[[14L]])
   ) |> dplyr::arrange(.data$marke)
 }
 
@@ -564,6 +597,16 @@
 #' zurück. Wird kein `file` angegeben, wird automatisch die aktuellste Datei
 #' von der KBA-Website heruntergeladen.
 #'
+#' @details
+#' Die Anteile haben verschiedene Nenner. Bei `pkw_quartale`, `pkw_segmente` und
+#' `pkw_kreise` ist `alt_antriebe_pct` der Anteil der alternativen Antriebe an
+#' allen Pkw der Zeile und `elektro_pct` der Anteil der Elektro-Antriebe an den
+#' alternativen Antrieben. Bei `pkw_marken` nennen `anteil_an_alt_antriebe_pct`
+#' und `anteil_an_elektro_pct` den Anteil der Marke an allen Pkw dieses Antriebs.
+#'
+#' `pkw_quartale`, `pkw_marken` und `pkw_segmente` gibt es in den Tabellen ab
+#' Juli 2021.
+#'
 #' @param type Character. Auswahl der Auswertung.
 #' @param file Character oder `NULL`. Pfad zu einer lokalen Excel-Datei.
 #' @param dir Character oder `NULL`. Verzeichnis mit mehreren Dateien.
@@ -598,26 +641,10 @@ kba_bestand <- function(
       cli::cli_abort("Keine .xlsx-Dateien in {.file {dir}} gefunden.")
     }
 
-    sheet <- c(
-      bundesland            = "FZ 27.1",
-      bundesland_kraftstoff = "FZ 27.2",
-      pkw_quartale          = "FZ 27.9",
-      pkw_marken            = "FZ 27.11",
-      pkw_segmente          = "FZ 27.10",
-      pkw_halter            = "FZ 27.5",
-      pkw_emissionen        = "FZ 27.4",
-      kfz_emissionen        = "FZ 27.3",
-      nutzfahrzeuge_gewicht = "FZ 27.6",
-      kfz_alter             = "FZ 27.7",
-      pkw_kreise            = "FZ 27.15",
-      pkw_plz               = "FZ 27.16",
-      pkw_gemeinden         = "FZ 27.17"
-    )[[type]]
-
     n_files <- length(files)
     if (verbose) {
       cli::cli_alert_info(
-        "Lese {.strong {type}} ({sheet}) aus {n_files} Datei(en) in {.file {dir}} \u2026"
+        "Lese {.strong {type}} aus {n_files} Datei(en) in {.file {dir}} \u2026"
       )
     }
 
@@ -629,6 +656,7 @@ kba_bestand <- function(
         suppressMessages(readxl::excel_sheets(f)),
         error = function(e) character(0L)
       )
+      sheet <- .kba_fz27_sheet(f, type, available)
       if (!sheet %in% available) {
         if (verbose) {
           cli::cli_alert_warning(
@@ -708,25 +736,8 @@ kba_bestand <- function(
   }
 
   # ── Single-file mode ──────────────────────────────────────────────────────
-  sheet_map <- c(
-    bundesland            = "FZ 27.1",
-    bundesland_kraftstoff = "FZ 27.2",
-    pkw_quartale          = "FZ 27.9",
-    pkw_marken            = "FZ 27.11",
-    pkw_segmente          = "FZ 27.10",
-    pkw_halter            = "FZ 27.5",
-    pkw_emissionen        = "FZ 27.4",
-    kfz_emissionen        = "FZ 27.3",
-    nutzfahrzeuge_gewicht = "FZ 27.6",
-    kfz_alter             = "FZ 27.7",
-    pkw_kreise            = "FZ 27.15",
-    pkw_plz               = "FZ 27.16",
-    pkw_gemeinden         = "FZ 27.17"
-  )
-  sheet <- sheet_map[[type]]
-
   if (verbose) {
-    cli::cli_h2("KBA FZ27 Bestand \u2014 {.strong {type}} ({sheet})")
+    cli::cli_h2("KBA FZ27 Bestand \u2014 {.strong {type}}")
 
     if (startsWith(type, "pkw_")) {
       cli::cli_alert_info(
@@ -759,6 +770,7 @@ kba_bestand <- function(
   if (!file.exists(file)) {
     cli::cli_abort("Datei nicht gefunden: {.file {file}}")
   }
+  sheet <- .kba_fz27_sheet(file, type, readxl::excel_sheets(file))
 
   if (verbose) {
     cli::cli_alert_info("Lese Tabellenblatt {.val {sheet}} aus {.file {basename(file)}} \u2026")

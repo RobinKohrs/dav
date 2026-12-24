@@ -34,3 +34,13 @@ Kraftfahrzeugen) und gibt die gewünschten Daten als aufgeräumtes Tibble
 zurück. Wird kein \code{file} angegeben, wird automatisch die aktuellste Datei
 von der KBA-Website heruntergeladen.
 }
+\details{
+Die Anteile haben verschiedene Nenner. Bei \code{pkw_quartale}, \code{pkw_segmente} und
+\code{pkw_kreise} ist \code{alt_antriebe_pct} der Anteil der alternativen Antriebe an
+allen Pkw der Zeile und \code{elektro_pct} der Anteil der Elektro-Antriebe an den
+alternativen Antrieben. Bei \code{pkw_marken} nennen \code{anteil_an_alt_antriebe_pct}
+und \code{anteil_an_elektro_pct} den Anteil der Marke an allen Pkw dieses Antriebs.
+
+\code{pkw_quartale}, \code{pkw_marken} und \code{pkw_segmente} gibt es in den Tabellen ab
+Juli 2021.
+}

@@ -1,0 +1,63 @@
+Kraftfahrt-Bundesamt, FZ 27 Bestand an Kraftfahrzeugen und Kraftfahrzeuganhängern nach ausgewählten Merkmalen, Vierteljahresergebnisse
+Dateien fz27_202310.xlsx, fz27_202401.xlsx, fz27_202610.xlsx, als Text abgeschrieben am 24. 12. 2026
+Quelle: https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz27_b_uebersicht.html (Dateien heruntergeladen am 29. 7. 2026, Oktober 2026 am 9. 12. 2026)
+© Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0 (Blatt „Impressum“)
+
+== fz27_202310.xlsx, Blatt „Inhaltsverzeichnis“ (Excel-Zeile | Tabellenblatt | Tabellenüberschrift)
+  8 | FZ 27.1 | Bestand an Kraftfahrzeugen und Kraftfahrzeuganhängern am 1. Oktober 2023 nach Bundesländern und Fahrzeugklassen
+  9 | FZ 27.2 | Bestand an Kraftfahrzeugen am 1. Oktober 2023 nach Bundesländern, Kraftstoffarten und Fahrzeugklassen
+ 10 | FZ 27.3 | Bestand an Kraftfahrzeugen am 1. Oktober 2023 nach Bundesländern, Emissionsgruppen und Fahrzeugklassen
+ 11 | FZ 27.4 | Bestand an Personenkraftwagen am 1. Oktober 2023 nach Bundesländern, Kraftstoffarten und Emissionsgruppen
+ 12 | FZ 27.5 | Bestand an Personenkraftwagen am 1. Oktober 2023 nach Bundesländern, gewerblichen und privaten Halterinnen und Haltern und Kraftstoffarten
+ 13 | FZ 27.6 | Bestand an Nutzfahrzeugen (N1, N2, N3) am 1. Oktober 2023 nach Bundesländern, zulässiger Gesamtmasse und Emissionsgruppen
+ 14 | FZ 27.7 | Bestand an Kraftfahrzeugen am 1. Oktober 2023 nach Fahrzeugalter, Kraftstoffarten und Fahrzeugklassen
+ 15 | FZ 27.8 | Bestand an Kraftfahrzeugen am 1. Oktober 2023 nach Fahrzeugklassen sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 16 | FZ 27.9 | Bestand an Personenkraftwagen nach Quartalen sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 17 | FZ 27.10 | Bestand an Personenkraftwagen am 1. Oktober 2023 mit alternativen Antriebsarten und Marken (Top 15) (Diagramme)
+ 18 | FZ 27.11 | Bestand an Personenkraftwagen am 1. Oktober 2023 nach Segmenten sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 19 | FZ 27.12 | Bestand an Personenkraftwagen am 1. Oktober 2023 nach Marken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 20 | FZ 27.13 | Bestand an Personenkraftwagen am 1. Oktober 2023 nach Marken sowie mit Elektro-Antrieben
+ 21 | FZ 27.14 | Bestand an Personenkraftwagen am 1. Oktober 2023 nach ausgewählten Modellen (Top 10) sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 22 | FZ 27.15 | Bestand an Personenkraftwagen am 1. Oktober 2023 nach Bundesländern und Zulassungsbezirken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 23 | FZ 27.16 | Bestand an Personenkraftwagen am 1. Oktober 2023 nach Postleitzahlen sowie nach gewerblichen und privaten Halterinnen und Haltern und den Antriebsarten Elektro (BEV) und Plug-in-Hybrid
+ 24 | FZ 27.17 | Bestand an Personenkraftwagen am 1. Oktober 2023 nach Bundesländern, Zulassungsbezirken und Gemeinden sowie nach gewerblichen und privaten Halterinnen und Haltern und den Antriebsarten Elektro (BEV) und Plug-in-Hybrid
+
+== fz27_202401.xlsx, Blatt „Inhaltsverzeichnis“ (Excel-Zeile | Tabellenblatt | Tabellenüberschrift)
+  8 | FZ 27.1 | Bestand an Kraftfahrzeugen und Kraftfahrzeuganhängern am 1. Januar 2024 nach Bundesländern und Fahrzeugklassen
+  9 | FZ 27.2 | Bestand an Kraftfahrzeugen am 1. Januar 2024 nach Bundesländern, Kraftstoffarten und Fahrzeugklassen
+ 10 | FZ 27.3 | Bestand an Kraftfahrzeugen am 1. Januar 2024 nach Bundesländern, Emissionsgruppen und Fahrzeugklassen
+ 11 | FZ 27.4 | Bestand an Personenkraftwagen am 1. Januar 2024 nach Bundesländern, Kraftstoffarten und Emissionsgruppen
+ 12 | FZ 27.5 | Bestand an Personenkraftwagen am 1. Januar 2024 nach Bundesländern, gewerblichen und privaten Halterinnen und Haltern und Kraftstoffarten
+ 13 | FZ 27.6 | Bestand an Nutzfahrzeugen (N1, N2, N3) am 1. Januar 2024 nach Bundesländern, zulässiger Gesamtmasse und Emissionsgruppen
+ 14 | FZ 27.7 | Bestand an Kraftfahrzeugen am 1. Januar 2024 nach Fahrzeugalter, Kraftstoffarten und Fahrzeugklassen
+ 15 | FZ 27.8 | Bestand an Kraftfahrzeugen am 1. Januar 2024 nach Fahrzeugklassen sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 16 | FZ 27.9 | Bestand an Personenkraftwagen nach Quartalen sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 17 | FZ 27.10 | Bestand an Personenkraftwagen am 1. Januar 2024 nach Segmenten sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 18 | FZ 27.11 | Bestand an Personenkraftwagen am 1. Januar 2024 nach Marken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 19 | FZ 27.12 | Bestand an Personenkraftwagen am 1. Januar 2024 nach Marken sowie mit Elektro-Antrieben
+ 20 | FZ 27.13 | Bestand an Personenkraftwagen am 1. Januar 2024 mit alternativen Antriebsarten und Marken (Top 15) (Diagramme)
+ 21 | FZ 27.14 | Bestand an Personenkraftwagen am 1. Januar 2024 nach ausgewählten Modellen (Top 10) sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 22 | FZ 27.15 | Bestand an Personenkraftwagen am 1. Januar 2024 nach Bundesländern und Zulassungsbezirken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+ 23 | FZ 27.16 | Bestand an Personenkraftwagen am 1. Januar 2024 nach Postleitzahlen sowie nach gewerblichen und privaten Halterinnen und Haltern und den Antriebsarten Elektro (BEV) und Plug-in-Hybrid
+ 24 | FZ 27.17 | Bestand an Personenkraftwagen am 1. Januar 2024 nach Bundesländern, Zulassungsbezirken und Gemeinden sowie nach gewerblichen und privaten Halterinnen und Haltern und den Antriebsarten Elektro (BEV) und Plug-in-Hybrid
+
+== fz27_202610.xlsx, Blatt „FZ 27.11“, Zeilen 8 bis 12 (Excel-Spalte | Texte im Kopf von oben nach unten)
+   FZ 27.11 Bestand an Personenkraftwagen am 1. Oktober 2026 nach Marken sowie nach ausgewählten Kraftstoffarten bzw. Energiequellen
+  B | Marke
+  C | Anzahl insgesamt
+  D | Darunter mit alternativem Antrieb / Anzahl insgesamt
+  E | Anteil in %
+  F | davon / Elektro-Antriebe / Anzahl insgesamt
+  G | Anteil in %
+  H | davon / Elektro (BEV)
+  I | Brennstoffzelle (Wasserstoff)
+  J | Plug-in-Hybrid
+  K | Hybrid (ohne Plug-in-Hybrid) / Anzahl insgesamt
+  L | darunter / Benzin-Hybrid
+  M | Diesel-Hybrid
+  N | Gas insgesamt
+  O | Wasserstoff
+
+== fz27_202610.xlsx, Blatt „FZ 27.11“ (Excel-Zeile | Zellen ab Spalte B)
+ 98 | VW | 10290218 | 815377 | 10.3 | 562576 | 14.7 | 413661 | - | 148915 | 198834 | 198461 | 319 | 53965 | 2
+103 | INSGESAMT | 49703498 | 7908612 | 100 | 3837938 | 100 | 2563934 | 1592 | 1272412 | 3728039 | 2879208 | 843815 | 342626 | 9

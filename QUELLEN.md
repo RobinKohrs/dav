@@ -1,7 +1,7 @@
 # Quellen
 
 **davR** · woher jede Angabe im Code stammt, zum Nachprüfen  
-Stand 24. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-tabelle`), `dav_blatt_lesen()`, `acea_neuzulassungen()`, `statistik_neuzulassungen_zeitreihe()` und `kba_neuzulassungen()`; ein SKRIPTE.md gibt es in diesem Paket nicht
+Stand 24. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-tabelle`), `dav_blatt_lesen()`, `acea_neuzulassungen()`, `statistik_neuzulassungen_zeitreihe()`, `kba_neuzulassungen()` und `kba_bestand()`; ein SKRIPTE.md gibt es in diesem Paket nicht
 
 > ✅ **belegt** steht so in der Quelle &nbsp;·&nbsp; 🔶 **abgeleitet** aus der Quelle geschlossen &nbsp;·&nbsp; ⚠️ **Annahme** eigene Entscheidung &nbsp;·&nbsp; ⏳ **ungeprüft** noch ohne Beleg
 
@@ -36,7 +36,8 @@ Stand 24. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-t
 | [Q27](#q27) | Das Jahr der Zahlen steht am Ende des Titels jedes Monatsblatts | Statistik Austria, Kfz-Neuzulassungen nach Bundesland und Kraftstoffart | 🔶 |
 | [Q28](#q28) | FZ 28: Gas und Wasserstoff stehen seit Januar 2022 drei Spalten weiter rechts | KBA, FZ 28 Dezember 2021 und Januar 2022 | 🔶 |
 | [Q29](#q29) | FZ 28: Halter und Marken stehen seit Januar 2024 eine Blattnummer weiter vorn | KBA, FZ 28 Dezember 2023 und Januar 2024 | 🔶 |
-| [Q30](#q30) | Anteile bei Marken und Haltern: an allen Pkw dieses Antriebs, nicht an den Pkw der Marke | KBA, FZ 28 November 2026 | 🔶 |
+| [Q30](#q30) | Anteile bei Marken und Haltern: an allen Pkw dieses Antriebs, nicht an den Pkw der Marke | KBA, FZ 28 November 2026, FZ 27 Oktober 2026 | 🔶 |
+| [Q31](#q31) | FZ 27: Segmente und Marken stehen seit Januar 2024 eine Blattnummer weiter vorn | KBA, FZ 27 Oktober 2023 und Januar 2024 | 🔶 |
 
 Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem Abrufdatum, so bleibt nachvollziehbar, was damals dort stand.
 
@@ -554,11 +555,29 @@ Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem 
 
 | | |
 |:--|:--|
-| **Fundstelle** | Kraftfahrt-Bundesamt, FZ 28 November 2026, Datei `fz28_2026_11.xlsx`, Blatt „FZ 28.5“, Zeilen 80 und 84, Blatt „FZ 28.3“, Zeilen 14 bis 26 |
-| **Schnappschuss** | [`quellen/2026-12-24_kba_fz28-spalten-und-blaetter.txt`](quellen/2026-12-24_kba_fz28-spalten-und-blaetter.txt), Zeilen 102–113 |
-| **Abgerufen** | FZ 28 heruntergeladen am 23. 12. 2026, abgeschrieben am 24. 12. 2026 |
-| **Im Code** | [`R/kba_neuzulassungen.R:240`](R/kba_neuzulassungen.R#L240), [`R/kba_neuzulassungen.R:262`](R/kba_neuzulassungen.R#L262), [`R/kba_neuzulassungen.R:278`](R/kba_neuzulassungen.R#L278) |
+| **Fundstelle** | Kraftfahrt-Bundesamt, FZ 28 November 2026, Datei `fz28_2026_11.xlsx`, Blatt „FZ 28.5“, Zeilen 80 und 84, Blatt „FZ 28.3“, Zeilen 14 bis 26; FZ 27 Oktober 2026, Datei `fz27_202610.xlsx`, Blatt „FZ 27.11“, Zeilen 98 und 103 |
+| **Schnappschuss** | [`quellen/2026-12-24_kba_fz28-spalten-und-blaetter.txt`](quellen/2026-12-24_kba_fz28-spalten-und-blaetter.txt), Zeilen 102–113; [`quellen/2026-12-24_kba_fz27-blaetter.txt`](quellen/2026-12-24_kba_fz27-blaetter.txt), Zeilen 61–63 |
+| **Abgerufen** | FZ 28 heruntergeladen am 23. 12. 2026, FZ 27 am 9. 12. 2026, abgeschrieben am 24. 12. 2026 |
+| **Im Code** | [`R/kba_neuzulassungen.R:240`](R/kba_neuzulassungen.R#L240), [`R/kba_neuzulassungen.R:262`](R/kba_neuzulassungen.R#L262), [`R/kba_neuzulassungen.R:278`](R/kba_neuzulassungen.R#L278), [`R/kba_bestand.R:264`](R/kba_bestand.R#L264) |
 | **Was wir daraus machen** | Im Kopf steht nur „Anteil in %“. 100.778 von 797.619 BEV sind 12,6 Prozent, 100.778 von 492.111 VW wären 20,5. Der Anteil ist also der von VW an allen neuen BEV. Diese Spalten heißen `anteil_an_…_pct`. In den Tabellen nach Bundesland, Monat, Fahrzeugart und Segment ist der Nenner die Zeile selbst, dort bleibt es bei `alternativ_pct` und `elektro_gesamt_pct`. |
 | **Nachgerechnet** | 24. 12. 2026, alle Tabellen: Abweichung höchstens 0,05 Prozentpunkte. Ausnahmen sind April 2023 und Februar 2024, dort hat das KBA auf ganze Prozent gerundet. |
+
+</details>
+
+<a id="q31"></a>
+<details>
+<summary><b>Q31 · FZ 27: Blätter für Segmente und Marken</b> &nbsp;·&nbsp; 🔶 abgeleitet</summary>
+<br>
+
+> 1. Oktober 2023: „FZ 27.10“ „… mit alternativen Antriebsarten und Marken (Top 15) (Diagramme)“, „FZ 27.11“ „… nach Segmenten …“, „FZ 27.12“ „… nach Marken sowie nach ausgewählten Kraftstoffarten …“ · 1. Januar 2024: „FZ 27.10“ „… nach Segmenten …“, „FZ 27.11“ „… nach Marken sowie nach ausgewählten Kraftstoffarten …“
+
+| | |
+|:--|:--|
+| **Fundstelle** | Kraftfahrt-Bundesamt, FZ 27 Vierteljahresergebnisse, Dateien `fz27_202310.xlsx` und `fz27_202401.xlsx`, Blatt „Inhaltsverzeichnis“, Zeilen 17 bis 19; [Übersicht FZ 27](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz27_b_uebersicht.html) |
+| **Schnappschuss** | [`quellen/2026-12-24_kba_fz27-blaetter.txt`](quellen/2026-12-24_kba_fz27-blaetter.txt), Zeilen 6–42 (Inhaltsverzeichnisse), 44–59 (Spaltenkopf nach Marken) |
+| **Abgerufen** | Dateien heruntergeladen am 29. 7. 2026, abgeschrieben am 24. 12. 2026 |
+| **Im Code** | [`R/kba_bestand.R:81`](R/kba_bestand.R#L81) |
+| **Was wir daraus machen** | Steht im Titel von FZ 27.10 das Wort „Diagramm“, gelten die alten Nummern. |
+| **Nachgerechnet** | 24. 12. 2026, 22 Tabellen von Juli 2021 bis Oktober 2026: Marken und Segmente ergeben jeweils die Summe. Gas und Wasserstoff stehen auf den Blättern nach Quartal, Segment und Marke immer in den Spalten N und O, auf dem Blatt nach Zulassungsbezirk Gas in Spalte O, so wie `kba_bestand()` sie liest. |
 
 </details>
