@@ -134,3 +134,91 @@ test_that("Eine leere Spalte links verschiebt die Emissionsklassen nicht", {
     davR:::.kba_parse_pkw_emissionen(raw)
   )
 })
+
+test_that("Kraftstoffe nach Bundesland stimmen in alten und neuen Tabellen", {
+  # im Juli 2019 heißen die Zeilen "Gas", "Elektro" und "darunter Plug-In"
+  pkw <- function(tabelle) {
+    x <- kba_bestand("bundesland_kraftstoff", file = kba_datei(tabelle), verbose = FALSE)
+    x <- x[x$bundesland == "Baden-Württemberg" & x$fahrzeugart == "Personenkraftwagen", ]
+    stats::setNames(x$anzahl, x$kraftstoffart)
+  }
+
+  expect_equal(pkw("fz27_2019_07"), c(
+    "Benzin" = 4360833L, "Diesel" = 2216925L, "Elektro (BEV)" = 20633L,
+    "Gas insgesamt" = 45469L, "Hybrid insgesamt" = 66444L, "Sonstige" = 1317L,
+    "darunter Plug-in" = 14998L
+  ))
+  expect_equal(pkw("fz27_2026_10"), c(
+    "Benzin" = 4021986L, "Diesel" = 1839960L, "Elektro (BEV)" = 395971L,
+    "Gas insgesamt" = 37125L, "Hybrid insgesamt" = 719752L, "Sonstige" = 1217L,
+    "darunter Plug-in" = 199272L
+  ))
+})
+
+test_that("Zeitreihen nach Bundesland reichen vor Juli 2021 zurück", {
+  ordner <- withr::local_tempdir()
+  file.copy(c(kba_datei("fz27_2019_07"), kba_datei("fz27_2026_10")), ordner)
+
+  bev <- kba_bev_bestand("bundesland", dir = ordner, verbose = FALSE)
+  bev <- bev[bev$geo_name == "Deutschland", ]
+  expect_equal(bev$stichtag, as.Date(c("2019-07-01", "2026-10-01")))
+  expect_equal(bev$bev_bestand, c(110295L, 2563934L))
+
+  gas <- kba_zeitreihe("bundesland", "gas", dir = ordner, verbose = FALSE)
+  expect_equal(gas$bestand[gas$geo_name == "Deutschland"], c(466609L, 342626L))
+
+  mix <- kba_antriebsmix(bundesland = "Deutschland", dir = ordner, verbose = FALSE)
+  expect_equal(mix$anzahl[mix$kraftstoffart == "darunter Plug-in"], c(79592L, 1272412L))
+})
+
+test_that("Fahrzeugalter steht je Altersklasse und Kraftstoffart", {
+  pkw <- function(tabelle, klasse) {
+    x <- kba_bestand("kfz_alter", file = kba_datei(tabelle), verbose = FALSE)
+    x <- x[x$altersklasse == klasse & x$fahrzeugart == "Personenkraftwagen", ]
+    stats::setNames(x$anzahl, x$kraftstoffart)
+  }
+
+  expect_equal(pkw("fz27_2019_07", "unter 5 Jahre"), c(
+    "Benzin" = 9042719L, "Diesel" = 5817047L, "Elektro (BEV)" = 98047L,
+    "Gas insgesamt" = 59754L, "Hybrid insgesamt" = 345943L, "Sonstige" = 684L,
+    "darunter Plug-in" = 76671L
+  ))
+  expect_equal(pkw("fz27_2026_10", "unter 5 Jahre"), c(
+    "Benzin" = 3916076L, "Diesel" = 1901370L, "Elektro (BEV)" = 2196918L,
+    "Gas insgesamt" = 74024L, "Hybrid insgesamt" = 3884679L, "Sonstige" = 1437L,
+    "darunter Plug-in" = 994014L
+  ))
+  # direkt unter dieser Klasse stehen die Summen über alle Alter
+  expect_equal(pkw("fz27_2026_10", "30 Jahre und mehr"), c(
+    "Benzin" = 1437006L, "Diesel" = 189045L, "Elektro (BEV)" = 750L,
+    "Gas insgesamt" = 12277L, "Hybrid insgesamt" = 92L, "Sonstige" = 475L,
+    "darunter Plug-in" = 4L
+  ))
+})
+
+test_that("Die Altersklassen ergeben zusammen den Bestand", {
+  bestand <- function(tabelle) {
+    x <- kba_bestand("kfz_alter", file = kba_datei(tabelle), verbose = FALSE)
+    x <- x[x$kraftstoffart != "darunter Plug-in", ]
+    c(
+      pkw = sum(x$anzahl[x$fahrzeugart == "Personenkraftwagen"]),
+      kfz = sum(x$anzahl[x$fahrzeugart == "Kraftfahrzeuge insgesamt"])
+    )
+  }
+
+  # Fahrzeuge ohne plausibles Alter stehen nur in "Insgesamt"
+  expect_equal(bestand("fz27_2019_07"), c(pkw = 47601286L - 21L, kfz = 58059776L - 57L))
+  expect_equal(bestand("fz27_2026_10"), c(pkw = 49703498L, kfz = 61746628L - 1L))
+})
+
+test_that("Eine leere Zeile und Spalte davor verschieben das Fahrzeugalter nicht", {
+  # so im Januar 2020
+  raw <- suppressMessages(readxl::read_excel(
+    kba_datei("fz27_2019_07"), sheet = "FZ 27.8", col_names = FALSE, col_types = "text"
+  ))
+  versetzt <- raw |>
+    tibble::add_row(.before = 1) |>
+    tibble::add_column(leer = NA_character_, .before = 1)
+
+  expect_equal(davR:::.kba_parse_kfz_alter(versetzt), davR:::.kba_parse_kfz_alter(raw))
+})

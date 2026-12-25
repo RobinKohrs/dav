@@ -41,8 +41,18 @@ allen Pkw der Zeile und \code{elektro_pct} der Anteil der Elektro-Antriebe an de
 alternativen Antrieben. Bei \code{pkw_marken} nennen \code{anteil_an_alt_antriebe_pct}
 und \code{anteil_an_elektro_pct} den Anteil der Marke an allen Pkw dieses Antriebs.
 
-\code{pkw_quartale}, \code{pkw_marken} und \code{pkw_segmente} gibt es in den Tabellen ab
-Juli 2021.
+\code{pkw_quartale}, \code{pkw_marken}, \code{pkw_segmente} und \code{pkw_kreise} gibt es in den
+Tabellen ab Juli 2021, \code{pkw_plz} und \code{pkw_gemeinden} ab Oktober 2022, alle
+anderen in jeder Tabelle seit Januar 2019.
+
+Bei \code{bundesland_kraftstoff} und \code{kfz_alter} stecken manche Zeilen schon in
+anderen: "darunter Plug-in" in "Hybrid insgesamt", die Zugmaschinen mit
+"davon" in "Zugmaschinen insgesamt" und jede Fahrzeugart in "Kraftfahrzeuge
+insgesamt". Bei \code{bundesland_kraftstoff} steht außerdem "Deutschland" neben
+den Ländern. Beim Addieren müssen sie weg.
+
+\code{kfz_alter} gilt für ganz Deutschland. Fahrzeuge ohne plausibles Alter fehlen
+darin, höchstens 58 je Tabelle von 2019 und eines in jeder seit Januar 2020.
 
 Bei \code{pkw_emissionen} und \code{kfz_emissionen} sind die Klassen mit "darunter",
 etwa "darunter Euro 6d", schon in "Euro 6 insgesamt" enthalten. Beim

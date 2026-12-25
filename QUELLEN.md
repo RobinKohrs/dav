@@ -1,7 +1,7 @@
 # Quellen
 
 **davR** · woher jede Angabe im Code stammt, zum Nachprüfen  
-Stand 24. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-tabelle`), `dav_blatt_lesen()`, `acea_neuzulassungen()`, `statistik_neuzulassungen_zeitreihe()`, `kba_neuzulassungen()` und `kba_bestand()`; ein SKRIPTE.md gibt es in diesem Paket nicht
+Stand 25. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-tabelle`), `dav_blatt_lesen()`, `acea_neuzulassungen()`, `statistik_neuzulassungen_zeitreihe()`, `kba_neuzulassungen()` und `kba_bestand()`; ein SKRIPTE.md gibt es in diesem Paket nicht
 
 > ✅ **belegt** steht so in der Quelle &nbsp;·&nbsp; 🔶 **abgeleitet** aus der Quelle geschlossen &nbsp;·&nbsp; ⚠️ **Annahme** eigene Entscheidung &nbsp;·&nbsp; ⏳ **ungeprüft** noch ohne Beleg
 
@@ -38,8 +38,10 @@ Stand 24. 12. 2026 · für `dav_tabelle()`, `dav_tabelle_datei()` (Befehl `dav-t
 | [Q29](#q29) | FZ 28: Halter und Marken stehen seit Januar 2024 eine Blattnummer weiter vorn | KBA, FZ 28 Dezember 2023 und Januar 2024 | 🔶 |
 | [Q30](#q30) | Anteile bei Marken und Haltern: an allen Pkw dieses Antriebs, nicht an den Pkw der Marke | KBA, FZ 28 November 2026, FZ 27 Oktober 2026 | 🔶 |
 | [Q31](#q31) | FZ 27: Segmente und Marken stehen seit Januar 2024 eine Blattnummer weiter vorn | KBA, FZ 27 Oktober 2023 und Januar 2024 | 🔶 |
-| [Q32](#q32) | FZ 27: Emissionsklassen stehen seit Juli 2021 eine Blattnummer weiter vorn | KBA, FZ 27 April und Juli 2021 | 🔶 |
+| [Q32](#q32) | FZ 27: Kraftstoffe nach Bundesland, Emissionsklassen und Fahrzeugalter stehen seit Juli 2021 eine Blattnummer weiter vorn | KBA, FZ 27 April und Juli 2021 | 🔶 |
 | [Q33](#q33) | FZ 27: Namen der Emissionsklassen aus der Kopfzeile; „darunter“ gehört zu Euro 6, Elektroautos stehen unter „Sonstige“ | KBA, FZ 27 Juli 2019 bis Oktober 2026 | 🔶 |
+| [Q34](#q34) | FZ 27: Kraftstoffarten hießen bis Oktober 2020 zum Teil anders, „Elektro“ statt „Elektro (BEV)“ | KBA, FZ 27 Juli 2019 bis Oktober 2026 | 🔶 |
+| [Q35](#q35) | FZ 27: Unter der ältesten Altersklasse stehen ohne Beschriftung die Summen über alle Alter | KBA, FZ 27 Juli 2019 und Oktober 2026 | 🔶 |
 
 Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem Abrufdatum, so bleibt nachvollziehbar, was damals dort stand.
 
@@ -560,7 +562,7 @@ Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem 
 | **Fundstelle** | Kraftfahrt-Bundesamt, FZ 28 November 2026, Datei `fz28_2026_11.xlsx`, Blatt „FZ 28.5“, Zeilen 80 und 84, Blatt „FZ 28.3“, Zeilen 14 bis 26; FZ 27 Oktober 2026, Datei `fz27_202610.xlsx`, Blatt „FZ 27.11“, Zeilen 98 und 103 |
 | **Schnappschuss** | [`quellen/2026-12-24_kba_fz28-spalten-und-blaetter.txt`](quellen/2026-12-24_kba_fz28-spalten-und-blaetter.txt), Zeilen 102–113; [`quellen/2026-12-24_kba_fz27-blaetter.txt`](quellen/2026-12-24_kba_fz27-blaetter.txt), Zeilen 61–63 |
 | **Abgerufen** | FZ 28 heruntergeladen am 23. 12. 2026, FZ 27 am 9. 12. 2026, abgeschrieben am 24. 12. 2026 |
-| **Im Code** | [`R/kba_neuzulassungen.R:240`](R/kba_neuzulassungen.R#L240), [`R/kba_neuzulassungen.R:262`](R/kba_neuzulassungen.R#L262), [`R/kba_neuzulassungen.R:278`](R/kba_neuzulassungen.R#L278), [`R/kba_bestand.R:272`](R/kba_bestand.R#L272) |
+| **Im Code** | [`R/kba_neuzulassungen.R:240`](R/kba_neuzulassungen.R#L240), [`R/kba_neuzulassungen.R:262`](R/kba_neuzulassungen.R#L262), [`R/kba_neuzulassungen.R:278`](R/kba_neuzulassungen.R#L278), [`R/kba_bestand.R:283`](R/kba_bestand.R#L283) |
 | **Was wir daraus machen** | Im Kopf steht nur „Anteil in %“. 100.778 von 797.619 BEV sind 12,6 Prozent, 100.778 von 492.111 VW wären 20,5. Der Anteil ist also der von VW an allen neuen BEV. Diese Spalten heißen `anteil_an_…_pct`. In den Tabellen nach Bundesland, Monat, Fahrzeugart und Segment ist der Nenner die Zeile selbst, dort bleibt es bei `alternativ_pct` und `elektro_gesamt_pct`. |
 | **Nachgerechnet** | 24. 12. 2026, alle Tabellen: Abweichung höchstens 0,05 Prozentpunkte. Ausnahmen sind April 2023 und Februar 2024, dort hat das KBA auf ganze Prozent gerundet. |
 
@@ -586,20 +588,19 @@ Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem 
 
 <a id="q32"></a>
 <details>
-<summary><b>Q32 · FZ 27: Blätter für die Emissionsklassen</b> &nbsp;·&nbsp; 🔶 abgeleitet</summary>
+<summary><b>Q32 · FZ 27: Blätter für Kraftstoffe, Emissionsklassen und Fahrzeugalter</b> &nbsp;·&nbsp; 🔶 abgeleitet</summary>
 <br>
 
-> 1. April 2021: „FZ 27.3“ „… nach Bundesländern, Kraftstoffarten und Fahrzeugklassen“, „FZ 27.4“ „… nach Bundesländern, Emissionsgruppen und Fahrzeugklassen“, „FZ 27.5“ „… nach Bundesländern, Kraftstoffarten und Emissionsgruppen“ · 1. Juli 2021: „FZ 27.3“ „… nach Bundesländern, Emissionsgruppen und Fahrzeugklassen“, „FZ 27.4“ „… nach Bundesländern, Kraftstoffarten und Emissionsgruppen“
+> 1. April 2021: „FZ 27.3“ „… nach Bundesländern, Kraftstoffarten und Fahrzeugklassen“, „FZ 27.4“ „… nach Bundesländern, Emissionsgruppen und Fahrzeugklassen“, „FZ 27.5“ „… nach Bundesländern, Kraftstoffarten und Emissionsgruppen“, „FZ 27.8“ „… nach Fahrzeugalter, Kraftstoffarten und Fahrzeugklassen“ · 1. Juli 2021: „FZ 27.2“ „… nach Bundesländern, Kraftstoffarten und Fahrzeugklassen“, „FZ 27.3“ „… nach Bundesländern, Emissionsgruppen und Fahrzeugklassen“, „FZ 27.4“ „… nach Bundesländern, Kraftstoffarten und Emissionsgruppen“, „FZ 27.7“ „… nach Fahrzeugalter, Kraftstoffarten und Fahrzeugklassen“
 
 | | |
 |:--|:--|
 | **Fundstelle** | Kraftfahrt-Bundesamt, FZ 27 Vierteljahresergebnisse, Dateien `fz27_202104.xlsx` und `fz27_202107.xlsx`, Blätter „FZ 27.1“ bis „FZ 27.8“, jeweils Zelle B6; [Übersicht FZ 27](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz27_b_uebersicht.html) |
-| **Schnappschuss** | [`quellen/2026-12-24_kba_fz27-emissionsklassen.txt`](quellen/2026-12-24_kba_fz27-emissionsklassen.txt), Zeilen 6–14 (April 2021), 16–24 (Juli 2021) |
-| **Abgerufen** | Dateien heruntergeladen am 29. 7. 2026, abgeschrieben am 24. 12. 2026 |
-| **Im Code** | [`R/kba_bestand.R:86`](R/kba_bestand.R#L86) (alte Nummern), [`R/kba_bestand.R:135`](R/kba_bestand.R#L135) (Auswahl), [`R/kba_bestand.R:58`](R/kba_bestand.R#L58) (Halter und Nutzfahrzeuge) |
-| **Was wir daraus machen** | Das alte Blatt FZ 27.2 „… nach Bundesländern und Kraftstoffarten“ gibt es seit Juli 2021 nicht mehr, die folgenden rückten eine Nummer nach vorn. Steht im Kopf von FZ 27.3 kein „Emissionsgruppe“, gelten für `kfz_emissionen` und `pkw_emissionen` die alten Nummern. |
-| **Nachgerechnet** | 24. 12. 2026, 32 Tabellen von Januar 2019 bis Oktober 2026: „Emissionsgruppe“ steht im Kopf von FZ 27.3 genau in den 22 Tabellen ab Juli 2021. |
-| **Achtung** | Für `bundesland_kraftstoff` und `kfz_alter` kennt der Code die alten Nummern nicht. In den Tabellen bis April 2021 liefert das eine keine Zeilen, das andere bricht ab. |
+| **Schnappschuss** | [`quellen/2026-12-24_kba_fz27-emissionsklassen.txt`](quellen/2026-12-24_kba_fz27-emissionsklassen.txt), Zeilen 6–14 (April 2021), 16–24 (Juli 2021); [`quellen/2026-12-25_kba_fz27-alter-kraftstoff.txt`](quellen/2026-12-25_kba_fz27-alter-kraftstoff.txt), Zeilen 6–64 (Spaltenköpfe nach Kraftstoff und Alter) |
+| **Abgerufen** | Dateien heruntergeladen am 29. 7. 2026, abgeschrieben am 24. und 25. 12. 2026 |
+| **Im Code** | [`R/kba_bestand.R:86`](R/kba_bestand.R#L86) (alte Nummern), [`R/kba_bestand.R:146`](R/kba_bestand.R#L146) (Auswahl), [`R/kba_bestand.R:58`](R/kba_bestand.R#L58) (Halter und Nutzfahrzeuge) |
+| **Was wir daraus machen** | Das alte Blatt FZ 27.2 „… nach Bundesländern und Kraftstoffarten“ gibt es seit Juli 2021 nicht mehr, die folgenden rückten eine Nummer nach vorn. Steht im Kopf von FZ 27.3 kein „Emissionsgruppe“, gelten für `bundesland_kraftstoff`, `kfz_emissionen`, `pkw_emissionen` und `kfz_alter` die alten Nummern. Die Spalten sind auf den Blättern nach Kraftstoff und Alter davor und danach dieselben. |
+| **Nachgerechnet** | 24. und 25. 12. 2026, 32 Tabellen von Januar 2019 bis Oktober 2026: „Emissionsgruppe“ steht im Kopf von FZ 27.3 genau in den 22 Tabellen ab Juli 2021. Ein zweites Programm findet die vier Blätter über ihren Titel und kommt in jeder Tabelle auf dieselben Nummern. |
 
 </details>
 
@@ -612,12 +613,50 @@ Schnappschüsse liegen in [`quellen/`](quellen/). Der Dateiname beginnt mit dem 
 
 | | |
 |:--|:--|
-| **Fundstelle** | Kraftfahrt-Bundesamt, FZ 27 Vierteljahresergebnisse, Dateien `fz27_202310.xlsx`, `fz27_202401.xlsx` und `fz27_202610.xlsx`, Blatt „FZ 27.4“, Zeile 8 (Pkw); `fz27_202610.xlsx`, Blatt „FZ 27.3“, Zeile 8 (alle Kfz); `fz27_202010_xlsx.xlsx`, Blatt „FZ 27.5“, Zeile 148, und `fz27_202107.xlsx`, Blatt „FZ 27.9“, Zeile 16 (Elektro); [Übersicht FZ 27](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz27_b_uebersicht.html) |
-| **Schnappschuss** | [`quellen/2026-12-24_kba_fz27-emissionsklassen.txt`](quellen/2026-12-24_kba_fz27-emissionsklassen.txt), Zeilen 26–83 (Spaltenköpfe), 85–127 (Zeilen), 135–143 (Elektro nach Quartalen) |
+| **Fundstelle** | Kraftfahrt-Bundesamt, FZ 27 Vierteljahresergebnisse, Dateien `fz27_202310.xlsx`, `fz27_202401.xlsx` und `fz27_202610.xlsx`, Blatt „FZ 27.4“, Zeile 8 (Pkw); `fz27_202610.xlsx`, Blatt „FZ 27.3“, Zeile 8 (alle Kfz); [Übersicht FZ 27](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz27_b_uebersicht.html) |
+| **Schnappschuss** | [`quellen/2026-12-24_kba_fz27-emissionsklassen.txt`](quellen/2026-12-24_kba_fz27-emissionsklassen.txt), Zeilen 26–83 (Spaltenköpfe), 85–127 (Zeilen) |
 | **Abgerufen** | Dateien heruntergeladen am 29. 7. 2026, Oktober 2026 am 9. 12. 2026, abgeschrieben am 24. 12. 2026 |
-| **Im Code** | [`R/kba_bestand.R:414`](R/kba_bestand.R#L414) (Klassen der Pkw), [`R/kba_bestand.R:406`](R/kba_bestand.R#L406) (Elektro), [`R/kba_bestand.R:442`](R/kba_bestand.R#L442) (alle Kfz) |
-| **Was wir daraus machen** | Bei den Pkw stehen die Klassen in Spalten, ihre Namen kommen aus der Kopfzeile. Die Klassen mit „darunter“ sind Teile von „Euro 6 insgesamt“. Die Zeile „Elektro“ der Tabellen bis Oktober 2020 heißt in den Daten „Elektro (BEV)“ wie in den späteren. Auf dem Blatt für alle Kfz stehen zehn Spalten mit Fahrzeugarten, Anhänger sind nicht dabei. |
-| **Nachgerechnet** | 24. 12. 2026, 32 Tabellen von Januar 2019 bis Oktober 2026: Alle 92.106 Werte sind gleich denen, die ein zweites Programm aus den Excel-Dateien liest. Ohne die Klassen mit „darunter“ ergibt jede Zeile ihre Summe, die Länder ergeben Deutschland, und auf beiden Blättern stehen in jeder Klasse gleich viele Pkw. „Elektro“ ist an allen acht Stichtagen bis Oktober 2020 gleich „Elektro (BEV)“ in der Quartalsreihe, am 1. Oktober 2020 zum Beispiel 221.968. |
+| **Im Code** | [`R/kba_bestand.R:424`](R/kba_bestand.R#L424) (Klassen der Pkw), [`R/kba_bestand.R:452`](R/kba_bestand.R#L452) (alle Kfz) |
+| **Was wir daraus machen** | Bei den Pkw stehen die Klassen in Spalten, ihre Namen kommen aus der Kopfzeile. Die Klassen mit „darunter“ sind Teile von „Euro 6 insgesamt“. Auf dem Blatt für alle Kfz stehen zehn Spalten mit Fahrzeugarten, Anhänger sind nicht dabei. |
+| **Nachgerechnet** | 24. 12. 2026, 32 Tabellen von Januar 2019 bis Oktober 2026: Alle 92.106 Werte sind gleich denen, die ein zweites Programm aus den Excel-Dateien liest. Ohne die Klassen mit „darunter“ ergibt jede Zeile ihre Summe, die Länder ergeben Deutschland, und auf beiden Blättern stehen in jeder Klasse gleich viele Pkw. |
 | **Achtung** | Elektroautos stehen unter „Sonstige“, seit April 2022 alle, davor alle bis auf höchstens 304. Im Oktober 2026 sind sie 2.563.934 der 3.681.080 Pkw in dieser Klasse. |
+
+</details>
+
+<a id="q34"></a>
+<details>
+<summary><b>Q34 · FZ 27: Namen der Kraftstoffarten</b> &nbsp;·&nbsp; 🔶 abgeleitet</summary>
+<br>
+
+> 1. Juli 2019: „Gas“, „Elektro“, „darunter Plug-In“ · 1. Januar 2020: „Gas insgesamt“, „Elektro“, „darunter Plug-in“ · 1. Oktober 2026: „Gas insgesamt“, „Elektro (BEV)“, „darunter Plug-in“
+
+| | |
+|:--|:--|
+| **Fundstelle** | Kraftfahrt-Bundesamt, FZ 27 Vierteljahresergebnisse, Dateien `fz27_201907_xlsx.xlsx`, `fz27_201910_xlsx.xlsx` und `fz27_202001_xlsx.xlsx`, Blatt „FZ 27.3“, Zeilen 9 bis 16; `fz27_202610.xlsx`, Blatt „FZ 27.2“, Zeilen 9 bis 16; `fz27_202107.xlsx`, Blatt „FZ 27.9“, Zeilen 16 bis 23 (Elektroautos nach Quartalen); [Übersicht FZ 27](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz27_b_uebersicht.html) |
+| **Schnappschuss** | [`quellen/2026-12-25_kba_fz27-alter-kraftstoff.txt`](quellen/2026-12-25_kba_fz27-alter-kraftstoff.txt), Zeilen 81–119, 194–202 (Nordrhein-Westfalen am 1. April 2021); [`quellen/2026-12-24_kba_fz27-emissionsklassen.txt`](quellen/2026-12-24_kba_fz27-emissionsklassen.txt), Zeilen 135–143 (Elektroautos nach Quartalen) |
+| **Abgerufen** | Dateien heruntergeladen am 29. 7. 2026, Oktober 2026 am 9. 12. 2026, abgeschrieben am 24. und 25. 12. 2026 |
+| **Im Code** | [`R/kba_bestand.R:126`](R/kba_bestand.R#L126) (alte Namen), [`R/kba_bestand.R:53`](R/kba_bestand.R#L53) (heutige Namen) |
+| **Was wir daraus machen** | In den Daten stehen immer die heutigen Namen: „Elektro“ wird „Elektro (BEV)“, „Gas“ wird „Gas insgesamt“, „darunter Plug-In“ wird „darunter Plug-in“. |
+| **Nachgerechnet** | 25. 12. 2026, 32 Tabellen von Januar 2019 bis Oktober 2026: „Elektro“ steht in den acht Tabellen bis Oktober 2020, „Gas“ und „darunter Plug-In“ nur im Juli und Oktober 2019 auf dem Blatt nach Bundesland. Alle 40.320 Werte dieses Blatts sind gleich denen, die ein zweites Programm aus den Excel-Dateien liest. Die Pkw sind je Land und Kraftstoffart dieselben wie auf den Blättern nach Haltergruppen und nach Emissionsklassen. „Elektro“ ist an allen acht Stichtagen gleich „Elektro (BEV)“ in der Quartalsreihe, am 1. Oktober 2020 zum Beispiel 221.968. |
+| **Achtung** | Am 1. April 2021 stehen beim KBA in Nordrhein-Westfalen unter „Kraftfahrzeuge insgesamt“ zwei Benziner weniger und zwei Diesel mehr, als die Fahrzeugarten ergeben. Der Code übernimmt das so. |
+
+</details>
+
+<a id="q35"></a>
+<details>
+<summary><b>Q35 · FZ 27: Fahrzeugalter</b> &nbsp;·&nbsp; 🔶 abgeleitet</summary>
+<br>
+
+> „30 Jahre und mehr zusammen“, darunter ohne Alter „Benzin“ bis „Sonstige“, dann „Insgesamt“ · Hinweis unter der Tabelle: „… beinhalten alle Fahrzeuge einschließlich fehlender/unplausibler Angaben zum Alter des Fahrzeugs.“
+
+| | |
+|:--|:--|
+| **Fundstelle** | Kraftfahrt-Bundesamt, FZ 27 Vierteljahresergebnisse, Dateien `fz27_201907_xlsx.xlsx`, Blatt „FZ 27.8“, und `fz27_202610.xlsx`, Blatt „FZ 27.7“, jeweils Zeilen 9 bis 72, Hinweis in Zeile 76 und 75; [Übersicht FZ 27](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz27_b_uebersicht.html) |
+| **Schnappschuss** | [`quellen/2026-12-25_kba_fz27-alter-kraftstoff.txt`](quellen/2026-12-25_kba_fz27-alter-kraftstoff.txt), Zeilen 121–175 (Zeilen), 177–192 (Hinweise) |
+| **Abgerufen** | Dateien heruntergeladen am 29. 7. 2026, Oktober 2026 am 9. 12. 2026, abgeschrieben am 25. 12. 2026 |
+| **Im Code** | [`R/kba_bestand.R:492`](R/kba_bestand.R#L492) |
+| **Was wir daraus machen** | Nur die erste Zeile jeder Altersklasse nennt das Alter, der Code trägt es in die folgenden ein. Die Zeilen „zusammen“ und „Insgesamt“ fallen weg, ebenso die sieben Zeilen ohne Alter unter „30 Jahre und mehr zusammen“. Das sind die Summen über alle Altersklassen. |
+| **Nachgerechnet** | 25. 12. 2026, 32 Tabellen von Januar 2019 bis Oktober 2026: Alle 15.680 Werte sind gleich denen, die ein zweites Programm aus den Excel-Dateien liest. Die sieben Zeilen ohne Alter sind gleich den Zahlen für Deutschland auf dem Blatt nach Bundesland und Kraftstoffart. |
+| **Achtung** | Fahrzeuge ohne plausibles Alter stehen nur in den Summen über alle Alter und fehlen in den Daten: 56 bis 58 je Tabelle von 2019, eines in jeder seit Januar 2020. In der Tabelle vom Januar 2020 steht in Zelle A1 ein Leerzeichen, darum liest readxl eine Zeile und eine Spalte mehr. Der Code lässt sie weg. |
 
 </details>

@@ -1,0 +1,202 @@
+Kraftfahrt-Bundesamt, FZ 27 Bestand an Kraftfahrzeugen und Kraftfahrzeuganhängern nach ausgewählten Merkmalen, Vierteljahresergebnisse
+Dateien fz27_201907_xlsx.xlsx, fz27_201910_xlsx.xlsx, fz27_202001_xlsx.xlsx, fz27_202010_xlsx.xlsx, fz27_202104.xlsx, fz27_202107.xlsx, fz27_202610.xlsx, als Text abgeschrieben am 25. 12. 2026
+Quelle: https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz27_b_uebersicht.html (Dateien heruntergeladen am 29. 7. 2026, Oktober 2026 am 9. 12. 2026)
+© Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0 (Blatt „Impressum“)
+
+== fz27_202104.xlsx, Blatt „FZ 27.3“, Titel und Spaltenkopf (Excel-Zelle | Text)
+ B6 | FZ 27.3 Bestand an Kraftfahrzeugen am 1. April 2021 nach Bundesländern, Kraftstoffarten und Fahrzeugklassen
+ B8 | Land
+ C8 | Kraftstoffart
+ D8 | Krafträder
+ E8 | Personenkraftwagen
+ F8 | Kraftomnibusse
+ G8 | Lastkraftwagen
+ H8 | Zugmaschinen insgesamt
+ I8 | davon Sattelzugmaschinen
+ J8 | davon sonstige Zugmaschinen
+ K8 | davon land-/ forstwirtschaftliche Zugmaschinen
+ L8 | Sonstige Kfz
+ M8 | Kraftfahrzeuge insgesamt
+
+== fz27_202107.xlsx, Blatt „FZ 27.2“, Titel und Spaltenkopf (Excel-Zelle | Text)
+ B6 | FZ 27.2 Bestand an Kraftfahrzeugen am 1. Juli 2021 nach Bundesländern, Kraftstoffarten und Fahrzeugklassen
+ B8 | Land
+ C8 | Kraftstoffart
+ D8 | Krafträder
+ E8 | Personenkraftwagen
+ F8 | Kraftomnibusse
+ G8 | Lastkraftwagen
+ H8 | Zugmaschinen insgesamt
+ I8 | davon Sattelzugmaschinen
+ J8 | davon sonstige Zugmaschinen
+ K8 | davon land-/ forstwirtschaftliche Zugmaschinen
+ L8 | Sonstige Kfz
+ M8 | Kraftfahrzeuge insgesamt
+
+== fz27_202104.xlsx, Blatt „FZ 27.8“, Titel und Spaltenkopf (Excel-Zelle | Text)
+ B6 | FZ 27.8 Bestand an Kraftfahrzeugen am 1. April 2021 nach Fahrzeugalter, Kraftstoffarten und Fahrzeugklassen
+ B8 | Fahrzeugalter
+ C8 | Kraftstoffart
+ D8 | Krafträder
+ E8 | Personenkraftwagen
+ F8 | Kraftomnibusse
+ G8 | Lastkraftwagen
+ H8 | Zugmaschinen insgesamt
+ I8 | davon Sattelzugmaschinen
+ J8 | davon sonstige Zugmaschinen
+ K8 | davon land-/ forstwirtschaftliche Zugmaschinen
+ L8 | Sonstige Kfz
+ M8 | Kraftfahrzeuge insgesamt
+
+== fz27_202107.xlsx, Blatt „FZ 27.7“, Titel und Spaltenkopf (Excel-Zelle | Text)
+ B6 | FZ 27.7 Bestand an Kraftfahrzeugen am 1. Juli 2021 nach Fahrzeugalter, Kraftstoffarten und Fahrzeugklassen
+ B8 | Fahrzeugalter
+ C8 | Kraftstoffart
+ D8 | Krafträder
+ E8 | Personenkraftwagen
+ F8 | Kraftomnibusse
+ G8 | Lastkraftwagen
+ H8 | Zugmaschinen insgesamt
+ I8 | davon Sattelzugmaschinen
+ J8 | davon sonstige Zugmaschinen
+ K8 | davon land-/ forstwirtschaftliche Zugmaschinen
+ L8 | Sonstige Kfz
+ M8 | Kraftfahrzeuge insgesamt
+
+== fz27_202001_xlsx.xlsx, Blatt „FZ 27.8“, Titel und Spaltenkopf (Excel-Zelle | Text)
+ B6 | FZ 27.8 Bestand an Kraftfahrzeugen am 1. Januar 2020 nach Fahrzeugalter, Kraftstoffarten und Fahrzeugklassen
+ B8 | Fahrzeugalter
+ C8 | Kraftstoffart
+ D8 | Krafträder
+ E8 | Personenkraftwagen
+ F8 | Kraftomnibusse
+ G8 | Lastkraftwagen
+ H8 | Zugmaschinen insgesamt
+ I8 | davon Sattelzugmaschinen
+ J8 | davon sonstige Zugmaschinen
+ K8 | davon land-/ forstwirtschaftliche Zugmaschinen
+ L8 | Sonstige Kfz
+ M8 | Kraftfahrzeuge insgesamt
+
+== fz27_201907_xlsx.xlsx, Blatt „FZ 27.3“, ein Land (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+  9 | Baden-Württemberg | Benzin | 703861 | 4360833 | 9 | 17561 | 17125 | 7 | 7297 | 9821 | 1894 | 5101283
+ 10 |  | Diesel | 865 | 2216925 | 9009 | 362524 | 366146 | 25598 | 112221 | 228327 | 31870 | 2987339
+ 11 |  | Gas | 19 | 45469 | 56 | 3478 | 97 | 77 | 9 | 11 | 103 | 49222
+ 12 |  | Elektro | 2080 | 20633 | 56 | 1783 | 118 | 2 | 37 | 79 | 74 | 24744
+ 13 |  | Hybrid insgesamt | 26 | 66444 | 121 | 20 | 17 | 1 | 6 | 10 | 7 | 66635
+ 14 |  | darunter Plug-In | - | 14998 | - | 2 | 3 | - | 1 | 2 | 3 | 15006
+ 15 |  | Sonstige | 695 | 1317 | 8 | 53 | 163 | 53 | 26 | 84 | 27 | 2263
+ 16 | Baden-Württemberg zusammen |  | 707546 | 6711621 | 9259 | 385419 | 383666 | 25738 | 119596 | 238332 | 33975 | 8231486
+
+== fz27_201910_xlsx.xlsx, Blatt „FZ 27.3“, ein Land (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+  9 | Baden-Württemberg | Benzin | 707527 | 4379315 | 10 | 17826 | 17586 | 7 | 7334 | 10245 | 1873 | 5124137
+ 10 |  | Diesel | 860 | 2211146 | 9010 | 365312 | 366869 | 25625 | 112009 | 229235 | 32203 | 2985400
+ 11 |  | Gas | 20 | 45296 | 55 | 3544 | 109 | 89 | 9 | 11 | 100 | 49124
+ 12 |  | Elektro | 2189 | 23233 | 60 | 2012 | 120 | 2 | 36 | 82 | 78 | 27692
+ 13 |  | Hybrid insgesamt | 27 | 74421 | 138 | 20 | 17 | 1 | 6 | 10 | 8 | 74631
+ 14 |  | darunter Plug-In | 1 | 16376 | - | 2 | 3 | - | 1 | 2 | 3 | 16385
+ 15 |  | Sonstige | 693 | 1298 | 8 | 51 | 168 | 51 | 27 | 90 | 29 | 2247
+ 16 | Baden-Württemberg zusammen |  | 711316 | 6734709 | 9281 | 388765 | 384869 | 25775 | 119421 | 239673 | 34291 | 8263231
+
+== fz27_202001_xlsx.xlsx, Blatt „FZ 27.3“, ein Land (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+  9 | Baden-Württemberg | Benzin | 694960 | 4377279 | 9 | 17829 | 17622 | 7 | 7303 | 10312 | 1830 | 5109529
+ 10 |  | Diesel | 859 | 2190913 | 8892 | 365149 | 364840 | 24304 | 111387 | 229149 | 32270 | 2962923
+ 11 |  | Gas insgesamt | 19 | 44791 | 54 | 3545 | 103 | 82 | 9 | 12 | 117 | 48629
+ 12 |  | Elektro | 2208 | 24863 | 74 | 2112 | 121 | 2 | 37 | 82 | 83 | 29461
+ 13 |  | Hybrid insgesamt | 26 | 83941 | 188 | 51 | 15 | 1 | 4 | 10 | 8 | 84229
+ 14 |  | darunter Plug-in | 1 | 19074 | - | 2 | 2 | - | - | 2 | 3 | 19082
+ 15 |  | Sonstige | 684 | 1283 | 8 | 48 | 167 | 50 | 26 | 91 | 29 | 2219
+ 16 | Baden-Württemberg zusammen |  | 698756 | 6723070 | 9225 | 388734 | 382868 | 24446 | 118766 | 239656 | 34337 | 8236990
+
+== fz27_202610.xlsx, Blatt „FZ 27.2“, ein Land (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+  9 | Baden-Württemberg | Benzin | 790770 | 4021986 | 12 | 23333 | 26253 | 6 | 796 | 25451 | 1500 | 4863854
+ 10 |  | Diesel | 986 | 1839960 | 8122 | 431722 | 376903 | 26011 | 92130 | 258762 | 38191 | 2695884
+ 11 |  | Gas insgesamt | 15 | 37125 | 28 | 4534 | 282 | 256 | 5 | 21 | 140 | 42124
+ 12 |  | Elektro (BEV) | 10673 | 395971 | 630 | 11686 | 685 | 423 | 20 | 242 | 331 | 419976
+ 13 |  | Hybrid insgesamt | 317 | 719752 | 1375 | 2009 | 20 | 1 | 4 | 15 | 268 | 723741
+ 14 |  | darunter Plug-in | 5 | 199272 | 58 | 1460 | 2 | - | - | 2 | 61 | 200858
+ 15 |  | Sonstige | 623 | 1217 | 18 | 133 | 398 | 81 | 123 | 194 | 75 | 2464
+ 16 | Baden-Württemberg zusammen |  | 803384 | 7016011 | 10185 | 473417 | 404541 | 26778 | 93078 | 284685 | 40505 | 8748043
+
+== fz27_201907_xlsx.xlsx, Blatt „FZ 27.8“, jüngste Klasse (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+  9 | unter 5 Jahre | Benzin | 733567 | 9042719 | 10 | 44329 | 59428 | 19 | 12071 | 47338 | 1120 | 9881173
+ 10 |  | Diesel | 719 | 5817047 | 29441 | 1299057 | 304071 | 159114 | 5826 | 139131 | 87884 | 7538219
+ 11 |  | Gas insgesamt | 10 | 59754 | 262 | 8297 | 542 | 526 | 2 | 14 | 170 | 69035
+ 12 |  | Elektro | 6050 | 98047 | 175 | 17717 | 272 | 13 | 65 | 194 | 267 | 122528
+ 13 |  | Hybrid insgesamt | 18 | 345943 | 559 | 74 | 23 | 4 | 2 | 17 | 79 | 346696
+ 14 |  | darunter Plug-in | 1 | 76671 | - | 20 | 7 | 1 | 1 | 5 | 59 | 76758
+ 15 |  | Sonstige | 95 | 684 | 2 | 101 | 316 | 222 | 16 | 78 | 36 | 1234
+ 16 | unter 5 Jahre zusammen |  | 740459 | 15364194 | 30449 | 1369575 | 364652 | 159898 | 17982 | 186772 | 89556 | 17958885
+
+== fz27_201907_xlsx.xlsx, Blatt „FZ 27.8“, älteste Klasse und Ende der Tabelle (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+ 57 | 30 Jahre und mehr | Benzin | 696973 | 742469 | 59 | 24774 | 5526 | 16 | 2503 | 3007 | 7159 | 1476960
+ 58 |  | Diesel | 396 | 85848 | 1103 | 39400 | 1189782 | 742 | 448765 | 740275 | 19180 | 1335710
+ 59 |  | Gas insgesamt | 25 | 3575 | 3 | 574 | 47 | - | 14 | 33 | 91 | 4315
+ 60 |  | Elektro | 11 | 189 | 11 | 102 | 6 | - | 5 | 1 | 15 | 334
+ 61 |  | Hybrid insgesamt | 63 | 48 | - | 4 | 36 | - | 11 | 25 | - | 151
+ 62 |  | darunter Plug-in | - | 2 | - | - | - | - | - | - | - | 2
+ 63 |  | Sonstige | 4243 | 235 | - | 117 | 689 | 4 | 121 | 564 | 101 | 5387
+ 64 | 30 Jahre und mehr zusammen |  | 701711 | 832364 | 1176 | 64971 | 1196086 | 762 | 451419 | 743905 | 26546 | 2822857
+ 65 |  | Benzin | 4533094 | 31383878 | 105 | 140707 | 141158 | 71 | 44246 | 96841 | 15968 | 36214911
+ 66 |  | Diesel | 4572 | 15201057 | 79392 | 3048445 | 2128270 | 229440 | 490827 | 1408003 | 291791 | 20753529
+ 67 |  | Gas insgesamt | 128 | 466609 | 1104 | 29585 | 679 | 560 | 31 | 88 | 1117 | 499222
+ 68 |  | Elektro | 11437 | 110295 | 274 | 20301 | 505 | 16 | 173 | 316 | 489 | 143301
+ 69 |  | Hybrid insgesamt | 241 | 429107 | 730 | 140 | 112 | 9 | 22 | 81 | 98 | 430428
+ 70 |  | darunter Plug-in | 1 | 79592 | 1 | 23 | 8 | 1 | 1 | 6 | 60 | 79685
+ 71 |  | Sonstige | 6035 | 10340 | 24 | 454 | 1323 | 384 | 159 | 780 | 206 | 18385
+ 72 | Insgesamt |  | 4555507 | 47601286 | 81629 | 3239632 | 2272047 | 230480 | 535458 | 1506109 | 309669 | 58059776
+
+== fz27_202610.xlsx, Blatt „FZ 27.7“, jüngste Klasse (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+  9 | unter 5 Jahre | Benzin | 890140 | 3916076 | 5 | 47669 | 77603 | 6 | 3 | 77594 | 1227 | 4932720
+ 10 |  | Diesel | 1433 | 1901370 | 17684 | 1113052 | 282575 | 138183 | 1129 | 143263 | 91483 | 3407597
+ 11 |  | Gas insgesamt | 10 | 74024 | 164 | 8245 | 2338 | 2244 | - | 94 | 360 | 85141
+ 12 |  | Elektro (BEV) | 51309 | 2196918 | 4687 | 104289 | 3902 | 2962 | 23 | 917 | 2465 | 2363570
+ 13 |  | Hybrid insgesamt | 2080 | 3884679 | 6228 | 14821 | 26 | 20 | - | 6 | 4013 | 3911847
+ 14 |  | darunter Plug-in | 5 | 994014 | 438 | 11352 | 20 | 20 | - | - | 508 | 1006337
+ 15 |  | Sonstige | 79 | 1437 | 237 | 863 | 1164 | 1053 | - | 111 | 49 | 3829
+ 16 | unter 5 Jahre zusammen |  | 945051 | 11974504 | 29005 | 1288939 | 367608 | 144468 | 1155 | 221985 | 99597 | 14704704
+
+== fz27_202610.xlsx, Blatt „FZ 27.7“, älteste Klasse und Ende der Tabelle (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+ 57 | 30 Jahre und mehr | Benzin | 1182235 | 1437006 | 58 | 35208 | 5737 | 15 | 2039 | 3683 | 7480 | 2667724
+ 58 |  | Diesel | 664 | 189045 | 1195 | 84712 | 1280301 | 1428 | 374980 | 903893 | 26634 | 1582551
+ 59 |  | Gas insgesamt | 35 | 12277 | 5 | 1021 | 48 | - | 13 | 35 | 225 | 13611
+ 60 |  | Elektro (BEV) | 200 | 750 | 33 | 170 | 34 | - | 18 | 16 | 38 | 1225
+ 61 |  | Hybrid insgesamt | 423 | 92 | - | 39 | 343 | - | 19 | 324 | 76 | 973
+ 62 |  | darunter Plug-in | 1 | 4 | - | - | - | - | - | - | - | 5
+ 63 |  | Sonstige | 4097 | 475 | - | 188 | 1310 | 7 | 332 | 971 | 137 | 6207
+ 64 | 30 Jahre und mehr zusammen |  | 1187654 | 1639645 | 1291 | 121338 | 1287773 | 1450 | 377401 | 908922 | 34590 | 4272291
+ 65 |  | Benzin | 5090175 | 28777733 | 105 | 182524 | 233669 | 40 | 4566 | 229063 | 13284 | 34297490
+ 66 |  | Diesel | 5676 | 13008846 | 73372 | 3574171 | 2214690 | 224804 | 383121 | 1606765 | 345164 | 19221919
+ 67 |  | Gas insgesamt | 102 | 342626 | 670 | 36862 | 3724 | 3518 | 18 | 188 | 1228 | 385212
+ 68 |  | Elektro (BEV) | 70307 | 2563934 | 5708 | 139780 | 4547 | 2976 | 135 | 1436 | 3187 | 2787463
+ 69 |  | Hybrid insgesamt | 3140 | 5000451 | 9049 | 16757 | 743 | 25 | 24 | 694 | 4682 | 5034822
+ 70 |  | darunter Plug-in | 10 | 1272412 | 442 | 11632 | 28 | 22 | - | 6 | 629 | 1285153
+ 71 |  | Sonstige | 4757 | 9908 | 318 | 1363 | 3047 | 1446 | 336 | 1265 | 329 | 19722
+ 72 | Insgesamt |  | 5174157 | 49703498 | 89222 | 3951457 | 2460420 | 232809 | 388200 | 1839411 | 367874 | 61746628
+
+== fz27_201907_xlsx.xlsx, Blatt „FZ 27.8“, unter der Tabelle (Excel-Zeile | Text)
+ 74 | Hinweis:
+ 75 | Die Spalte "Kraftfahrzeuge insgesamt" beinhaltet alle Fahrzeuge einschließlich fehlender/unplausibler Angaben zur Fahrzeugklasse.
+ 76 | Die Zeile "zusammen" und "Insgesamt" beinhalten alle Fahrzeuge einschließlich fehlender/unplausibler Angaben zum Alter des Fahrzeugs.
+ 77 | © Kraftfahrt-Bundesamt, Flensburg
+
+== fz27_202010_xlsx.xlsx, Blatt „FZ 27.8“, unter der Tabelle (Excel-Zeile | Text)
+ 74 | Hinweis:
+ 75 | Die Spalte "Kraftfahrzeuge insgesamt" beinhaltet alle Fahrzeuge einschließlich fehlender/unplausibler Angaben zur Fahrzeugklasse.
+ 76 | Die Zeile "zusammen" und "Insgesamt" beinhalten alle Fahrzeuge einschließlich fehlender/unplausibler Angaben zum Alter des Fahrzeugs.
+ 77 | © Kraftfahrt-Bundesamt, Flensburg
+
+== fz27_202610.xlsx, Blatt „FZ 27.7“, unter der Tabelle (Excel-Zeile | Text)
+ 74 | Hinweis:
+ 75 | Die Zeilen „zusammen“ und „Insgesamt“ beinhalten alle Fahrzeuge einschließlich fehlender/unplausibler Angaben zum Alter des Fahrzeugs.
+ 76 | © Kraftfahrt-Bundesamt, Flensburg
+
+== fz27_202104.xlsx, Blatt „FZ 27.3“, ein Land (Excel-Zeile | Zellen ab Spalte B, leere Zellen leer)
+ 81 | Nordrhein-Westfalen | Benzin | 883563 | 6932528 | 11 | 26976 | 18082 | 12 | 4636 | 13434 | 1540 | 7862698
+ 82 |  | Diesel | 686 | 2973864 | 15239 | 656192 | 248051 | 49998 | 40614 | 157439 | 52041 | 3946075
+ 83 |  | Gas insgesamt | 31 | 140868 | 79 | 7258 | 314 | 298 | 4 | 12 | 237 | 148787
+ 84 |  | Elektro (BEV) | 3027 | 75480 | 158 | 21139 | 98 | 5 | 35 | 58 | 157 | 100059
+ 85 |  | Hybrid insgesamt | 41 | 257703 | 765 | 405 | 10 | 1 | 1 | 8 | 14 | 258938
+ 86 |  | darunter Plug-in | 1 | 78550 | - | 93 | 3 | 1 | - | 2 | 1 | 78648
+ 87 |  | Sonstige | 1437 | 1794 | 43 | 103 | 288 | 158 | 24 | 106 | 42 | 3707
+ 88 | Nordrhein-Westfalen zusammen |  | 888785 | 10382237 | 16295 | 712073 | 266843 | 50472 | 45314 | 171057 | 54031 | 12320264

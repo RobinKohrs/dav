@@ -83,10 +83,12 @@
   pkw_marken   = "FZ 27.12"
 )
 
-# Emissionsklassen bis April 2021 (QUELLEN.md Q32)
+# Dieselben Tabellen bis April 2021 (QUELLEN.md Q32)
 .KBA_FZ27_SHEETS_BIS_APRIL_2021 <- c(
-  kfz_emissionen = "FZ 27.4",
-  pkw_emissionen = "FZ 27.5"
+  bundesland_kraftstoff = "FZ 27.3",
+  kfz_emissionen        = "FZ 27.4",
+  pkw_emissionen        = "FZ 27.5",
+  kfz_alter             = "FZ 27.8"
 )
 
 # ── interne Helfer ───────────────────────────────────────────────────────────
@@ -119,6 +121,15 @@
   v <- trimws(as.character(x))
   v[v == "NA" | v == ""] <- NA_character_
   v
+}
+
+# Bis Oktober 2020 heißt die Zeile nur "Elektro", im Juli und Oktober 2019 nach
+# Bundesland auch "Gas" und "darunter Plug-In" (QUELLEN.md Q34)
+.kba_kraftstoff <- function(x) {
+  x <- .kba_chr(x)
+  x <- sub("^Elektro$", "Elektro (BEV)", x)
+  x <- sub("^Gas$", "Gas insgesamt", x)
+  sub("Plug-In$", "Plug-in", x)
 }
 
 .kba_titel <- function(file, sheet) {
@@ -225,7 +236,7 @@
   stichtag <- .kba_stichtag_from_title(raw)
   all_rows  <- raw[8:nrow(raw), ]
   col1      <- .kba_chr(all_rows[[1L]])
-  col2      <- .kba_chr(all_rows[[2L]])
+  col2      <- .kba_kraftstoff(all_rows[[2L]])
 
   keep      <- !is.na(col2) & col2 %in% .KBA_KRAFTSTOFFARTEN
   data_rows <- all_rows[keep, ]
@@ -403,8 +414,7 @@
   stichtag <- .kba_stichtag_from_title(raw)
   all_rows <- raw[8:nrow(raw), ]
   col1     <- .kba_chr(all_rows[[1L]])
-  # bis Oktober 2020 heißt die Zeile nur "Elektro" (QUELLEN.md Q33)
-  col2     <- sub("^Elektro$", "Elektro (BEV)", .kba_chr(all_rows[[2L]]))
+  col2     <- .kba_kraftstoff(all_rows[[2L]])
 
   keep <- !is.na(col2) & col2 %in% .KBA_KRAFTSTOFFARTEN
   data_rows <- all_rows[keep, ]
@@ -480,21 +490,26 @@
 }
 
 .kba_parse_kfz_alter <- function(raw) {
-  stichtag <- .kba_stichtag_from_title(raw)
-  all_rows <- raw[8:nrow(raw), ]
-  col1     <- .kba_chr(all_rows[[1L]])
-  col2     <- .kba_chr(all_rows[[2L]])
+  # im Januar 2020 steht in A1 ein Leerzeichen, readxl liest darum Zeile 1 und
+  # Spalte A mit
+  raw <- raw[colSums(!is.na(raw)) > 0L]
+  if (all(is.na(raw[1L, ]))) raw <- raw[-1L, ]
 
-  is_age <- !is.na(col1) & grepl("(unter|bis|und mehr|Jahre)", col1)
-  data_rows <- all_rows[is_age, ]
-  altersklasse <- col1[is_age]
-  kraftstoff   <- .kba_fill_down(col2[is_age])
+  stichtag     <- .kba_stichtag_from_title(raw)
+  all_rows     <- raw[8:nrow(raw), ]
+  altersklasse <- .kba_fill_down(.kba_chr(all_rows[[1L]]))
+  kraftstoff   <- .kba_kraftstoff(all_rows[[2L]])
+
+  # unter "30 Jahre und mehr zusammen" stehen unbeschriftet die Summen über alle
+  # Alter (QUELLEN.md Q35)
+  keep      <- kraftstoff %in% .KBA_KRAFTSTOFFARTEN & !grepl("zusammen$", altersklasse)
+  data_rows <- all_rows[keep, ]
 
   result <- lapply(seq_along(.KBA_FZ272_VARTYPES), function(j) {
     tibble::tibble(
       stichtag      = stichtag,
-      altersklasse  = altersklasse,
-      kraftstoffart = kraftstoff,
+      altersklasse  = altersklasse[keep],
+      kraftstoffart = kraftstoff[keep],
       fahrzeugart   = .KBA_FZ272_VARTYPES[j],
       anzahl        = .kba_int(data_rows[[j + 2L]])
     )
@@ -617,8 +632,18 @@
 #' alternativen Antrieben. Bei `pkw_marken` nennen `anteil_an_alt_antriebe_pct`
 #' und `anteil_an_elektro_pct` den Anteil der Marke an allen Pkw dieses Antriebs.
 #'
-#' `pkw_quartale`, `pkw_marken` und `pkw_segmente` gibt es in den Tabellen ab
-#' Juli 2021.
+#' `pkw_quartale`, `pkw_marken`, `pkw_segmente` und `pkw_kreise` gibt es in den
+#' Tabellen ab Juli 2021, `pkw_plz` und `pkw_gemeinden` ab Oktober 2022, alle
+#' anderen in jeder Tabelle seit Januar 2019.
+#'
+#' Bei `bundesland_kraftstoff` und `kfz_alter` stecken manche Zeilen schon in
+#' anderen: "darunter Plug-in" in "Hybrid insgesamt", die Zugmaschinen mit
+#' "davon" in "Zugmaschinen insgesamt" und jede Fahrzeugart in "Kraftfahrzeuge
+#' insgesamt". Bei `bundesland_kraftstoff` steht außerdem "Deutschland" neben
+#' den Ländern. Beim Addieren müssen sie weg.
+#'
+#' `kfz_alter` gilt für ganz Deutschland. Fahrzeuge ohne plausibles Alter fehlen
+#' darin, höchstens 58 je Tabelle von 2019 und eines in jeder seit Januar 2020.
 #'
 #' Bei `pkw_emissionen` und `kfz_emissionen` sind die Klassen mit "darunter",
 #' etwa "darunter Euro 6d", schon in "Euro 6 insgesamt" enthalten. Beim
@@ -1101,7 +1126,8 @@ kba_emissionsklassen <- function(bundesland = NULL, file = NULL, dir = NULL, ...
 
 #' Antriebsmix für eine Fahrzeugart (alle Kfz)
 #'
-#' @param fahrzeugart Eine der Fahrzeugarten aus FZ 27.2, z.B. "Personenkraftwagen"
+#' @param fahrzeugart Eine der Fahrzeugarten aus `bundesland_kraftstoff` in
+#'   [kba_bestand()], z.B. "Personenkraftwagen"
 #' @param bundesland Optional einschränken.
 #' @param file Pfad zu einer lokalen Excel-Datei (oder `NULL` für Auto-Download).
 #' @param dir Verzeichnis mit mehreren Quartalsdateien (für Zeitreihen).

@@ -13,7 +13,8 @@ kba_antriebsmix(
 )
 }
 \arguments{
-\item{fahrzeugart}{Eine der Fahrzeugarten aus FZ 27.2, z.B. "Personenkraftwagen"}
+\item{fahrzeugart}{Eine der Fahrzeugarten aus \code{bundesland_kraftstoff} in
+\code{\link[=kba_bestand]{kba_bestand()}}, z.B. "Personenkraftwagen"}
 
 \item{bundesland}{Optional einschränken.}
 
