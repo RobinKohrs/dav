@@ -88,6 +88,3 @@ Ungültige Registrierungen werden nicht automatisch zurückgesetzt.
 python3 helper_scripts/project_management/dav_project_registry.py --help
 python3 -m unittest discover -s helper_scripts/tests -v
 ```
-
-Die vollständige Untersuchung mit offenen Problemen und Empfehlungen steht in
-[WORKFLOW_AUDIT_DE.md](../../WORKFLOW_AUDIT_DE.md).

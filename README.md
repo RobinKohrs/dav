@@ -1,6 +1,6 @@
 # davR
 
-[Prüfbericht und Empfehlungen zum Arbeitsablauf](WORKFLOW_AUDIT_DE.md) · [Projektverwaltung bedienen](helper_scripts/project_management/README.md)
+[Projektverwaltung bedienen](helper_scripts/project_management/README.md)
 
 ## Tabelle ansehen: `dav_tabelle()`
 

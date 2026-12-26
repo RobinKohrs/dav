@@ -20,3 +20,6 @@ _copernicus_dem_cache/
 
 # Eigenes Git-Projekt (Lawinenkarte)
 lawinenkarte/
+
+# Nur lokal
+/WORKFLOW_AUDIT_DE.md
